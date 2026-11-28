@@ -20,7 +20,21 @@ const title=P.get('title'),kicker=P.get('kicker');
 if(title)$('#title').textContent=title;if(kicker)$('#kicker').textContent=kicker;
 const g=GAMES[P.get('game')];if(g){const a=$('#gameLink');a.href=g[1];a.textContent='Play '+g[0]+' ↗';a.hidden=false}
 document.title=(title||'Practice')+' — CHEM 3A';
-const track=(topic,correct)=>{try{if(window.ddTrack)ddTrack({game:'textbook3a',course:'3A',mode:'Try it',topic,correct:!!correct})}catch(e){}};
+const track=(topic,correct,extra)=>{try{if(window.ddTrack)ddTrack(Object.assign({game:'textbook3a',course:'3A',mode:'Try it',topic,correct:!!correct},extra||{}))}catch(e){}};
+/* which question: the bank id, the first choice checked in the bank's stored order (c[0] is the right one, so key 0), and a wording fingerprint.
+   fbx.js here does not report picks, so the first checked choice is read from the buttons (data-k = stored index) just before fbx.js grades it. */
+function qver(q){let h=2166136261>>>0;const t=String(q.q)+'|'+q.c.join('|');for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+let firstPick=null; /* {id, k} for the question on screen */
+function watchPicks(host){try{
+ host.addEventListener('click',e=>{try{
+  if(e.target.closest('.fbx-next')){firstPick=null;return}
+  if(!e.target.closest('.fbx-check'))return;
+  const cur=host.__fbx&&host.__fbx.progress.cur,o=host.querySelector('.fbx-opt.sel');
+  if(!cur||!o||(firstPick&&firstPick.id===cur))return;
+  firstPick={id:cur,k:+o.dataset.k}}catch(err){}},true);
+ host.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.fbx-tsel'))firstPick=null},true)}catch(e){}}
+function itemInfo(q,first){try{const k=first?0:firstPick&&firstPick.id===q.id&&firstPick.k>=0?firstPick.k:null;firstPick=null;
+ return {item:q.id,pick:k,key:0,ver:qver(q)}}catch(e){firstPick=null;return {}}}
 const keyFull=P.get('key')||[...P.entries()].filter(([k])=>['t','ids','q'].includes(k)).map(([k,v])=>k+'='+v).join('&');
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const storeSuffix=keyFull.length<=80?keyFull:keyFull.slice(0,40)+'~'+hash(keyFull).toString(36);
@@ -41,7 +55,8 @@ async function bankMode(){
  if(!items.length){host.innerHTML='<div class="rl-card">No questions matched this widget. (Check the ?t= / ?ids= settings.)</div>';return}
  try{await fbxReady}catch(e){return loadFail(e)}
  host.innerHTML='';
- window.FBX.mount(host,items,{topics:TOPICS,storageKey:'tb3a-fbx-'+storeSuffix,onAnswer:(q,first,info)=>track(info.topic,first)});
+ window.FBX.mount(host,items,{topics:TOPICS,storageKey:'tb3a-fbx-'+storeSuffix,onAnswer:(q,first,info)=>track(info.topic,first,itemInfo(q,first))});
+ watchPicks(host);
  if(new Set(items.map(q=>q.t)).size===1){const s=host.querySelector('.fbx-tsel');if(s)s.hidden=true}
 }
 bankMode().catch(loadFail);
