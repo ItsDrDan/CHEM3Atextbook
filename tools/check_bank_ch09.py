@@ -289,8 +289,8 @@ calc('8.75 g of steam at 100 °C', ['8.75'], {0: (lambda: _nh('8.75', HV_, -1), 
      2: (lambda: _nh('8.75', HF_, -1), 'ΔHfus'), 3: (lambda: 'q = ' + Sx(-D('8.75') * D(HV_), 3, 'kJ', True), 'grams x kJ/mol')})
 calc('holds 125 g of liquid water', ['125'], {0: (lambda: _nh('125', HF_, -1), '-n ΔHfus'), 1: (lambda: _nh('125', HF_), 'sign'),
      2: (lambda: _nh('125', HV_, -1), 'ΔHvap'), 3: (lambda: 'q = ' + Sx(-D('125') * D(HF_), 3, 'kJ', True), 'grams x kJ/mol')})
-calc('does 18.6 g of ice absorb', ['18.6', '334'], {0: (lambda: F3(D('18.6') * 334, 3, 'J'), 'm ΔHfus (J/g)'), 1: (lambda: F3(D('18.6') / MW * 334, 3, 'J'), 'needless g -> mol'),
-     2: (lambda: F3(D('18.6') / 334, 3, 'J'), 'divided'), 3: (lambda: F3(D('18.6') * 334 / 1000, 3, 'J'), 'kJ labeled J')})
+calc('does 18.6 g of ice absorb', ['18.6'], {0: (lambda: F3(*nH('18.6', HF_), 'kJ'), 'n ΔHfus'), 1: (lambda: F3(D('18.6') * D(HF_), 3, 'kJ'), 'grams x kJ/mol'),
+     2: (lambda: F3(D('18.6') / MW / D(HF_), 3, 'kJ'), 'divided'), 3: (lambda: F3(D('18.6') / MW * D(HF_) * 1000, 3, 'kJ'), 'J labeled kJ')})
 def kJ(v, n): return fmt(v / 1000, n)
 def _two():
     a = kJ(*qmc('30.5', '4.184', dT('100', '64.0'))); b = fmt(*nH('30.5', HV_)); return a, b
@@ -336,8 +336,8 @@ calc('melt 2.35 mol of ice', ['2.35'], {0: (lambda: F3(D('2.35') * D(HF_), 3, 'k
      2: (lambda: F3(D('2.35') / D(HF_), 3, 'kJ'), 'divided'), 3: (lambda: F3(D('2.35') * MW * D(HF_), 3, 'kJ'), 'mol -> g')})
 calc('22.8 g of steam at 100 °C', ['22.8'], {0: (lambda: _nh('22.8', HV_, -1), '-n ΔHvap'), 1: (lambda: _nh('22.8', HV_), 'sign'),
      2: (lambda: _nh('22.8', HF_, -1), 'ΔHfus'), 3: (lambda: 'q = ' + Sx(-D('22.8') * D(HV_), 3, 'kJ', True), 'grams x kJ/mol')})
-calc('when 45.5 g of liquid water freezes', ['45.5', '334'], {0: (lambda: _nh('45.5', '334', -1, 'J', True), '-m ΔHfus'), 1: (lambda: _nh('45.5', '334', 1, 'J', True), 'sign'),
-     2: (lambda: 'q = ' + Sx(-D('45.5') / MW * 334, 3, 'J', True), 'needless g -> mol'), 3: (lambda: 'q = ' + Sx(-D('45.5') * 334 / 1000, 3, 'J', True), 'kJ labeled J')})
+calc('when 45.5 g of liquid water freezes', ['45.5'], {0: (lambda: _nh('45.5', HF_, -1), '-n ΔHfus'), 1: (lambda: _nh('45.5', HF_), 'sign'),
+     2: (lambda: 'q = ' + Sx(-D('45.5') * D(HF_), 3, 'kJ', True), 'grams x kJ/mol'), 3: (lambda: 'q = ' + Sx(-D('45.5') / MW * D(HF_) * 1000, 3, 'kJ', True), 'J labeled kJ')})
 def _burn():
     a = fmt(*(lambda v, n: (-v, n))(*nH('5.80', HV_))); b = kJ(*qmc('5.80', '4.184', dT('45.0', '100'))); return a, b
 calc('5.80 g of steam at 100 °C', ['5.80', '45.0'], {0: (lambda: 'q = ' + addr(*_burn()) + ' kJ', 'condense + cool'), 1: (lambda: 'q = ' + _burn()[0] + ' kJ', 'forgot cooling'),

@@ -485,21 +485,21 @@
  {
   "id": "c9-h24",
   "t": "ch09-phase",
-  "q": "Using &Delta;H<sub>fus</sub> = 334 J/g, what is q when 45.5 g of liquid water freezes at 0 °C?",
+  "q": "Using &Delta;H<sub>fus</sub> = 6.02 kJ/mol (H<sub>2</sub>O 18.015 g/mol), what is q when 45.5 g of liquid water freezes at 0 °C?",
   "c": [
-   "q = &minus;1.52 &times; 10<sup>4</sup> J",
-   "q = +1.52 &times; 10<sup>4</sup> J",
-   "q = &minus;844 J",
-   "q = &minus;15.2 J"
+   "q = &minus;15.2 kJ",
+   "q = +15.2 kJ",
+   "q = &minus;274 kJ",
+   "q = &minus;1.52 &times; 10<sup>4</sup> kJ"
   ],
   "y": [
-   "Correct: &Delta;H<sub>fus</sub> is per gram, so q = &minus;(45.5 g &times; 334 J/g); freezing releases heat.",
+   "Correct: &Delta;H<sub>fus</sub> is per mole, so n = 45.5 g &divide; 18.015 g/mol = 2.526 mol and q = &minus;(2.526 mol &times; 6.02 kJ/mol); freezing releases heat.",
    "Freezing releases heat, so q is negative.",
-   "This converts to moles, but this &Delta;H is per gram.",
-   "This is the answer in kJ labeled J."
+   "This multiplies grams by &Delta;H<sub>fus</sub>. &Delta;H<sub>fus</sub> is per mole, so change grams to moles first.",
+   "This is the answer in J labeled kJ."
   ],
-  "h": "Check the units of &Delta;H. Freezing: what sign?",
-  "w": "q = &minus;(45.5 g)(334 J/g) = <b>&minus;1.52 &times; 10<sup>4</sup> J</b>.",
+  "h": "Grams &rarr; moles, then q = n&Delta;H<sub>fus</sub>. Freezing: what sign?",
+  "w": "n = 45.5 g &divide; 18.015 g/mol = 2.526 mol; q = &minus;n&Delta;H<sub>fus</sub> = &minus;(2.526 mol)(6.02 kJ/mol) = <b>&minus;15.2 kJ</b>.",
   "d": 2,
   "k": 1
  },

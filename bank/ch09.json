@@ -870,21 +870,21 @@
  {
   "id": "c9-041",
   "t": "ch09-phase",
-  "q": "After a tooth extraction, a patient holds a bag of ice to the cheek. How much heat does 18.6 g of ice absorb as it melts at 0 °C? (&Delta;H<sub>fus</sub> = 334 J/g)",
+  "q": "After a tooth extraction, a patient holds a bag of ice to the cheek. How much heat does 18.6 g of ice absorb as it melts at 0 °C? (H<sub>2</sub>O 18.015 g/mol; &Delta;H<sub>fus</sub> = 6.02 kJ/mol)",
   "c": [
-   "6.21 &times; 10<sup>3</sup> J",
-   "345 J",
-   "0.0557 J",
-   "6.21 J"
+   "6.22 kJ",
+   "112 kJ",
+   "0.172 kJ",
+   "6.22 &times; 10<sup>3</sup> kJ"
   ],
   "y": [
-   "The heat of fusion is given per gram here, so q = m &times; &Delta;H<sub>fus</sub> = 18.6 g &times; 334 J/g, with no moles needed.",
-   "This converts grams to moles, but &Delta;H here is in J/g, not kJ/mol. Check the units of &Delta;H before converting.",
-   "This divides by &Delta;H. q = m &times; &Delta;H.",
-   "This is the answer in kJ labeled J."
+   "&Delta;H<sub>fus</sub> is per mole, so change grams to moles first: n = 18.6 g &divide; 18.015 g/mol = 1.032 mol, then q = n &times; &Delta;H<sub>fus</sub>.",
+   "This multiplies grams by &Delta;H<sub>fus</sub>. &Delta;H<sub>fus</sub> is per mole, so change grams to moles first.",
+   "This divides the moles by &Delta;H. q = n &times; &Delta;H.",
+   "This is the answer in J labeled kJ."
   ],
-  "h": "Look at the units of &Delta;H<sub>fus</sub>: per gram or per mole?",
-  "w": "q = 18.6 g &times; 334 J/g = <b>6.21 &times; 10<sup>3</sup> J</b> absorbed while the ice stays at 0 °C. (Context only; follow post-operative instructions.)",
+  "h": "&Delta;H<sub>fus</sub> is in kJ/mol: change grams to moles first, then q = n&Delta;H.",
+  "w": "n = 18.6 g &divide; 18.015 g/mol = 1.032 mol; q = n&Delta;H<sub>fus</sub> = (1.032 mol)(6.02 kJ/mol) = <b>6.22 kJ</b> absorbed while the ice stays at 0 °C. (Context only; follow post-operative instructions.)",
   "d": 2,
   "k": 1
  },
