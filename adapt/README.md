@@ -103,3 +103,9 @@ POST `/api/questions` (Bearer token from the `token` cookie) with the editor-sha
 - c1-079 (ADAPT 356121), c1-091 (356129), c1-099 (356137), c1-h34 (356171) and c1-h35 (356172) in assignment 224842 now use 1 kg = 2.2046 lb and 1 lb = 453.59 g, matching `bank/ch01.json` and `bank/ch01_adapt.json` (commit fd9352a). Intermediate values moved in the last digit; every key is unchanged.
 - Saved with PATCH /api/questions/{id}: the get-question-to-edit object with **all its fields kept** except qti_answer_json (removing id, page_id and the other server fields gives a 500), plus the editor fields listed above; "automatically update", reason "Use the yellow-sheet value 1 kg = 2.2046 lb / 1 lb = 453.59 g (2026-11-17)."
 - Read back: qti_json identical to what was sent for all five; no question in the assignment mentions 2.205 or 453.6; no pending revisions; correct choice still first-listed in each.
+
+## Update of 2026-12-01: phase-change heat uses q = n·ΔH
+
+- c9-041 (ADAPT 356971) and c9-h24 (357026) in assignment 224854 now give ΔH<sub>fus</sub> = 6.02 kJ/mol with H₂O 18.015 g/mol and ask for kJ (keys 6.22 kJ and −15.2 kJ), matching `bank/ch09.json` and `bank/ch09_adapt.json` (commit 1b0308e). Dr. Dan's rule: m is not moles; never q = m·ΔH.
+- Saved with PATCH /api/questions/{id}, editor-shaped body (list fields parsed to arrays, changes_are_topical "", assignment_id 0), "automatically update", reason "Phase-change heat uses q = n·ΔH with ΔH in kJ/mol (2026-12-01)." Leaving out changes_are_topical and assignment_id gives a 500.
+- Read back: prompts, keys (first-listed), hints and CC BY 4.0 match; no question in the 114-question pool still quotes 334 J/g or 2260 J/g; no pending revisions.
