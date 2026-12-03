@@ -1,0 +1,19 @@
+{
+  "title": "CHEM 3A textbook overhaul",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "CHEM 3A",
+  "description": "Working repo for the CHEM 3A LibreTexts textbook overhaul.",
+  "status": "working",
+  "display": false,
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "3A Try It widget and banks (with ADAPT copies)",
+      "where": "js/widget.js, bank/ch*.json"
+    },
+    {
+      "what": "Exam-practice widget (3A copy)",
+      "where": "js/fbx.js"
+    }
+  ]
+}
