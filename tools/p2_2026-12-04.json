@@ -1,0 +1,1986 @@
+{
+ "batch": "P2",
+ "date": "2026-12-04",
+ "print_rule": "<style type=\"text/css\">@media print { .mt-content-container div.hideprint.dd-noprint, div.hideprint.dd-noprint { display: none !important; visibility: hidden !important; } }</style>",
+ "pages": {
+  "597896": {
+   "file": "drafts/ch04/4.6_naming_any_compound.html",
+   "section": "4.6",
+   "edits": [
+    {
+     "old": "<p>Say the type out loud before you name: \"metal first, ionic\"; \"two nonmetals, prefixes\"; \"H in water, acid.\" It takes one second and prevents the most common errors, such as \"dicopper oxide\" or \"sulfur oxide.\" For practice, cover the answers in this chapter's examples and name the compounds in a random order, because exams will not group them by type.</p>",
+     "new": "<p>Say the type out loud before you name: \"metal first, ionic\"; \"two nonmetals, prefixes\"; \"H in water, acid.\" It takes one second and prevents the most common errors, such as \"dicopper oxide\" or \"sulfur oxide.\" For practice, cover the answers in this chapter's examples and name the compounds in a random order. Exams will not group them by type.</p>",
+     "count": 1,
+     "note": "C 4.6: plain-language rewrite"
+    },
+    {
+     "old": " polyatomic ions kept whole, Greek prefixes for molecules, and acid endings.</p>",
+     "new": " polyatomic ions kept whole, Greek prefixes for molecules, and acid endings.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/4b/\" target=\"_blank\" rel=\"noopener\">Experiment 4b &ndash; Rolling for Compound Initiative (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl4b.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl4b\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl4b</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 4.6: Virtual Lab Hub line(s) 4b"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597896\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597950": {
+   "file": "drafts/ch07/7.7_redox.html",
+   "section": "7.7",
+   "edits": [
+    {
+     "old": "<li><strong>In the body</strong>: metal implants and dental fillings sit in a warm, salty, wet environment, so they are made from metals and alloys that corrode very slowly: titanium and certain stainless steels for implants, and (in older fillings) amalgam, an alloy of mercury with silver, tin, and copper.</li>",
+     "new": "<li><strong>In the body</strong>: metal implants and dental fillings sit in a warm, salty, wet environment. So they are made from metals and alloys that corrode very slowly: titanium and certain stainless steels for implants, and, in older fillings, amalgam (an alloy of mercury with silver, tin, and copper).</li>",
+     "count": 1,
+     "note": "C 7.7: plain-language rewrite"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597950\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597676": {
+   "file": "drafts/ch01/1.0_chapter_intro.html",
+   "section": "1.0",
+   "edits": [
+    {
+     "old": "<p>Your first lab sessions (Lab Exploration and Making Measurements in the CHEM 3A lab manual) put this chapter to work: you will practice safety rules, read balances and glassware to the right number of digits, observe qualitatively and quantitatively, and measure mass and volume to find densities.</p>",
+     "new": "<p>Your first lab sessions, Lab Exploration and Making Measurements in the CHEM 3A lab manual, put this chapter to work. You will practice the safety rules, read balances and glassware to the right number of digits, make qualitative and quantitative observations, and measure mass and volume to find densities.</p>",
+     "count": 1,
+     "note": "C 1.0: plain-language rewrite"
+    },
+    {
+     "old": "nd quantitative observations, and measure mass and volume to find densities.</p>",
+     "new": "nd quantitative observations, and measure mass and volume to find densities.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/0a/\" target=\"_blank\" rel=\"noopener\">Experiment 0a &ndash; Lab Exploration (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl0a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl0a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl0a</strong>.</p></div>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/1a/\" target=\"_blank\" rel=\"noopener\">Experiment 1a &ndash; Making Measurements (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl1a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl1a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl1a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 1.0: Virtual Lab Hub line(s) 0a, 1a"
+    }
+   ],
+   "print_rule": false
+  },
+  "598030": {
+   "file": "drafts/ch12/12.1_properties.html",
+   "section": "12.1",
+   "edits": [
+    {
+     "old": "<p>Neutralization is a double-replacement reaction, so the \"inside&ndash;outside\" pattern from Section 7.3 predicts the products when the acid is written first: in HCl + NaOH, the two inside ions (Cl and Na) pair up as the salt, and the two outside ions (H and OH) pair up as water, HOH, which is H<sub>2</sub>O.</p>",
+     "new": "<p>Neutralization is a double-replacement reaction, so the \"inside&ndash;outside\" pattern from Section 7.3 predicts the products when the acid is written first. In HCl + NaOH, the two inside ions (Cl and Na) pair up as the salt. The two outside ions (H and OH) pair up as water: HOH, which is H<sub>2</sub>O.</p>",
+     "count": 1,
+     "note": "C 12.1: plain-language rewrite"
+    },
+    {
+     "old": "lors in good light against a white background and compare them side by side.</p>",
+     "new": "lors in good light against a white background and compare them side by side.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/12a/\" target=\"_blank\" rel=\"noopener\">Experiment 12a &ndash; pH of Household Items (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl12a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl12a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl12a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 12.1: Virtual Lab Hub line(s) 12a"
+    },
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598030\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598034": {
+   "file": "drafts/ch12/12.5_ph.html",
+   "section": "12.5",
+   "edits": [
+    {
+     "old": "<li><strong>\"What volume neutralizes&hellip;?\" or \"What is the molarity of&hellip;?\"</strong> It is a mole problem: balance the neutralization (write water as HOH until it is balanced, polyatomic ions first), list the givens under the equation, start from the substance with both V and M (or the grams), and use the mole ratio (Section 11.5).</li>",
+     "new": "<li><strong>\"What volume neutralizes&hellip;?\" or \"What is the molarity of&hellip;?\"</strong> It is a mole problem. Balance the neutralization (write water as HOH until it is balanced, and balance polyatomic ions first). List the givens under the equation. Start from the substance with both V and M (or the grams), and use the mole ratio (Section 11.5).</li>",
+     "count": 1,
+     "note": "C 12.5: plain-language rewrite"
+    },
+    {
+     "old": "ctive Simulations, University of Colorado Boulder, licensed CC BY 4.0.</p></div>",
+     "new": "ctive Simulations, University of Colorado Boulder, licensed CC BY 4.0.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598034\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598019": {
+   "file": "drafts/ch11/11.4_molarity_dilution.html",
+   "section": "11.4",
+   "edits": [
+    {
+     "old": "<p>This is the same particle counting that gives the van 't Hoff factor i in Section 11.6, and it is the first step of every pH problem with a strong base or strong acid in Chapter 12, where the whole question is how much H<sub>3</sub>O<sup>+</sup> or OH<sup>&minus;</sup> is in the solution.</p>",
+     "new": "<p>This is the same particle counting that gives the van 't Hoff factor i in Section 11.6. It is also the first step of every pH problem with a strong acid or strong base in Chapter 12, where the whole question is how much H<sub>3</sub>O<sup>+</sup> or OH<sup>&minus;</sup> is in the solution.</p>",
+     "count": 1,
+     "note": "C 11.4: plain-language rewrite"
+    },
+    {
+     "old": "lassware is so precise that its volumes count as 50.00, 25.00, and 10.00 mL.</p>",
+     "new": "lassware is so precise that its volumes count as 50.00, 25.00, and 10.00 mL.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/9a/\" target=\"_blank\" rel=\"noopener\">Experiment 9a &ndash; Solutions and Dilutions (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl9a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl9a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl9a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 11.4: Virtual Lab Hub line(s) 9a"
+    },
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598019\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597880": {
+   "file": "drafts/ch03/3.3_orbitals.html",
+   "section": "3.3",
+   "edits": [
+    {
+     "old": "<p>To read the chart, write each shell as its own row (every subshell in a row has the same n), then follow each arrow from its tail to its head, starting at the top: 1s, then 2s, then 2p and 3s, then 3p and 4s, then 3d, 4p, and 5s, and so on.</p>",
+     "new": "<p>To read the chart, write each shell as its own row (every subshell in a row has the same n). Then follow each arrow from its tail to its head, starting at the top: 1s, then 2s, then 2p and 3s, then 3p and 4s, then 3d, 4p, and 5s, and so on.</p>",
+     "count": 1,
+     "note": "C 3.3: plain-language rewrite"
+    },
+    {
+     "old": "<li><strong>Pauli exclusion principle:</strong> an orbital holds at most two electrons, and if it holds two they must have opposite spins, drawn as one up arrow and one down arrow (&uarr;&darr;). Picture spinning a basketball on your finger: it can spin clockwise or counterclockwise, and those two directions are \"spin up\" and \"spin down.\" (Real electron spin is a quantum property, so the basketball is an oversimplification, but it is enough for drawing arrows.)</li>",
+     "new": "<li><strong>Pauli exclusion principle:</strong> an orbital holds at most two electrons. If it holds two, they must have opposite spins, drawn as one up arrow and one down arrow (&uarr;&darr;). Picture spinning a basketball on your finger. It can spin clockwise or counterclockwise, and those two directions are \"spin up\" and \"spin down.\" (Real electron spin is a quantum property, so the basketball is an oversimplification, but it is enough for drawing arrows.)</li>",
+     "count": 1,
+     "note": "C 3.3: plain-language rewrite"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597880\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598058": {
+   "file": "drafts/ch14/14.1_radioactivity.html",
+   "section": "14.1",
+   "edits": [
+    {
+     "old": "<p>The isotope symbol from Chapter 2 is written the same way for a radioisotope: the mass number A (protons + neutrons) as a superscript and the atomic number Z (protons) as a subscript, both on the left of the element symbol.</p>",
+     "new": "<p>A radioisotope uses the same isotope symbol as in Chapter 2. The mass number A (protons + neutrons) is a superscript and the atomic number Z (protons) is a subscript, both on the left of the element symbol.</p>",
+     "count": 1,
+     "note": "C 14.1: plain-language rewrite"
+    },
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598058\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597680": {
+   "file": "drafts/ch01/1.7_electric_charge.html",
+   "section": "1.7",
+   "edits": [
+    {
+     "old": "<p>You will use these two ideas again and again: to explain why the electrons closest to a nucleus are held most tightly (Chapter 3), why some ionic compounds melt at much higher temperatures than others (Chapter 6), and why water dissolves salts (Chapter 11).</p>",
+     "new": "<p>You will use these two ideas again and again. They explain why the electrons closest to a nucleus are held most tightly (Chapter 3), why some ionic compounds melt at much higher temperatures than others (Chapter 6), and why water dissolves salts (Chapter 11).</p>",
+     "count": 1,
+     "note": "C 1.7: plain-language rewrite"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597680\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597879": {
+   "file": "drafts/ch03/3.2_bohr_model.html",
+   "section": "3.2",
+   "edits": [
+    {
+     "old": "<li>Every dark line in an element's absorption spectrum sits at the same wavelength as a bright line in its emission spectrum (an atom can emit any photon it absorbs), but a cool gas does not absorb every line it can emit.</li>",
+     "new": "<li>Every dark line in an element's absorption spectrum sits at the same wavelength as a bright line in its emission spectrum, because an atom can emit any photon it absorbs. But a cool gas does not absorb every line it can emit.</li>",
+     "count": 1,
+     "note": "C 3.2: plain-language rewrite"
+    },
+    {
+     "old": "gth with its own uncertainty, the same idea as reading a buret in Chapter 1.</p>",
+     "new": "gth with its own uncertainty, the same idea as reading a buret in Chapter 1.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/3a/\" target=\"_blank\" rel=\"noopener\">Experiment 3a &ndash; Electrons in Atoms (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl3a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl3a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl3a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 3.2: Virtual Lab Hub line(s) 3a"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597879\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597892": {
+   "file": "drafts/ch04/4.2_ionic_formulas.html",
+   "section": "4.2",
+   "edits": [
+    {
+     "old": "<p>The drinking-water limit in California and nationally is <strong>10 mg/L of nitrate measured as nitrogen</strong> (about 45 mg/L measured as the whole nitrate ion). The main health concern is for infants: in a baby's body, nitrate can be converted to nitrite (NO<sub>2</sub><sup>&minus;</sup>), which interferes with hemoglobin's ability to carry oxygen, a condition called <strong>methemoglobinemia</strong> or \"blue baby syndrome.\" A UC Davis study for the state found that nitrate from farming affects groundwater across the Tulare Lake Basin, which includes Fresno, Kings, Tulare, and Kern counties, and the State Water Board now funds well testing and safe-water projects for affected communities. Notice how much depends on reading the units and the ion correctly: \"10 as N\" and \"45 as NO<sub>3</sub><sup>&minus;</sup>\" describe the same water.</p>",
+     "new": "<p>The drinking-water limit in California and nationally is <strong>10 mg/L of nitrate measured as nitrogen</strong> (about 45 mg/L measured as the whole nitrate ion). The main health concern is for infants. In a baby's body, nitrate can be converted to nitrite (NO<sub>2</sub><sup>&minus;</sup>), which keeps hemoglobin from carrying oxygen. This condition is called <strong>methemoglobinemia</strong> or \"blue baby syndrome.\" A UC Davis study for the state found that nitrate from farming affects groundwater across the Tulare Lake Basin, which includes Fresno, Kings, Tulare, and Kern counties. The State Water Board now funds well testing and safe-water projects for affected communities. Notice how much depends on reading the units and the ion correctly: \"10 as N\" and \"45 as NO<sub>3</sub><sup>&minus;</sup>\" describe the same water.</p>",
+     "count": 1,
+     "note": "C 4.2: plain-language rewrite"
+    },
+    {
+     "old": "<li><strong>Alternate starts:</strong> if the ion matches none of the above, it is one of the \"other common\" ions that you simply learn: hydroxide, cyanide, peroxide, acetate, oxalate, permanganate, chromate, dichromate, and the cations ammonium, hydronium, and mercury(I).</li>",
+     "new": "<li><strong>Alternate starts:</strong> if the ion matches none of the above, it is one of the \"other common\" ions that you simply learn. These are hydroxide, cyanide, peroxide, acetate, oxalate, permanganate, chromate, dichromate, and the cations ammonium, hydronium, and mercury(I).</li>",
+     "count": 1,
+     "note": "C 4.2: plain-language rewrite"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597892\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597924": {
+   "file": "drafts/ch06/6.3_lewis_structures.html",
+   "section": "6.3",
+   "edits": [
+    {
+     "old": "<li>Skeleton (the atom that makes the most bonds is central, then least electronegative; H never central; a central atom bonds to 2 or more atoms) &rarr; count valence electrons (adjust for charge) &rarr; single bonds and lone pairs &rarr; make multiple bonds if octets are short.</li>",
+     "new": "<li>Skeleton: the atom that makes the most bonds is central, then the least electronegative; H is never central; a central atom bonds to 2 or more atoms &rarr; count valence electrons (adjust for charge) &rarr; single bonds and lone pairs &rarr; make multiple bonds if octets are short.</li>",
+     "count": 1,
+     "note": "C 6.3: plain-language rewrite"
+    },
+    {
+     "old": "is flat but the real molecule is not, which leads directly into Section 6.4.</p>",
+     "new": "is flat but the real molecule is not, which leads directly into Section 6.4.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/6a/\" target=\"_blank\" rel=\"noopener\">Experiment 6a &ndash; Molecular Modeling (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl6a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl6a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl6a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 6.3: Virtual Lab Hub line(s) 6a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597924\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598048": {
+   "file": "drafts/ch13/13.4_le_chatelier.html",
+   "section": "13.4",
+   "edits": [
+    {
+     "old": "<li>In the body: high O<sub>2</sub> in the lungs loads hemoglobin and low O<sub>2</sub> in tissues unloads it; CO ties up hemoglobin; breathing rate sets CO<sub>2</sub> and so blood pH; acid shifts enamel toward dissolving, and saliva and fluoride shift it back.</li>",
+     "new": "<li>In the body: high O<sub>2</sub> in the lungs loads hemoglobin, and low O<sub>2</sub> in the tissues unloads it. CO ties up hemoglobin. Breathing rate sets CO<sub>2</sub>, and so blood pH. Acid shifts enamel toward dissolving, and saliva and fluoride shift it back.</li>",
+     "count": 1,
+     "note": "C 13.4: plain-language rewrite"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598048\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597489": {
+   "file": "drafts/ch11/11.0_chapter_intro.html",
+   "section": "11.0",
+   "edits": [
+    {
+     "old": "<p>A few hours later, a respiratory therapist prepares a nebulizer treatment as ordered: a small volume of a concentrated medication solution is diluted with sterile saline to the volume the nebulizer needs, and the mist carries the medication into his airways. Both jobs, choosing the IV fluid and preparing the dilution, depend on <strong>concentration</strong>: how much solute is dissolved in how much solution.</p>",
+     "new": "<p>A few hours later, a respiratory therapist prepares a nebulizer treatment as ordered. A small volume of a concentrated medication solution is diluted with sterile saline to the volume the nebulizer needs, and the mist carries the medication into his airways. Both jobs, choosing the IV fluid and preparing the dilution, depend on <strong>concentration</strong>: how much solute is dissolved in how much solution.</p>",
+     "count": 1,
+     "note": "C 11.0: plain-language rewrite"
+    }
+   ],
+   "print_rule": false
+  },
+  "597894": {
+   "file": "drafts/ch04/4.4_naming_molecular.html",
+   "section": "4.4",
+   "edits": [
+    {
+     "old": "<p>Respiratory therapists in neonatal intensive care units deliver <strong>inhaled nitric oxide</strong>, NO (nitrogen monoxide), to some newborns with severe lung blood-pressure problems; the gas relaxes blood vessels in the lungs. It is a different compound from nitrous oxide (N<sub>2</sub>O) and from nitrogen dioxide (NO<sub>2</sub>), which is toxic and can form when NO meets oxygen, so delivery systems monitor NO<sub>2</sub> levels. Carbon monoxide, CO, is another molecule every RT knows: it binds hemoglobin far more tightly than O<sub>2</sub> does, and a standard pulse oximeter cannot tell the difference (Chapter 3).</p>",
+     "new": "<p>Respiratory therapists in neonatal intensive care units deliver <strong>inhaled nitric oxide</strong>, NO (nitrogen monoxide), to some newborns with severe lung blood-pressure problems. The gas relaxes blood vessels in the lungs. It is a different compound from nitrous oxide (N<sub>2</sub>O) and from nitrogen dioxide (NO<sub>2</sub>). NO<sub>2</sub> is toxic and can form when NO meets oxygen, so delivery systems monitor NO<sub>2</sub> levels. Carbon monoxide, CO, is another molecule every RT knows. It binds hemoglobin far more tightly than O<sub>2</sub> does, and a standard pulse oximeter cannot tell the difference (Chapter 3).</p>",
+     "count": 1,
+     "note": "C 4.4: plain-language rewrite"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597894\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597862": {
+   "file": "drafts/ch02/2.1_atomic_theory.html",
+   "section": "2.1",
+   "edits": [
+    {
+     "old": "<p>On exams, connect each scientist to the <em>evidence</em> and the <em>conclusion</em>, not just a name: Dalton (mass ratios in compounds &rarr; atoms combine in whole-number ratios), Thomson (cathode rays bend toward + &rarr; electrons exist; plum pudding), Rutherford (a few alpha particles bounce back &rarr; tiny, dense, positive nucleus). Rutherford later named the proton, and in 1932 James Chadwick found the neutral neutron, which explained why nuclei weigh more than their protons alone.</p>",
+     "new": "<p>On exams, connect each scientist to the <em>evidence</em> and the <em>conclusion</em>, not just a name. Dalton: mass ratios in compounds &rarr; atoms combine in whole-number ratios. Thomson: cathode rays bend toward + &rarr; electrons exist (the plum pudding model). Rutherford: a few alpha particles bounce back &rarr; a tiny, dense, positive nucleus. Rutherford later named the proton. In 1932 James Chadwick found the neutral neutron, which explained why nuclei weigh more than their protons alone.</p>",
+     "count": 1,
+     "note": "C 2.1: plain-language rewrite"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597862\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598063": {
+   "file": "drafts/ch14/14.6_radiation_health.html",
+   "section": "14.6",
+   "edits": [
+    {
+     "old": "<li><strong>Thinking alpha emitters are always harmless because skin stops them</strong>: breathed in or swallowed, as radon and its decay products are, alpha emitters deliver their very high ionizing power straight to living cells.</li>",
+     "new": "<li><strong>Thinking alpha emitters are always harmless because skin stops them</strong>: when they are breathed in or swallowed, as radon and its decay products are, alpha emitters deliver their very high ionizing power straight to living cells.</li>",
+     "count": 1,
+     "note": "C 14.6: plain-language rewrite"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598063\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598091": {
+   "file": "drafts/ch01/1.3.3_reading_tools.html",
+   "section": "1.3.3",
+   "edits": [
+    {
+     "old": " units and significant figures required, are also part of the lab practical.</p>",
+     "new": " units and significant figures required, are also part of the lab practical.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/1a/\" target=\"_blank\" rel=\"noopener\">Experiment 1a &ndash; Making Measurements (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl1a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl1a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl1a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 1.3.3: Virtual Lab Hub line(s) 1a"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598091\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.3.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597682": {
+   "file": "drafts/ch01/1.9_density.html",
+   "section": "1.9",
+   "edits": [
+    {
+     "old": "e, and comparing them with the known value tells you how accurate they were.</p>",
+     "new": "e, and comparing them with the known value tells you how accurate they were.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/1a/\" target=\"_blank\" rel=\"noopener\">Experiment 1a &ndash; Making Measurements (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl1a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl1a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl1a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 1.9: Virtual Lab Hub line(s) 1a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597682\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.9: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597928": {
+   "file": "drafts/ch06/6.7_empirical_molecular.html",
+   "section": "6.7",
+   "edits": [
+    {
+     "old": "nd a hot crucible can burn you. If you must touch the crucible, wear gloves.</p>",
+     "new": "nd a hot crucible can burn you. If you must touch the crucible, wear gloves.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/5a/\" target=\"_blank\" rel=\"noopener\">Experiment 5a &ndash; Empirical Formula (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl5a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl5a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl5a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 6.7: Virtual Lab Hub line(s) 5a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597928\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597948": {
+   "file": "drafts/ch07/7.5_precipitation.html",
+   "section": "7.5",
+   "edits": [
+    {
+     "old": "cting what you see in the test tube to the equations in Sections 7.3 to 7.7.</p>",
+     "new": "cting what you see in the test tube to the equations in Sections 7.3 to 7.7.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/10a/\" target=\"_blank\" rel=\"noopener\">Experiment 10a &ndash; Types of Reactions (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl10a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl10a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl10a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 7.5: Virtual Lab Hub line(s) 10a"
+    },
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597948\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597964": {
+   "file": "drafts/ch08/8.3_solutions_gases.html",
+   "section": "8.3",
+   "edits": [
+    {
+     "old": "ature, and pressure let you check the gas laws you will study in Chapter 10.</p>",
+     "new": "ature, and pressure let you check the gas laws you will study in Chapter 10.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/8a/\" target=\"_blank\" rel=\"noopener\">Experiment 8a &ndash; Determination of the Gas Constant R (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl8a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl8a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl8a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 8.3: Virtual Lab Hub line(s) 8a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597964\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597966": {
+   "file": "drafts/ch08/8.5_percent_yield.html",
+   "section": "8.5",
+   "edits": [
+    {
+     "old": "ltrate lower it; crystals that are still wet raise it, sometimes above 100%.</p>",
+     "new": "ltrate lower it; crystals that are still wet raise it, sometimes above 100%.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/11a/\" target=\"_blank\" rel=\"noopener\">Experiment 11a &ndash; Synthesis of Alum (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl11a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl11a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl11a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 8.5: Virtual Lab Hub line(s) 11a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597966\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597982": {
+   "file": "drafts/ch09/9.3_heat_units.html",
+   "section": "9.3",
+   "edits": [
+    {
+     "old": "down, the process is endothermic. Your own data decide which solid is which.</p>",
+     "new": "down, the process is endothermic. Your own data decide which solid is which.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/7a/\" target=\"_blank\" rel=\"noopener\">Experiment 7a &ndash; Calorimetry (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl7a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl7a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl7a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 9.3: Virtual Lab Hub line(s) 7a"
+    },
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597982\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597984": {
+   "file": "drafts/ch09/9.5_phase_changes.html",
+   "section": "9.5",
+   "edits": [
+    {
+     "old": "f fusion. The mass of ice comes from the increase in the calorimeter's mass.</p>",
+     "new": "f fusion. The mass of ice comes from the increase in the calorimeter's mass.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/7a/\" target=\"_blank\" rel=\"noopener\">Experiment 7a &ndash; Calorimetry (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl7a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl7a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl7a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 9.5: Virtual Lab Hub line(s) 7a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597984\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598004": {
+   "file": "drafts/ch10/10.6_dalton.html",
+   "section": "10.6",
+   "edits": [
+    {
+     "old": "nmatched water level, a trapped bubble, oxide on the ribbon) is most likely.</p>",
+     "new": "nmatched water level, a trapped bubble, oxide on the ribbon) is most likely.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/8a/\" target=\"_blank\" rel=\"noopener\">Experiment 8a &ndash; Determination of the Gas Constant R (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl8a.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl8a\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl8a</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 10.6: Virtual Lab Hub line(s) 8a"
+    },
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598004\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598020": {
+   "file": "drafts/ch11/11.5_titration.html",
+   "section": "11.5",
+   "edits": [
+    {
+     "old": "ng readings, and keep the unrounded values in your calculator until the end.</p>",
+     "new": "ng readings, and keep the unrounded values in your calculator until the end.</p>\n<p style=\"font-size:0.95em;\"><strong>Virtual lab:</strong> <a href=\"https://itsdrdan.github.io/chem3alabs/labs/12b/\" target=\"_blank\" rel=\"noopener\">Experiment 12b &ndash; Determination of Citric Acid in Soda (simulation)</a></p>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/vl12b.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/vl12b\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This simulation runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/vl12b</strong>.</p></div>\n",
+     "count": 1,
+     "note": "B 11.5: Virtual Lab Hub line(s) 12b"
+    },
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598020\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597685": {
+   "file": "drafts/ch01/1.13_practice_games.html",
+   "section": "1.13",
+   "edits": [
+    {
+     "old": "or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/1-13h</strong>.</p></div>\n\n",
+     "new": "or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/1-13h</strong>.</p></div>\n\n<h2>Isolation Station (Algebra for Chemistry)</h2>\n<p>Rearrange chemistry equations step by step, then plug in the numbers: the density and percent formulas from this chapter. Each step gives feedback, and a &ldquo;Show me how&rdquo; button walks through it.</p>\n<div class=\"hideprint dd-noprint\">\n<p style=\"font-size:0.9em;\"><a href=\"https://itsdrdan.github.io/algebratrainer/?course=3A\" target=\"_blank\" rel=\"noopener\">Open Isolation Station in a new tab</a>. Game by ItsDrDan (all rights reserved; linked, not part of the licensed text).</p>\n</div>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/1-13i.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/1-13i\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This game runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/1-13i</strong>. Game by ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n\n",
+     "count": 1,
+     "note": "D 1.13: Isolation Station (link + QR)"
+    }
+   ],
+   "print_rule": false
+  },
+  "598007": {
+   "file": "drafts/ch10/10.9_practice_games.html",
+   "section": "10.9",
+   "edits": [
+    {
+     "old": "or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/10-9d</strong>.</p></div>\n\n",
+     "new": "or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/10-9d</strong>.</p></div>\n\n<h2>Isolation Station (Algebra for Chemistry)</h2>\n<p>Rearrange chemistry equations step by step, then plug in the numbers: the gas laws from this chapter, such as solving P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> or PV = nRT for one variable. Each step gives feedback, and a &ldquo;Show me how&rdquo; button walks through it.</p>\n<div class=\"hideprint dd-noprint\">\n<p style=\"font-size:0.9em;\"><a href=\"https://itsdrdan.github.io/algebratrainer/?course=3A\" target=\"_blank\" rel=\"noopener\">Open Isolation Station in a new tab</a>. Game by ItsDrDan (all rights reserved; linked, not part of the licensed text).</p>\n</div>\n<div class=\"showprint\" style=\"font-size:0.9em;overflow:hidden;\"><img src=\"https://itsdrdan.github.io/CHEM3Atextbook/qr/10-9e.svg\" alt=\"QR code for itsdrdan.github.io/CHEM3Atextbook/t/10-9e\" width=\"96\" height=\"96\" style=\"float:right;width:96px;height:96px;margin:0 0 6px 12px;\" /><p>This game runs online. Scan the QR code or go to <strong>itsdrdan.github.io/CHEM3Atextbook/t/10-9e</strong>. Game by ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n\n",
+     "count": 1,
+     "note": "D 10.9: Isolation Station (link + QR)"
+    }
+   ],
+   "print_rule": false
+  },
+  "597677": {
+   "file": "drafts/ch01/1.1_scientific_method.html",
+   "section": "1.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597677\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597495": {
+   "file": "drafts/ch01/1.2_taking_measurements.html",
+   "section": "1.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597495\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597593": {
+   "file": "drafts/ch01/1.2.1_scientific_notation.html",
+   "section": "1.2.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597593\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.2.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597594": {
+   "file": "drafts/ch01/1.2.2_units.html",
+   "section": "1.2.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597594\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.2.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597496": {
+   "file": "drafts/ch01/1.3_significant_figures.html",
+   "section": "1.3",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597496\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597595": {
+   "file": "drafts/ch01/1.3.1_sig_figs_precision.html",
+   "section": "1.3.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597595\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.3.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597596": {
+   "file": "drafts/ch01/1.3.2_sig_figs_calculations.html",
+   "section": "1.3.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597596\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.3.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597497": {
+   "file": "drafts/ch01/1.4_conversions.html",
+   "section": "1.4",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597497\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597597": {
+   "file": "drafts/ch01/1.4.1_unit_conversions.html",
+   "section": "1.4.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597597\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.4.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597598": {
+   "file": "drafts/ch01/1.4.2_multistep.html",
+   "section": "1.4.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597598\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.4.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597599": {
+   "file": "drafts/ch01/1.4.3_units_powers.html",
+   "section": "1.4.3",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597599\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.4.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598092": {
+   "file": "drafts/ch01/1.4.4_word_problems_dosage.html",
+   "section": "1.4.4",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598092\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.4.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598093": {
+   "file": "drafts/ch01/1.4.5_percents.html",
+   "section": "1.4.5",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598093\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.4.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597678": {
+   "file": "drafts/ch01/1.5_classifying_matter.html",
+   "section": "1.5",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597678\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597679": {
+   "file": "drafts/ch01/1.6_states_of_matter.html",
+   "section": "1.6",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597679\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597681": {
+   "file": "drafts/ch01/1.8_properties_and_changes.html",
+   "section": "1.8",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597681\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.8: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597498": {
+   "file": "drafts/ch01/1.9.1_density_conversion.html",
+   "section": "1.9.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597498\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.9.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597683": {
+   "file": "drafts/ch01/1.10_chapter_guide.html",
+   "section": "1.10",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597683\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.10: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597684": {
+   "file": "drafts/ch01/1.11_practice_problems.html",
+   "section": "1.11",
+   "edits": [
+    {
+     "old": " rel=\"noopener\">CC BY 4.0</a>. All problems are original to this book.</p></div>",
+     "new": " rel=\"noopener\">CC BY 4.0</a>. All problems are original to this book.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597684\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.11: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597500": {
+   "file": "drafts/ch01/1.12_measurement_exercises.html",
+   "section": "1.12",
+   "edits": [
+    {
+     "old": " newly written for this book. All exercises are original to this book.</p></div>",
+     "new": " newly written for this book. All exercises are original to this book.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597500\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 1.12: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597863": {
+   "file": "drafts/ch02/2.2_subatomic_particles.html",
+   "section": "2.2",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597863\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597864": {
+   "file": "drafts/ch02/2.3_periodic_table.html",
+   "section": "2.3",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597864\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597865": {
+   "file": "drafts/ch02/2.4_ions.html",
+   "section": "2.4",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597865\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597866": {
+   "file": "drafts/ch02/2.5_isotopes.html",
+   "section": "2.5",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597866\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597867": {
+   "file": "drafts/ch02/2.6_atomic_mass.html",
+   "section": "2.6",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597867\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597868": {
+   "file": "drafts/ch02/2.7_chapter_guide.html",
+   "section": "2.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597868\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597869": {
+   "file": "drafts/ch02/2.8_practice_problems.html",
+   "section": "2.8",
+   "edits": [
+    {
+     "old": "n 2.1 gold foil problem come from a simulation, not a real experiment.</p></div>",
+     "new": "n 2.1 gold foil problem come from a simulation, not a real experiment.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597869\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 2.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597878": {
+   "file": "drafts/ch03/3.1_light.html",
+   "section": "3.1",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597878\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597881": {
+   "file": "drafts/ch03/3.4_electron_configurations.html",
+   "section": "3.4",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597881\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597882": {
+   "file": "drafts/ch03/3.5_valence_electrons.html",
+   "section": "3.5",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597882\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597883": {
+   "file": "drafts/ch03/3.6_periodic_trends.html",
+   "section": "3.6",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597883\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597884": {
+   "file": "drafts/ch03/3.7_chapter_guide.html",
+   "section": "3.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597884\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597885": {
+   "file": "drafts/ch03/3.8_practice_problems.html",
+   "section": "3.8",
+   "edits": [
+    {
+     "old": "the Mixed Review is an illustrative value, not a device specification.</p></div>",
+     "new": "the Mixed Review is an illustrative value, not a device specification.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597885\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 3.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597891": {
+   "file": "drafts/ch04/4.1_formulas_and_types.html",
+   "section": "4.1",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597891\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597893": {
+   "file": "drafts/ch04/4.3_naming_ionic.html",
+   "section": "4.3",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597893\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597895": {
+   "file": "drafts/ch04/4.5_naming_acids.html",
+   "section": "4.5",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597895\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597897": {
+   "file": "drafts/ch04/4.7_chapter_guide.html",
+   "section": "4.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597897\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597898": {
+   "file": "drafts/ch04/4.8_practice_problems.html",
+   "section": "4.8",
+   "edits": [
+    {
+     "old": " for context only; they are not dosing, treatment, or safety guidance.</p></div>",
+     "new": " for context only; they are not dosing, treatment, or safety guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597898\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 4.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597906": {
+   "file": "drafts/ch05/5.1_the_mole.html",
+   "section": "5.1",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597906\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597907": {
+   "file": "drafts/ch05/5.2_molar_mass.html",
+   "section": "5.2",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597907\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597908": {
+   "file": "drafts/ch05/5.3_mass_moles_particles.html",
+   "section": "5.3",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597908\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597909": {
+   "file": "drafts/ch05/5.4_moles_within_formula.html",
+   "section": "5.4",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597909\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598089": {
+   "file": "drafts/ch05/5.5_putting_it_together.html",
+   "section": "5.5",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598089\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597910": {
+   "file": "drafts/ch05/5.6_chapter_guide.html",
+   "section": "5.6",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597910\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597911": {
+   "file": "drafts/ch05/5.7_practice_problems.html",
+   "section": "5.7",
+   "edits": [
+    {
+     "old": "or practicing chemistry only and are not dosing or treatment guidance.</p></div>",
+     "new": "or practicing chemistry only and are not dosing or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597911\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 5.7: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597922": {
+   "file": "drafts/ch06/6.1_ionic_bonding.html",
+   "section": "6.1",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597922\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597923": {
+   "file": "drafts/ch06/6.2_covalent_bonds.html",
+   "section": "6.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597923\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597925": {
+   "file": "drafts/ch06/6.4_vsepr.html",
+   "section": "6.4",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597925\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597926": {
+   "file": "drafts/ch06/6.5_polarity.html",
+   "section": "6.5",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597926\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597927": {
+   "file": "drafts/ch06/6.6_percent_composition.html",
+   "section": "6.6",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597927\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597929": {
+   "file": "drafts/ch06/6.8_chapter_guide.html",
+   "section": "6.8",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597929\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.8: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597930": {
+   "file": "drafts/ch06/6.9_practice_problems.html",
+   "section": "6.9",
+   "edits": [
+    {
+     "old": "for practicing chemistry only and is not dosing or treatment guidance.</p></div>",
+     "new": "for practicing chemistry only and is not dosing or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597930\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.9: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597932": {
+   "file": "drafts/ch06/6.11_going_further.html",
+   "section": "6.11",
+   "edits": [
+    {
+     "old": "and \"Exceptions to the Octet Rule\" from earlier versions of this book.</p></div>",
+     "new": "and \"Exceptions to the Octet Rule\" from earlier versions of this book.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597932\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 6.11: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597944": {
+   "file": "drafts/ch07/7.1_chemical_equations.html",
+   "section": "7.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597944\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597945": {
+   "file": "drafts/ch07/7.2_balancing.html",
+   "section": "7.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597945\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597946": {
+   "file": "drafts/ch07/7.3_reaction_patterns.html",
+   "section": "7.3",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597946\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597947": {
+   "file": "drafts/ch07/7.4_solubility.html",
+   "section": "7.4",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597947\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597949": {
+   "file": "drafts/ch07/7.6_acid_base_gas.html",
+   "section": "7.6",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597949\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597951": {
+   "file": "drafts/ch07/7.8_activity_series.html",
+   "section": "7.8",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597951\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.8: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597952": {
+   "file": "drafts/ch07/7.9_chapter_guide.html",
+   "section": "7.9",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597952\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.9: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597953": {
+   "file": "drafts/ch07/7.10_practice_problems.html",
+   "section": "7.10",
+   "edits": [
+    {
+     "old": "for practicing chemistry only and is not dosing or treatment guidance.</p></div>",
+     "new": "for practicing chemistry only and is not dosing or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597953\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.10: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597955": {
+   "file": "drafts/ch07/7.12_going_further.html",
+   "section": "7.12",
+   "edits": [
+    {
+     "old": "rts of \"Oxidation-Reduction\" pages from earlier versions of this book.</p></div>",
+     "new": "rts of \"Oxidation-Reduction\" pages from earlier versions of this book.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597955\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 7.12: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597962": {
+   "file": "drafts/ch08/8.1_mole_ratios.html",
+   "section": "8.1",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597962\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597963": {
+   "file": "drafts/ch08/8.2_mass_to_mass.html",
+   "section": "8.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597963\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597965": {
+   "file": "drafts/ch08/8.4_limiting_reactant.html",
+   "section": "8.4",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597965\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597967": {
+   "file": "drafts/ch08/8.6_enthalpy.html",
+   "section": "8.6",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597967\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597968": {
+   "file": "drafts/ch08/8.7_chapter_guide.html",
+   "section": "8.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597968\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597969": {
+   "file": "drafts/ch08/8.8_practice_problems.html",
+   "section": "8.8",
+   "edits": [
+    {
+     "old": "for practicing chemistry only and is not dosing or treatment guidance.</p></div>",
+     "new": "for practicing chemistry only and is not dosing or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597969\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 8.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597980": {
+   "file": "drafts/ch09/9.1_energy.html",
+   "section": "9.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597980\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597981": {
+   "file": "drafts/ch09/9.2_temperature.html",
+   "section": "9.2",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597981\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597983": {
+   "file": "drafts/ch09/9.4_specific_heat.html",
+   "section": "9.4",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597983\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597985": {
+   "file": "drafts/ch09/9.6_imf.html",
+   "section": "9.6",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597985\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597986": {
+   "file": "drafts/ch09/9.7_liquids_solids.html",
+   "section": "9.7",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597986\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597987": {
+   "file": "drafts/ch09/9.8_vapor_pressure_ranking.html",
+   "section": "9.8",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597987\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.8: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597988": {
+   "file": "drafts/ch09/9.9_chapter_guide.html",
+   "section": "9.9",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597988\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.9: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "597989": {
+   "file": "drafts/ch09/9.10_practice_problems.html",
+   "section": "9.10",
+   "edits": [
+    {
+     "old": "ing chemistry only and are not medical, dosing, or treatment guidance.</p></div>",
+     "new": "ing chemistry only and are not medical, dosing, or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597989\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 9.10: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "597999": {
+   "file": "drafts/ch10/10.1_kmt.html",
+   "section": "10.1",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=597999\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598000": {
+   "file": "drafts/ch10/10.2_pressure.html",
+   "section": "10.2",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598000\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598001": {
+   "file": "drafts/ch10/10.3_gas_laws.html",
+   "section": "10.3",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598001\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598002": {
+   "file": "drafts/ch10/10.4_ideal_gas_law.html",
+   "section": "10.4",
+   "edits": [
+    {
+     "old": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>",
+     "new": "sDrDan (all rights reserved; embedded, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598002\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598003": {
+   "file": "drafts/ch10/10.5_gas_stoichiometry.html",
+   "section": "10.5",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598003\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598005": {
+   "file": "drafts/ch10/10.7_chapter_guide.html",
+   "section": "10.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598005\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598006": {
+   "file": "drafts/ch10/10.8_practice_problems.html",
+   "section": "10.8",
+   "edits": [
+    {
+     "old": "ing chemistry only and are not medical, diving, or treatment guidance.</p></div>",
+     "new": "ing chemistry only and are not medical, diving, or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598006\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 10.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "598016": {
+   "file": "drafts/ch11/11.1_solutions_form.html",
+   "section": "11.1",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598016\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598017": {
+   "file": "drafts/ch11/11.2_solubility_t_p.html",
+   "section": "11.2",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598017\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598018": {
+   "file": "drafts/ch11/11.3_concentration.html",
+   "section": "11.3",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598018\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598021": {
+   "file": "drafts/ch11/11.6_colligative.html",
+   "section": "11.6",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598021\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598022": {
+   "file": "drafts/ch11/11.7_chapter_guide.html",
+   "section": "11.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598022\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598023": {
+   "file": "drafts/ch11/11.8_practice_problems.html",
+   "section": "11.8",
+   "edits": [
+    {
+     "old": "ing chemistry only and are not medical, diving, or treatment guidance.</p></div>",
+     "new": "ing chemistry only and are not medical, diving, or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598023\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 11.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "598031": {
+   "file": "drafts/ch12/12.2_bronsted_lowry.html",
+   "section": "12.2",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598031\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598032": {
+   "file": "drafts/ch12/12.3_strong_weak.html",
+   "section": "12.3",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598032\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598033": {
+   "file": "drafts/ch12/12.4_water_kw.html",
+   "section": "12.4",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598033\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598035": {
+   "file": "drafts/ch12/12.6_buffers.html",
+   "section": "12.6",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598035\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.6: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598036": {
+   "file": "drafts/ch12/12.7_chapter_guide.html",
+   "section": "12.7",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598036\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598037": {
+   "file": "drafts/ch12/12.8_practice_problems.html",
+   "section": "12.8",
+   "edits": [
+    {
+     "old": "r practicing chemistry only and are not medical or treatment guidance.</p></div>",
+     "new": "r practicing chemistry only and are not medical or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598037\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 12.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "598045": {
+   "file": "drafts/ch13/13.1_rates.html",
+   "section": "13.1",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598045\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.1: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598046": {
+   "file": "drafts/ch13/13.2_dynamic.html",
+   "section": "13.2",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598046\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598047": {
+   "file": "drafts/ch13/13.3_k.html",
+   "section": "13.3",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598047\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598049": {
+   "file": "drafts/ch13/13.5_chapter_guide.html",
+   "section": "13.5",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598049\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598050": {
+   "file": "drafts/ch13/13.6_practice_problems.html",
+   "section": "13.6",
+   "edits": [
+    {
+     "old": "ing chemistry only and are not medical, treatment, or safety guidance.</p></div>",
+     "new": "ing chemistry only and are not medical, treatment, or safety guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598050\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.6: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "598052": {
+   "file": "drafts/ch13/13.8_going_further.html",
+   "section": "13.8",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598052\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 13.8: feedback line"
+    }
+   ],
+   "print_rule": true
+  },
+  "598059": {
+   "file": "drafts/ch14/14.2_decay.html",
+   "section": "14.2",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598059\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.2: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598060": {
+   "file": "drafts/ch14/14.3_half_life.html",
+   "section": "14.3",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598060\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.3: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598061": {
+   "file": "drafts/ch14/14.4_radiocarbon.html",
+   "section": "14.4",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598061\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.4: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598062": {
+   "file": "drafts/ch14/14.5_fission_fusion.html",
+   "section": "14.5",
+   "edits": [
+    {
+     "old": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>",
+     "new": "l rights reserved; embedded or linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598062\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.5: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598071": {
+   "file": "drafts/ch14/14.7_medicine.html",
+   "section": "14.7",
+   "edits": [
+    {
+     "old": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>",
+     "new": "mistry 2e</i></a> (CC BY 4.0), with the credits given in each caption.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598071\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.7: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598064": {
+   "file": "drafts/ch14/14.8_chapter_guide.html",
+   "section": "14.8",
+   "edits": [
+    {
+     "old": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>",
+     "new": "ItsDrDan (all rights reserved; linked, not part of the licensed text).</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598064\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.8: feedback line"
+    }
+   ],
+   "print_rule": false
+  },
+  "598065": {
+   "file": "drafts/ch14/14.9_practice_problems.html",
+   "section": "14.9",
+   "edits": [
+    {
+     "old": "r practicing chemistry only and are not medical or treatment guidance.</p></div>",
+     "new": "r practicing chemistry only and are not medical or treatment guidance.</p></div>\n<div class=\"hideprint dd-noprint dd-report\" style=\"margin:1.5em 0 0.5em;padding-top:8px;border-top:1px solid #d9deea;font-size:0.9em;\"><p>Was something on this page confusing or wrong? <a style=\"text-decoration:underline\" href=\"https://itsdrdan.github.io/CHEM3Atextbook/report.html?p=598065\" target=\"_blank\" rel=\"noopener\">Tell the author</a> (no name is sent).</p></div>\n",
+     "count": 1,
+     "note": "A 14.9: feedback line"
+    }
+   ],
+   "print_rule": true
+  }
+ }
+}

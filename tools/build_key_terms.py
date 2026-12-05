@@ -135,3 +135,7 @@ for ch in chs:
     assert s.count('\\(') == s.count('\\)')
     open(f, 'w').write(s)
     print(f, 'equations', len(EQ.get(ch, [])), 'terms', sum(1 for g in G if g['section'].split('.')[0] == str(ch)))
+# Keep numbers with their units in the new Key Equations (2026-12-04): without this step a rebuild drops the braces that
+# tools/math_unit_groups.py adds, and the 3.7, 5.6, 9.9 and 10.7 guides differ from the published pages.
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'math_unit_groups.py')], check=True)
