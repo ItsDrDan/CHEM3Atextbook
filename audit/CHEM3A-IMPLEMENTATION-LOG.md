@@ -142,3 +142,11 @@ The retest is logged in `CHEM3A-PDF-AND-WEB-QA.md`. One defect from this session
 - **`tools/build_key_terms.py`:** now writes the MathJax arrow in the Key Terms tables. The glossary itself (`backmatter/glossary_3A.json`, page 597477) keeps ⇄, because glossary pop-ups cannot show math, so two glossary definitions still print the small arrow.
 - **Found while rebuilding:** rerunning `build_key_terms.py` also changes the 3.7, 5.6, 9.9 and 10.7 guides (one line each), so those drafts differ from what the builder makes. They were left alone; check them before the next Key Terms rebuild.
 - **Next:** recompile the full book and check: 0 "Not loading", 0 "Open … in a new tab" except the "How to use this page" sentence, 237 QR blocks, and ⇄ only in the glossary.
+
+## Batch P2 published, 2026-12-04 (Dr. Kwasniewski: "Push and publish")
+
+- **Repo:** pushed to main (d75dbc1). `report.html` and all 15 new `t/` and 15 new `qr/` files were checked live on GitHub Pages (HTTP 200) before any page was saved.
+- **Dry run:** all 137 live draft pages were read signed in. Every replacement matched once. Eight of them matched only after writing their quote marks as `&quot;`, which is how LibreTexts stores `"` in text: five rewrites (3.3, 4.2 ×2, 4.6, 12.1, 12.5) and the feedback-line anchors on 6.11 and 7.12. The content is the same; the repo drafts keep plain quotes.
+- **Pilot (9.3, 597982), saved first:** on screen, the feedback line sits after the Attribution box and before LibreTexts' own footer, the Virtual lab line reads "Experiment 7a – Calorimetry (simulation)", the QR blocks are hidden on screen, and there are no math errors.
+- **Rollout:** the other 136 pages were saved. Each was re-read just before saving (none had changed since the dry run) and read back after. Every page that should have a feedback line has one; all 17 Virtual lab lines (16 boxes; 1.0 has two) and both Isolation Station sections are in place; the print rule is in place; no math errors.
+- **Test report:** one report marked "TEST" was sent from the live `report.html?p=597982`. The receiver's `?reports=1&fresh=1` lists `textbook-3a`, `9.3 (page 597982)`, "Something else", 1 open. The row still needs deleting in the sheet.
