@@ -14,6 +14,16 @@
     {
       "what": "Exam-practice widget (3A copy)",
       "where": "js/fbx.js"
+    },
+    {
+      "what": "Print QR builder: hides an online box's link line in print and prints a QR code + short address (t/<code>, qr/<code>.svg) instead",
+      "where": "tools/print_qr_build.py",
+      "use": "<python with segno> tools/print_qr_build.py; skips boxes already converted; same method as the 3B book"
+    },
+    {
+      "what": "\"Tell the author\" page feedback form (neutral wording): posts {type:report, game:textbook-3a} to the shared stats script's Question reports tab",
+      "where": "report.html",
+      "use": "link each page to report.html?p=<LibreTexts page id>; section titles from tools/page_titles_2026-12-04.json"
     }
   ]
 }
