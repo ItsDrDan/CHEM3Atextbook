@@ -130,3 +130,15 @@ The retest is logged in `CHEM3A-PDF-AND-WEB-QA.md`. One defect from this session
 - **Title page (597474, PDF p. 2):** the empty `pdf-title-author` line now reads "Daniel Kwasniewski / Adapted from *Introductory Chemistry, Atoms First for FCC*, compiled by Seth Yates" (read back).
 - **Cover (PDF p. 1) "Unknown":** not fixable from this account. The cover author comes from the site's author records (`Template:Custom/Data/Authors`, read-only for faculty), which have no entry for Kwasniewski or Yates, and the root page has no `authorname:` tag. A ready-to-send request is in `audit/LIBRETEXTS-COVER-AUTHOR-REQUEST.md`. Conductor's project settings were not checked, because Conductor needs a separate LibreOne sign-in.
 - **Conductor checked (signed in, 2026-11-17):** project DTvJm7TcCY (`GET /api/v1/project`) has no author fields. It holds `libreCoverID` 597470, leads [Daniel Kwasniewski], visibility private, `hasCommonsBook` false, `bookData` empty. So nothing in Conductor sets the cover author; the LibreTexts support request is the only route.
+
+## Print batch P1 published, 2026-12-04 (Dr. Kwasniewski: "Push and publish")
+
+- **Repo:** pushed to main (0d073ff). All 237 `t/` redirect pages and 237 `qr/` images were checked live on GitHub Pages (HTTP 200) before any page was saved.
+- **Dry run:** all 133 live draft pages were read signed in. Every box and game-link line matched exactly once, and the arrow counts matched. The only exception: the 12.7 and 13.5 guides each had one extra `&#8644;` in their Key Terms table (the repo draft had the ⇄ character there). It was converted too, and the drafts now match.
+- **Pilot (13.4, 598048), saved first:**
+  - On screen: 59 math blocks render, 35 of them arrows; no "Math Processing Error" and no raw `\(`. The link lines show; the print blocks are hidden.
+  - Single-page PDF: 3 QR blocks print with their short address and credit line, the arrows print full size in the math font, and 0 "Not loading" or "new tab" lines print.
+- **Rollout:** the other 132 pages were saved. Each one was re-read just before saving (no page had changed since the dry run) and read back after: 234 new print blocks (237 with the pilot), 0 `&#8644;` left, and the print rule in place where needed. No errors.
+- **`tools/build_key_terms.py`:** now writes the MathJax arrow in the Key Terms tables. The glossary itself (`backmatter/glossary_3A.json`, page 597477) keeps ⇄, because glossary pop-ups cannot show math, so two glossary definitions still print the small arrow.
+- **Found while rebuilding:** rerunning `build_key_terms.py` also changes the 3.7, 5.6, 9.9 and 10.7 guides (one line each), so those drafts differ from what the builder makes. They were left alone; check them before the next Key Terms rebuild.
+- **Next:** recompile the full book and check: 0 "Not loading", 0 "Open … in a new tab" except the "How to use this page" sentence, 237 QR blocks, and ⇄ only in the glossary.

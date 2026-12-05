@@ -120,7 +120,8 @@ def block(ch):
         syn = [x for x in g.get('synonyms', []) if len(x) > 1]; sym = [x for x in g.get('synonyms', []) if len(x) == 1]
         bits = (['also ' + ', '.join(syn)] if syn else []) + (['symbol ' + ', '.join(sym)] if sym else [])
         if bits: t += ' (' + '; '.join(bits) + ')'
-        d = g['definition'] + (' <i>(Going Further)</i>' if g.get('going_further') else '')
+        # the glossary keeps the plain arrow (its pop-ups cannot show math); on the page, ⇄ prints from a fallback font, so use MathJax (print batch P1)
+        d = g['definition'].replace('\u21c4', '\\(\\rightleftharpoons\\)') + (' <i>(Going Further)</i>' if g.get('going_further') else '')
         rows.append((t, f'<span lang="es">{ES[g["term"]]}</span>', d, link(g['section'])))
     out += ('<h2>Key Terms</h2>\n<p>The terms this chapter defines, in the order they are taught. Each section number links back to where the term is explained; '
             'the Glossary at the end of the book lists every term from A to Z. The <span lang="es">En español</span> column gives the Spanish term, for students who learned some chemistry in Spanish or study with family who speak it.</p>\n' + table(f'Key terms for Chapter {ch}', ['Term', '<span lang="es">En español</span>', 'Meaning', 'Section'], rows, ['22%', '20%', '48%', '10%']))
