@@ -357,8 +357,17 @@ const FBX_DIFF=['','● Easy','●● Medium','●●● Hard'];
 const fbxGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const fbxSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const FBX_REVIEW_GAP=4; // a missed question comes back after this many other answers
+/* OpenStax-style molar-mass sums (games/brand/mathfmt.v1.js, display only, 2026-12-08; ported from textbook/js/fbx.js): an explanation (w)
+   with a worked sum such as 2(14.007) + 8(1.008) + 32.06 + 4(15.999) = 132.134 → 132.13 g/mol shows the sum as a centered line.
+   Only w with an atomic-mass product changes, and only when a centered line results; q, c, y, answers and grading never do.
+   &rarr; &middot; &times; &minus; become the characters they display as (ddMath reads the ; in an entity as a semicolon).
+   If the page has no ddMath, it is loaded only when the items include such a sum; a page that already loads ddMath keeps its
+   own settings. If the layout would drop a character (ddMath.verify), or ddMath can't load, w shows as before. */
+const FBX_MM=/\d\((?:1\.008|12\.011?|14\.007|14\.01|15\.999|16\.00|30\.97|32\.06|32\.07|35\.45|19\.00|79\.90)\)/;
+function fbxMathLoad(items){try{if(window.ddMath||fbxMathLoad.t||!items.some(q=>FBX_MM.test(q.w||'')))return;fbxMathLoad.t=1;const sc=document.createElement('script');sc.src='https://itsdrdan.github.io/games/brand/mathfmt.v1.js';sc.onload=()=>{try{window.ddMath.config({vars:[],chem:true})}catch(e){}};document.head.appendChild(sc)}catch(e){}}
+function fbxW(w){if(!w||!window.ddMath||!FBX_MM.test(w))return w;try{const n=w.replace(/&rarr;/g,'→').replace(/&middot;/g,'·').replace(/&times;/g,'×').replace(/&minus;/g,'−'),o=window.ddMath.disp(n);return /class="dd-eq"/.test(o)&&!window.ddMath.verify(n,o).length?o:w}catch(e){return w}}
 function fbxMount(root,items,opts){
- opts=opts||{};items=(items||[]).filter(q=>q&&q.id&&Array.isArray(q.c)&&q.c.length===4);
+ opts=opts||{};items=(items||[]).filter(q=>q&&q.id&&Array.isArray(q.c)&&q.c.length===4);fbxMathLoad(items);
  if(root.__fbx)root.__fbx.destroy();
  const KEY=opts.storageKey||'fbx-progress',tk=q=>q.g||q.t;
  const TL=(opts.topics||[]).map(t=>Array.isArray(t)?t:[t.id,t.name,t.icon||'']),TN={},TI={};TL.forEach(([id,n,ic])=>{TN[id]=n;TI[id]=ic||''});
@@ -418,8 +427,8 @@ function fbxMount(root,items,opts){
   if(first){a[0]++;P.first++;P.streak++;P.best=Math.max(P.best,P.streak)}else{P.streak=0;P.miss=P.miss.filter(m=>m[0]!==q.id);P.miss.push([q.id,P.n+FBX_REVIEW_GAP])}
   P.cur=null;save();
   const L='ABCD'[S.order.indexOf(0)],txt=String(q.c[0]).startsWith('§')?'':' ('+q.c[0]+')',later='<small>🔁 This question will come back later for review.</small>';
-  const others=whyList(q);
-  fb(solved?'good':'info',(first?'✅ <b>Correct!</b> '+q.w:solved?'✅ <b>Got it on the second try.</b> '+q.w+later:`👀 ${lastWhy?lastWhy+' ':''}The answer is <b>${L}</b>${txt}. ${q.w}${later}`)+others);
+  const others=whyList(q),W=fbxW(q.w);
+  fb(solved?'good':'info',(first?'✅ <b>Correct!</b> '+W:solved?'✅ <b>Got it on the second try.</b> '+W+later:`👀 ${lastWhy?lastWhy+' ':''}The answer is <b>${L}</b>${txt}. ${W}${later}`)+others);
   const hadF=root.contains(document.activeElement)&&document.activeElement!==document.body;E('check').disabled=true;E('hintb').disabled=true;E('next').classList.add('go');buildSel();score();
   /* keyboard users: Check is now disabled, so keep focus inside the widget on the Next button (2026-11-17) */
   if(hadF||document.activeElement===document.body||document.activeElement===E('check')){try{E('next').focus({preventScroll:true})}catch(e){}}
