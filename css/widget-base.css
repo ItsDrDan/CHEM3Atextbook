@@ -53,13 +53,14 @@
 .fbx .fbx-opt.right{border-color:#4fa36a;background:#e8f7ec}.fbx .fbx-opt.right .fbx-L{background:#2e7d4a;color:#fff}
 .fbx .fbx-opt.wrong{border-color:#d9776f;background:#fdeeed}.fbx .fbx-opt.wrong .fbx-L{background:#b4473e;color:#fff}
 .fbx .fbx-opt:disabled{cursor:default;color:inherit}
-.fbx .fbx-btns{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:10px;margin-top:14px}
+.fbx .fbx-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.fbx .fbx-btn[hidden]{display:none}.fbx .fbx-check,.fbx .fbx-next.go{grid-column:1/-1}
 .fbx .fbx-btn{border:0;border-radius:14px;padding:11px 14px;font:inherit;font-weight:900;font-size:17px;cursor:pointer;min-height:48px;transition:transform .08s}
 .fbx .fbx-btn:active:not(:disabled){transform:translateY(2px)}.fbx .fbx-btn:disabled{opacity:.5;cursor:default}
-.fbx .fbx-check{background:linear-gradient(180deg,#5cb2e6,#3b8ccb);color:#fff;box-shadow:0 4px 0 #2d73a8}
-.fbx .fbx-hintb{background:#fff3c9;color:#5a4410;border:2px solid #efd27a;box-shadow:0 3px 0 #e0bd55}
-.fbx .fbx-next{background:#fff;color:#b5483d;border:2px solid #f2b8b0;box-shadow:0 3px 0 #ecc6c0}
-.fbx .fbx-next.go{background:linear-gradient(180deg,#ef8a7f,#de6658);color:#fff;border-color:transparent;box-shadow:0 4px 0 #b84c40}
+/* button standard (2026-12-09): Check Answer and, once answered, Next question are the one filled button; Skip is quiet */
+.fbx .fbx-check,.fbx .fbx-next.go{background:#4b57d1;color:#fff;border:0;box-shadow:0 3px 0 #3c47b8;min-height:54px}
+.fbx .fbx-hintb{background:#fff6e2;color:#80601a;border:1.5px solid #f0dca6;box-shadow:none}
+.fbx .fbx-next{background:#fff;color:#3c47b8;border:1.5px solid #d5d9e8;box-shadow:none;font-size:15px;min-height:44px}.fbx .fbx-next.go{font-size:17px;min-height:54px}
+
 .fbx .fbx-hint{margin-top:10px;border-radius:14px;padding:10px 14px;border-left:7px solid #efc94c;background:linear-gradient(90deg,#fff5d2,#fffbec);font-weight:600}
 .fbx .fbx-hint[hidden]{display:none}
 .fbx .fbx-fb{margin-top:10px;border-radius:14px;line-height:1.5}
@@ -73,7 +74,7 @@
  .fbx .fbx-card{padding:2px 0 0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}.fbx .fbx-card:before{display:none}
  .fbx .fbx-q{font-size:18px}
  .fbx .fbx-opts{grid-template-columns:1fr}
- .fbx .fbx-btns{grid-template-columns:1fr 1fr}.fbx .fbx-check{grid-column:1/-1}
+ .fbx .fbx-btns{grid-template-columns:1fr 1fr}
  .fbx .fbx-tsel{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.fbx *{transition:none!important}}

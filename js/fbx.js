@@ -385,8 +385,8 @@ function fbxMount(root,items,opts){
  root.classList.add('fbx');
  root.innerHTML=`<div class="fbx-card"><div class="fbx-head"><label class="fbx-tsel"><span>Topic</span><select aria-label="Choose a topic"></select></label><div class="fbx-score" aria-live="polite"></div></div>
 <div class="fbx-note" hidden></div><div class="fbx-meta"></div><div class="fbx-q"></div><div class="fbx-opts" role="group" aria-label="Answer choices"></div>
-<div class="fbx-btns"><button type="button" class="fbx-btn fbx-check">Check</button><button type="button" class="fbx-btn fbx-hintb">💡 Hint</button><button type="button" class="fbx-btn fbx-next">New Question ▸</button></div>
-<div class="fbx-hint" hidden></div><div class="fbx-fb" role="status" aria-live="polite"></div></div>`;
+<div class="fbx-hint" hidden></div><div class="fbx-fb" role="status" aria-live="polite"></div>
+<div class="fbx-btns"><button type="button" class="fbx-btn fbx-check">Check Answer</button><button type="button" class="fbx-btn fbx-hintb">💡 Hint</button><button type="button" class="fbx-btn fbx-next">Skip ↻</button></div></div>`;
  const E=c=>root.querySelector('.fbx-'+c),sel=E('tsel').querySelector('select');
  const inPool=q=>P.topic==='all'||tk(q)===P.topic,pool=()=>items.filter(inPool);
  function acc(t){const a=P.byT[t];return a&&a[1]?Math.round(100*a[0]/a[1])+'%':''}
@@ -406,7 +406,7 @@ function fbxMount(root,items,opts){
   return byId[P.deck.splice(i,1)[0]]}
  function show(q){S.q=q;S.order=opts.shuffle===false?[0,1,2,3]:shuf([0,1,2,3]);S_order_ref.o=S.order;S.sel=null;S.tries=0;S.done=false;S.hinted=false;P.cur=q?q.id:null;save();
   note(S.note);S.note='';E('hint').hidden=true;E('hint').innerHTML='';fb('','');
-  const ck=E('check'),hb=E('hintb'),nx=E('next');nx.classList.remove('go');
+  /* button standard (2026-12-09, hand-edited: build_fbx.py is gone): one filled button at a time. The button row sits under the explanation; before an answer it is Check Answer + Hint + a quiet Skip; once the question is over Check and Hint hide and Skip becomes the one filled Next question. */const ck=E('check'),hb=E('hintb'),nx=E('next');nx.classList.remove('go');nx.textContent='Skip ↻';ck.hidden=hb.hidden=false;
   if(!q){E('meta').innerHTML='';E('q').innerHTML='<div class="fbx-empty">No questions for this topic yet.</div>';E('opts').innerHTML='';ck.disabled=hb.disabled=true;score();return}
   ck.disabled=false;hb.disabled=!q.h;const t=tk(q);
   E('meta').innerHTML=`${S.again?'<span class="fbx-chip again">🔁 Review</span>':''}<span class="fbx-chip">${TI[t]?TI[t]+' ':''}${esc(tname(t))}</span>${q.k?'<span class="fbx-chip calc">🧮 Calculator</span>':''}<span class="fbx-chip lvl">${FBX_DIFF[q.d]||''}</span>`;
@@ -429,7 +429,7 @@ function fbxMount(root,items,opts){
   const L='ABCD'[S.order.indexOf(0)],txt=String(q.c[0]).startsWith('§')?'':' ('+q.c[0]+')',later='<small>🔁 This question will come back later for review.</small>';
   const others=whyList(q),W=fbxW(q.w);
   fb(solved?'good':'info',(first?'✅ <b>Correct!</b> '+W:solved?'✅ <b>Got it on the second try.</b> '+W+later:`👀 ${lastWhy?lastWhy+' ':''}The answer is <b>${L}</b>${txt}. ${W}${later}`)+others);
-  const hadF=root.contains(document.activeElement)&&document.activeElement!==document.body;E('check').disabled=true;E('hintb').disabled=true;E('next').classList.add('go');buildSel();score();
+  const hadF=root.contains(document.activeElement)&&document.activeElement!==document.body;E('check').disabled=true;E('hintb').disabled=true;E('check').hidden=E('hintb').hidden=true;E('next').classList.add('go');E('next').textContent='Next question →';buildSel();score();
   /* keyboard users: Check is now disabled, so keep focus inside the widget on the Next button (2026-11-17) */
   if(hadF||document.activeElement===document.body||document.activeElement===E('check')){try{E('next').focus({preventScroll:true})}catch(e){}}
   try{if(opts.onAnswer)opts.onAnswer(q,first,{solved,revealed:!solved,tries:S.tries+(solved?1:0),hinted:S.hinted,review:S.again,topic:tname(t),topicId:t})}catch(e){console.error(e)}
