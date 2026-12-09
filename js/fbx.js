@@ -1,4 +1,4 @@
-/* FBX Exam Practice module v1: built by /home/claude/fbx/build_fbx.py; re-run it instead of editing. Drawing code below is extracted verbatim from Final Boss (src.html). */
+/* FBX Exam Practice module v1. Edit this file by hand (build_fbx.py, which first built it, no longer exists); keep the inline copies in carbohydrates, aminoacids, functionalgroups and organicreactions in step. Drawing code below is extracted verbatim from Final Boss (src.html). */
 (function(){"use strict";
 const FBX_VERSION="1-3A"; /* CHEM 3A copy: adds q.y = per-choice feedback, aligned with q.c (y[0] = why the right answer is right) */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
