@@ -272,13 +272,13 @@ Q(T, "Radiologic technologists wear aprons made with lead to shield their bodies
   "Lead is <b>Pb</b>, from the Latin <i>plumbum</i>. Pd is palladium and P is phosphorus.", 1)
 
 Q(T, "Which highlighted element (A&ndash;D) on the periodic table outline is a <b>halogen</b>?",
-  ["B", "A", "C", "D"],
-  ["B is in group 17, the next-to-last column: the halogen family (F, Cl, Br, I).",
-   "A is in group 18, the last column: a noble gas, not a halogen.",
-   "C is in group 2: an alkaline earth metal.",
-   "D is in group 16, one column left of the halogens: the oxygen family (chalcogens)."],
+  ["Element B", "Element A", "Element C", "Element D"],
+  ["Element B is in group 17, the next-to-last column: the halogen family (F, Cl, Br, I).",
+   "Element A is in group 18, the last column: a noble gas, not a halogen.",
+   "Element C is in group 2: an alkaline earth metal.",
+   "Element D is in group 16, one column left of the halogens: the oxygen family (chalcogens)."],
   "Halogens are in group 17, one column left of the last column.",
-  "The halogens are group 17, the next-to-last column. Only <b>B</b> is there (it is chlorine, period 3). A is a noble gas (group 18), C an alkaline earth metal (group 2), and D a chalcogen (group 16).", 2, 0,
+  "The halogens are group 17, the next-to-last column. Only <b>element B</b> is there (it is chlorine, period 3). A is a noble gas (group 18), C an alkaline earth metal (group 2), and D a chalcogen (group 16).", 2, 0,
   [{"type": "ptgrid", "periods": 5, "show": PT_SHOW, "cells": {"A": [4, 18], "B": [3, 17], "C": [4, 2], "D": [2, 16]}}])
 
 Q(T, "Calcium in bones and teeth is in group 2, period 4. The element marked X sits in the same <b>group</b> but one <b>period</b> higher. Which element is X?",
@@ -292,13 +292,13 @@ Q(T, "Calcium in bones and teeth is in group 2, period 4. The element marked X s
   [{"type": "ptgrid", "periods": 4, "show": dict(PT_SHOW, Ca=[4, 2]), "cells": {"X": [3, 2]}}])
 
 Q(T, "Arsenic, found naturally in some San Joaquin Valley groundwater, is a <b>metalloid</b>. Which highlighted element (A&ndash;D) is also a metalloid?",
-  ["C", "A", "B", "D"],
-  ["C is group 15, period 4, right on the staircase between metals and nonmetals; that is arsenic.",
-   "A is group 13, period 3: aluminum, a metal to the left of the staircase.",
-   "B is group 15, period 3: phosphorus, a nonmetal above the staircase.",
-   "D is group 16, period 4: selenium, a nonmetal to the right of the staircase."],
+  ["Element C", "Element A", "Element B", "Element D"],
+  ["Element C is group 15, period 4, right on the staircase between metals and nonmetals; that is arsenic.",
+   "Element A is group 13, period 3: aluminum, a metal to the left of the staircase.",
+   "Element B is group 15, period 3: phosphorus, a nonmetal above the staircase.",
+   "Element D is group 16, period 4: selenium, a nonmetal to the right of the staircase."],
   "The staircase starts at boron and steps down to the right. Metalloids touch it: B, Si, Ge, As, Sb, Te.",
-  "The metalloids sit along the staircase: B, Si, Ge, As, Sb, Te. <b>C</b> (group 15, period 4) is arsenic. A is aluminum (a metal), B is phosphorus and D is selenium (both nonmetals).", 2, 0,
+  "The metalloids sit along the staircase: B, Si, Ge, As, Sb, Te. <b>Element C</b> (group 15, period 4) is arsenic. A is aluminum (a metal), B is phosphorus and D is selenium (both nonmetals).", 2, 0,
   [{"type": "ptgrid", "periods": 4, "show": PT_SHOW, "cells": {"A": [3, 13], "B": [3, 15], "C": [4, 15], "D": [4, 16]}}])
 
 Q(T, "Elements in the same <b>group</b> of the periodic table",
@@ -385,13 +385,13 @@ Q(T, "Selenium in western San Joaquin Valley soils dissolves in irrigation water
   "34 protons is <b>selenium</b>. Charge = 34 &minus; 36 = 2&minus;, so the ion is <b>Se<sup>2&minus;</sup>, selenide</b>. (In soil water most selenium is actually in larger ions containing oxygen; the monatomic ion is shown here for counting practice.)", 2, 1)
 
 Q(T, "Which highlighted element (A&ndash;D) is most likely to form an ion with a <b>2&minus;</b> charge?",
-  ["D", "A", "B", "C"],
-  ["D is in group 16; main-group elements in group 16 usually gain two electrons to form 2&minus; ions.",
-   "A is in group 2, which usually forms 2+ ions, not 2&minus; ions.",
-   "B is in group 15, which usually forms 3&minus; ions.",
-   "C is in group 18; noble gases rarely form ions at all."],
+  ["Element D", "Element A", "Element B", "Element C"],
+  ["Element D is in group 16; main-group elements in group 16 usually gain two electrons to form 2&minus; ions.",
+   "Element A is in group 2, which usually forms 2+ ions, not 2&minus; ions.",
+   "Element B is in group 15, which usually forms 3&minus; ions.",
+   "Element C is in group 18; noble gases rarely form ions at all."],
   "Main-group charges follow the group: 1+, 2+, 3+ on the left; 3&minus;, 2&minus;, 1&minus; on the right.",
-  "Group 16 elements gain two electrons: 2&minus;. <b>D</b> (group 16, period 3) is sulfur, which forms S<sup>2&minus;</sup>. A (group 2) forms 2+, B (group 15) forms 3&minus;, and C (group 18) rarely forms ions.", 2, 0,
+  "Group 16 elements gain two electrons: 2&minus;. <b>Element D</b> (group 16, period 3) is sulfur, which forms S<sup>2&minus;</sup>. A (group 2) forms 2+, B (group 15) forms 3&minus;, and C (group 18) rarely forms ions.", 2, 0,
   [{"type": "ptgrid", "periods": 4, "show": PT_SHOW, "cells": {"A": [4, 2], "B": [2, 15], "C": [3, 18], "D": [3, 16]}}])
 
 Q(T, "The diagram shows all the protons, neutrons and electrons of one particle (an atom or an ion). Which particle is it?",

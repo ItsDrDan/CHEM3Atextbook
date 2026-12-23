@@ -1184,19 +1184,19 @@
   "t": "ch03-valence",
   "q": "Four main-group elements are marked on the periodic table outline. Which one is most likely to form a <b>2&minus;</b> ion?",
   "c": [
-   "C",
-   "A",
-   "B",
-   "D"
+   "Element C",
+   "Element A",
+   "Element B",
+   "Element D"
   ],
   "y": [
-   "C is in group 16: 6 valence electrons, so it gains 2 to reach an octet and forms a 2&minus; ion (like O<sup>2&minus;</sup> and S<sup>2&minus;</sup>).",
-   "A is in group 2. With 2 valence electrons, it loses them and forms a 2+ ion: the right size of charge, but the wrong sign.",
-   "B is in group 17. With 7 valence electrons, it gains just 1 and forms a 1&minus; ion.",
-   "D is in group 18, a noble gas; its valence shell is already full, so it does not form ions."
+   "Element C is in group 16: 6 valence electrons, so it gains 2 to reach an octet and forms a 2&minus; ion (like O<sup>2&minus;</sup> and S<sup>2&minus;</sup>).",
+   "Element A is in group 2. With 2 valence electrons, it loses them and forms a 2+ ion: the right size of charge, but the wrong sign.",
+   "Element B is in group 17. With 7 valence electrons, it gains just 1 and forms a 1&minus; ion.",
+   "Element D is in group 18, a noble gas; its valence shell is already full, so it does not form ions."
   ],
   "h": "Find the group of each letter, then decide how many electrons each must gain or lose to reach 8.",
-  "w": "A 2&minus; ion means gaining 2 electrons, which fits an atom with 6 valence electrons: group 16. <b>C</b> is in group 16. A (group 2) forms 2+, B (group 17) forms 1&minus;, and D (group 18) forms no ion.",
+  "w": "A 2&minus; ion means gaining 2 electrons, which fits an atom with 6 valence electrons: group 16. <b>Element C</b> is in group 16. A (group 2) forms 2+, B (group 17) forms 1&minus;, and D (group 18) forms no ion.",
   "d": 2,
   "k": 0,
   "f": [
@@ -1470,19 +1470,19 @@
   "t": "ch03-trends",
   "q": "Four elements are marked on the periodic table outline. Which one has the <b>largest atomic radius</b>?",
   "c": [
-   "B",
-   "A",
-   "C",
-   "D"
+   "Element B",
+   "Element A",
+   "Element C",
+   "Element D"
   ],
   "y": [
-   "B is in row 4, group 1: the farthest down and the farthest left of the four, so it is the largest.",
-   "A is in row 2, group 17, at the upper right: one of the smallest atoms.",
-   "C is in row 3, group 16. It is farther down than A but far to the right, so it is smaller than B.",
-   "D is in row 2, group 2: on the left, but high up, with one shell fewer than C and two fewer than B."
+   "Element B is in row 4, group 1: the farthest down and the farthest left of the four, so it is the largest.",
+   "Element A is in row 2, group 17, at the upper right: one of the smallest atoms.",
+   "Element C is in row 3, group 16. It is farther down than A but far to the right, so it is smaller than B.",
+   "Element D is in row 2, group 2: on the left, but high up, with one shell fewer than C and two fewer than B."
   ],
   "h": "Atoms get bigger going down and to the left.",
-  "w": "Atomic radius increases down a group and decreases across a row, so the largest atom is the one farthest down and left: <b>B</b> (row 4, group 1, potassium).",
+  "w": "Atomic radius increases down a group and decreases across a row, so the largest atom is the one farthest down and left: <b>element B</b> (row 4, group 1, potassium).",
   "d": 3,
   "k": 0,
   "f": [
@@ -1525,19 +1525,19 @@
   "t": "ch03-trends",
   "q": "Four elements are marked on the periodic table outline. Which one has the <b>highest first ionization energy</b>?",
   "c": [
-   "A",
-   "B",
-   "C",
-   "D"
+   "Element A",
+   "Element B",
+   "Element C",
+   "Element D"
   ],
   "y": [
-   "A is in row 2, group 17: the farthest up and to the right of the four, so it holds its electrons the most tightly.",
-   "B is in row 3, group 14: lower and farther left than A, so its outer electrons are easier to remove.",
-   "C is in row 4, group 2: a metal on the left side that loses electrons easily.",
-   "D is in row 5, group 1: farthest down and left, so it has the <i>lowest</i> ionization energy of the four."
+   "Element A is in row 2, group 17: the farthest up and to the right of the four, so it holds its electrons the most tightly.",
+   "Element B is in row 3, group 14: lower and farther left than A, so its outer electrons are easier to remove.",
+   "Element C is in row 4, group 2: a metal on the left side that loses electrons easily.",
+   "Element D is in row 5, group 1: farthest down and left, so it has the <i>lowest</i> ionization energy of the four."
   ],
   "h": "Ionization energy runs opposite to atomic radius.",
-  "w": "Ionization energy increases up a group and across a row, so it is highest toward the upper right: <b>A</b> (row 2, group 17, fluorine). D (rubidium) is lowest.",
+  "w": "Ionization energy increases up a group and across a row, so it is highest toward the upper right: <b>element A</b> (row 2, group 17, fluorine). D (rubidium) is lowest.",
   "d": 3,
   "k": 0,
   "f": [

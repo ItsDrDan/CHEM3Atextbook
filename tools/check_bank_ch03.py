@@ -336,7 +336,7 @@ q = by('nitrogen, which is in group 15'); checked.add(q['id']); ok(q['c'][0] == 
 q = by('Why does oxygen form O'); checked.add(q['id']); ok(ion_charge(Z['O']) == -2 and valence(Z['O']) == 6, q['id'] + ' O: 6 valence, 2-')
 q = by('most likely to form a <b>2&minus;</b> ion'); checked.add(q['id'])
 cells = q['f'][0]['cells']; el = {k: at(*v) for k, v in cells.items()}
-ok([k for k, s in el.items() if ion_charge(Z[s]) == -2] == [q['c'][0]], '%s cells %s; 2- former = %s' % (q['id'], el, q['c'][0]))
+ok([k for k, s in el.items() if ion_charge(Z[s]) == -2] == [q['c'][0].replace('Element ', '')], '%s cells %s; 2- former = %s' % (q['id'], el, q['c'][0]))
 q = by('most similar chemical properties'); checked.add(q['id'])
 pairs = [[NAMES[w.lower()] for w in ch.split(' and ')] for ch in q['c']]
 same = [group(Z[a]) == group(Z[b]) for a, b in pairs]; ok(same == [True, False, False, False], '%s same group %s' % (q['id'], same))
@@ -365,7 +365,7 @@ for sub in ('most <b>metallic character</b>?', 'most <b>metallic character</b>: 
     pick(sub, IE, min)   # metallic character tracks low ionization energy
 for sub, data, best in (('has the <b>largest atomic radius</b>', RAD, max), ('has the <b>highest first ionization energy</b>?', IE, max)):
     q = by(sub); checked.add(q['id']); el = {k: at(*v) for k, v in q['f'][0]['cells'].items()}; vals = {k: data[s] for k, s in el.items()}
-    ok(best(vals, key=vals.get) == q['c'][0] and sorted(q['c']) == sorted(el), '%s cells %s values %s -> %s' % (q['id'], el, vals, q['c'][0]))
+    ok('Element ' + best(vals, key=vals.get) == q['c'][0] and sorted(q['c']) == sorted('Element ' + k for k in el), '%s cells %s values %s -> %s' % (q['id'], el, vals, q['c'][0]))
 for sub, big, small in (('chlorine atom (Cl) or a chloride ion', 'Cl-', 'Cl'), ('which ion is larger?', 'K+', 'Na+'),
                         ('magnesium atom or a magnesium ion', 'Mg', 'Mg2+'), ('fluorine atom (F) or a fluoride ion', 'F-', 'F')):
     q = by(sub if 'which ion' not in sub else 'sort them by size'); checked.add(q['id'])

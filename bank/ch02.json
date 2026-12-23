@@ -628,19 +628,19 @@
   "t": "ch02-table",
   "q": "Which highlighted element (A&ndash;D) on the periodic table outline is a <b>halogen</b>?",
   "c": [
-   "B",
-   "A",
-   "C",
-   "D"
+   "Element B",
+   "Element A",
+   "Element C",
+   "Element D"
   ],
   "y": [
-   "B is in group 17, the next-to-last column: the halogen family (F, Cl, Br, I).",
-   "A is in group 18, the last column: a noble gas, not a halogen.",
-   "C is in group 2: an alkaline earth metal.",
-   "D is in group 16, one column left of the halogens: the oxygen family (chalcogens)."
+   "Element B is in group 17, the next-to-last column: the halogen family (F, Cl, Br, I).",
+   "Element A is in group 18, the last column: a noble gas, not a halogen.",
+   "Element C is in group 2: an alkaline earth metal.",
+   "Element D is in group 16, one column left of the halogens: the oxygen family (chalcogens)."
   ],
   "h": "Halogens are in group 17, one column left of the last column.",
-  "w": "The halogens are group 17, the next-to-last column. Only <b>B</b> is there (it is chlorine, period 3). A is a noble gas (group 18), C an alkaline earth metal (group 2), and D a chalcogen (group 16).",
+  "w": "The halogens are group 17, the next-to-last column. Only <b>element B</b> is there (it is chlorine, period 3). A is a noble gas (group 18), C an alkaline earth metal (group 2), and D a chalcogen (group 16).",
   "d": 2,
   "k": 0,
   "f": [
@@ -730,19 +730,19 @@
   "t": "ch02-table",
   "q": "Arsenic, found naturally in some San Joaquin Valley groundwater, is a <b>metalloid</b>. Which highlighted element (A&ndash;D) is also a metalloid?",
   "c": [
-   "C",
-   "A",
-   "B",
-   "D"
+   "Element C",
+   "Element A",
+   "Element B",
+   "Element D"
   ],
   "y": [
-   "C is group 15, period 4, right on the staircase between metals and nonmetals; that is arsenic.",
-   "A is group 13, period 3: aluminum, a metal to the left of the staircase.",
-   "B is group 15, period 3: phosphorus, a nonmetal above the staircase.",
-   "D is group 16, period 4: selenium, a nonmetal to the right of the staircase."
+   "Element C is group 15, period 4, right on the staircase between metals and nonmetals; that is arsenic.",
+   "Element A is group 13, period 3: aluminum, a metal to the left of the staircase.",
+   "Element B is group 15, period 3: phosphorus, a nonmetal above the staircase.",
+   "Element D is group 16, period 4: selenium, a nonmetal to the right of the staircase."
   ],
   "h": "The staircase starts at boron and steps down to the right. Metalloids touch it: B, Si, Ge, As, Sb, Te.",
-  "w": "The metalloids sit along the staircase: B, Si, Ge, As, Sb, Te. <b>C</b> (group 15, period 4) is arsenic. A is aluminum (a metal), B is phosphorus and D is selenium (both nonmetals).",
+  "w": "The metalloids sit along the staircase: B, Si, Ge, As, Sb, Te. <b>Element C</b> (group 15, period 4) is arsenic. A is aluminum (a metal), B is phosphorus and D is selenium (both nonmetals).",
   "d": 2,
   "k": 0,
   "f": [
@@ -974,19 +974,19 @@
   "t": "ch02-ions",
   "q": "Which highlighted element (A&ndash;D) is most likely to form an ion with a <b>2&minus;</b> charge?",
   "c": [
-   "D",
-   "A",
-   "B",
-   "C"
+   "Element D",
+   "Element A",
+   "Element B",
+   "Element C"
   ],
   "y": [
-   "D is in group 16; main-group elements in group 16 usually gain two electrons to form 2&minus; ions.",
-   "A is in group 2, which usually forms 2+ ions, not 2&minus; ions.",
-   "B is in group 15, which usually forms 3&minus; ions.",
-   "C is in group 18; noble gases rarely form ions at all."
+   "Element D is in group 16; main-group elements in group 16 usually gain two electrons to form 2&minus; ions.",
+   "Element A is in group 2, which usually forms 2+ ions, not 2&minus; ions.",
+   "Element B is in group 15, which usually forms 3&minus; ions.",
+   "Element C is in group 18; noble gases rarely form ions at all."
   ],
   "h": "Main-group charges follow the group: 1+, 2+, 3+ on the left; 3&minus;, 2&minus;, 1&minus; on the right.",
-  "w": "Group 16 elements gain two electrons: 2&minus;. <b>D</b> (group 16, period 3) is sulfur, which forms S<sup>2&minus;</sup>. A (group 2) forms 2+, B (group 15) forms 3&minus;, and C (group 18) rarely forms ions.",
+  "w": "Group 16 elements gain two electrons: 2&minus;. <b>Element D</b> (group 16, period 3) is sulfur, which forms S<sup>2&minus;</sup>. A (group 2) forms 2+, B (group 15) forms 3&minus;, and C (group 18) rarely forms ions.",
   "d": 2,
   "k": 0,
   "f": [

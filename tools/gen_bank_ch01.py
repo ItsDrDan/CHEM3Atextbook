@@ -183,21 +183,21 @@ add(CL, "The box models a sample of water with some oxygen gas dissolved in it. 
     f=parts([box([("H2O", 5), ("O2", 4)])], seed=11))
 
 add(CL, "Which box shows a <b>pure compound</b>?",
-    ["B", "A", "C", "D"],
-    ["Every particle in B is the same CO<sub>2</sub> molecule, made of two different elements bonded together.",
-     "A contains only one kind of atom, so it is an element, not a compound.",
-     "C contains two kinds of particles, each made of only one kind of atom: a mixture of elements.",
-     "D contains two different kinds of molecules, so it is a mixture, not a pure substance."],
+    ["Box B", "Box A", "Box C", "Box D"],
+    ["Every particle in box B is the same CO<sub>2</sub> molecule, made of two different elements bonded together.",
+     "Box A contains only one kind of atom, so it is an element, not a compound.",
+     "Box C contains two kinds of particles, each made of only one kind of atom: a mixture of elements.",
+     "Box D contains two different kinds of molecules, so it is a mixture, not a pure substance."],
     "A pure compound has one kind of particle, and that particle contains two or more different kinds of atoms.",
     "Box <b>B</b> has only CO<sub>2</sub> molecules, each with C and O bonded together, so it is a pure compound. A is the element helium, C is a mixture of two elements (N<sub>2</sub> and O<sub>2</sub>, a model of air), and D is a mixture of two compounds (CO<sub>2</sub> and H<sub>2</sub>O).", 2,
     f=parts([box([("He", 8)], "A"), box([("CO2", 6)], "B"), box([("N2", 4), ("O2", 3)], "C"), box([("CO2", 3), ("H2O", 4)], "D")], seed=21))
 
 add(CL, "Which box shows a mixture of <b>an element and a compound</b>?",
-    ["B", "A", "C", "D"],
-    ["B contains Cl<sub>2</sub> (one kind of atom, an element) mixed with HCl (two elements bonded, a compound).",
-     "A has only one kind of particle, so it is a pure substance (the compound water).",
-     "Both kinds of particles in C (NH<sub>3</sub> and H<sub>2</sub>O) contain two different elements, so C is a mixture of two compounds.",
-     "Both kinds of particles in D are single atoms of one element each, so D is a mixture of two elements."],
+    ["Box B", "Box A", "Box C", "Box D"],
+    ["Box B contains Cl<sub>2</sub> (one kind of atom, an element) mixed with HCl (two elements bonded, a compound).",
+     "Box A has only one kind of particle, so it is a pure substance (the compound water).",
+     "Both kinds of particles in box C (NH<sub>3</sub> and H<suH<sub>2</sub>O) contain two different elements, so C is a mixture of two compounds.",
+     "Both kinds of particles in box D are single atoms of one element each, so box D is a mixture of two elements."],
     "Check each kind of particle in a box: one kind of atom means element; two or more kinds bonded together means compound.",
     "Box <b>B</b> mixes Cl<sub>2</sub> molecules (an element) with HCl molecules (a compound). A is pure water, C is a mixture of two compounds (NH<sub>3</sub> and H<sub>2</sub>O), and D is a mixture of two elements (helium and argon atoms).", 2,
     f=parts([box([("H2O", 6)], "A"), box([("Cl2", 3), ("HCl", 3)], "B"), box([("NH3", 3), ("H2O", 3)], "C"), box([("He", 5), ("Ar", 4)], "D")], seed=33))
