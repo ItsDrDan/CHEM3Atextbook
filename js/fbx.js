@@ -118,17 +118,25 @@ function seedRand(s){return ()=>{s=(s*9301+49297)%233280;return s/233280}}
 function molParticle(m,x,y,key,rot,sc){sc=sc||1;const R=m.map(k=>((key[k]&&key[k].r)||11)*sc);let o='';const n=m.length;const pos=[];
  if(n===1)pos.push([0,0]);else if(n===2)pos.push([-R[0]*0.75,0],[R[1]*0.75,0]);else{const c=R[0]*0.95;pos.push([0,0]);for(let i=1;i<n;i++){const a=(n===3&&!(key[m[0]]||{}).lin)?(i===1?-35:215)*Math.PI/180:(i-1)/(n-1)*2*Math.PI-Math.PI/2;pos.push([Math.cos(a)*(c+R[i]*0.7),Math.sin(a)*(c+R[i]*0.7)])}}
  const ca=Math.cos(rot),sa=Math.sin(rot);const order=pos.map((p,i)=>i).sort((a,b)=>(a===0?1:0)-(b===0?1:0));
- order.forEach(i=>{const k=m[i],K=key[k]||{c:'#999'},px=x+pos[i][0]*ca-pos[i][1]*sa,py=y+pos[i][0]*sa+pos[i][1]*ca;o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${R[i]}" fill="${K.c}" stroke="${FS}" stroke-width="1.4"/>`;if(K.q)o+=svgT(px,py+4.5,K.q,`font-size="${R[i]>9?13:10}" font-weight="900" text-anchor="middle" fill="#fff"`)});return o}
+ order.forEach(i=>{const k=m[i],K=key[k]||{c:'#999'},px=x+pos[i][0]*ca-pos[i][1]*sa,py=y+pos[i][0]*sa+pos[i][1]*ca;o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${R[i]}" fill="${K.c}" stroke="${FS}" stroke-width="1.4"/>`;if(K.q)o+=svgT(px,py+4.5,K.q,`font-size="${R[i]>9?13:10}" font-weight="900" text-anchor="middle" fill="#fff"`).replace(`fill="${FS}" `,'')/* one fill only, or the dark one wins */});return o}
+/* crowded box: if atoms of different molecules touch, place them again one by one, biggest first, as far apart as fits (a little smaller if they still don't fit). Same as boxPlace in finalexam/index.html. */
+function boxPlace(list,mols,x,bw,bh,key,sc,rnd){const at=s=>{const A=[];s.replace(/cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)"/g,(m,a,b,c)=>{A.push([+a,+b,+c]);return m});return A},hit=(A,B,g)=>A.some(u=>B.some(v=>Math.hypot(u[0]-v[0],u[1]-v[1])<u[2]+v[2]+g)),out=(A,g)=>A.some(u=>u[0]-u[2]<x+g||u[0]+u[2]>x+bw-g||u[1]-u[2]<2+g||u[1]+u[2]>2+bh-g);
+ const P=list.map(at);if(!P.some((A,i)=>out(A,0)||P.some((B,j)=>j>i&&hit(A,B,-.4))))return list;
+ const order=mols.map((m,i)=>i).sort((a,b)=>mols[b].length-mols[a].length);
+ for(let n=0;n<240;n++){const k=sc*Math.pow(.96,Math.floor(n/48)),g=[14,11,8,5][Math.floor(n/12)%4],res=[],Q=[];
+  if(order.every(i=>{for(let t=0;t<250;t++){const s=molParticle(mols[i],x+8+rnd()*(bw-16),10+rnd()*(bh-16),key,rnd()*Math.PI*2,k),A=at(s);if(out(A,4)||Q.some(B=>hit(A,B,g)))continue;Q.push(A);res[i]=s;return true}return false}))return res}
+ return list}
 function fParticles(f){if(!f.arrow&&f.boxes.length>2&&!f._one){const parts=f.boxes.map((b,i)=>fParticles(Object.assign({},f,{boxes:[b],_one:1,seed:(f.seed||0)+i*7,_noKey:1})));const key=fParticles(Object.assign({},f,{boxes:[],_one:1,_keyOnly:1}));return `<div class="fbx-fwrap">${parts.join('')}</div>${key}`}
  if(f._keyOnly){const keys=Object.entries(f.key||{}).filter(([k,v])=>v.n);return keys.length?`<div class="fbx-flegend">${keys.map(([k,v])=>`<span><svg width="22" height="22"><circle cx="11" cy="11" r="${Math.min(10,v.r||9)}" fill="${v.c}" stroke="${FS}" stroke-width="1.4"/>${v.q?`<text x="11" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="${FF}">${v.q}</text>`:''}</svg><span>= ${v.n}</span></span>`).join('')}</div>`:''}
 const bw=180,bh=170,gap=f.arrow?54:22,key=f.key||{};let o='',x=0;
  f.boxes.forEach((b,bi)=>{const rnd=seedRand(17+bi*31+(f.seed||0));o+=`<rect x="${x}" y="2" width="${bw}" height="${bh}" rx="8" fill="${b.water?'#eaf5fd':'#fff'}" stroke="${FS}" stroke-width="2"/>`;
   const N=b.mols.length,cols=Math.ceil(Math.sqrt(N*bw/bh)),rows=Math.ceil(N/cols),cw=bw/cols,ch=bh/rows;const cells=[...Array(cols*rows).keys()];for(let k=cells.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[cells[k],cells[j]]=[cells[j],cells[k]]}
-  const ext0=m=>{const r0=Math.max(...m.map(k=>(key[k]&&key[k].r)||11));return m.length===1?r0:m.length===2?r0*1.8:r0*2.7};const need=b.mols.reduce((a,m)=>a+Math.PI*ext0(m)**2,0),sc=Math.min(1,Math.sqrt(0.42*bw*bh/need));const ext=m=>ext0(m)*sc;const placed=[];
+  const ext0=m=>{const r0=Math.max(...m.map(k=>(key[k]&&key[k].r)||11));return m.length===1?r0:m.length===2?r0*1.8:r0*2.7};const need=b.mols.reduce((a,m)=>a+Math.PI*ext0(m)**2,0),sc=Math.min(1,Math.sqrt(0.42*bw*bh/need));const ext=m=>ext0(m)*sc;const placed=[],list=[];
   b.mols.forEach((m,i)=>{const e=ext(m);let best=null,bd=-1;
    for(let t=0;t<600;t++){const px=x+e+3+rnd()*(bw-2*e-6),py=2+e+3+rnd()*(bh-2*e-6);const d=placed.length?Math.min(...placed.map(p=>Math.hypot(p[0]-px,p[1]-py)-p[2]-e)):99;if(d>bd){bd=d;best=[px,py]}if(d>=5)break}
    if(bd<0){const c=cells[i];best=[x+(c%cols+.5)*cw,2+(Math.floor(c/cols)+.5)*ch]}
-   placed.push([best[0],best[1],e]);o+=molParticle(m,best[0],best[1],key,rnd()*Math.PI*2,sc)});
+   placed.push([best[0],best[1],e]);list.push(molParticle(m,best[0],best[1],key,rnd()*Math.PI*2,sc))});
+  o+=boxPlace(list,b.mols,x,bw,bh,key,sc,rnd).join('');
   if(b.cap)o+=svgT(x+bw/2,bh+22,b.cap,'font-size="14" font-weight="900" text-anchor="middle"');
   x+=bw;if(bi<f.boxes.length-1){if(f.arrow)o+=`<path d="M${x+10} ${bh/2+2}h${gap-22}m-8-6l8 6-8 6" stroke="${FS}" stroke-width="2.4" fill="none"/>`;x+=gap}});
  const keys=Object.entries(key).filter(([k,v])=>v.n&&!f._noKey);let lg='';if(keys.length){lg=`<div class="fbx-flegend">${keys.map(([k,v])=>`<span><svg width="22" height="22"><circle cx="11" cy="11" r="${Math.min(10,v.r||9)}" fill="${v.c}" stroke="${FS}" stroke-width="1.4"/>${v.q?`<text x="11" y="15" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="${FF}">${v.q}</text>`:''}</svg><span>= ${v.n}</span></span>`).join('')}</div>`}
