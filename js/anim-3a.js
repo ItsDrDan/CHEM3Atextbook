@@ -1,0 +1,305 @@
+/* Stepped animations for the CHEM 3A textbook. Loaded by anim.html after ../textbook/js/anim-rx.js (shared drawing helpers, window.ddRx)
+   and before ../textbook/js/anim.js (the shared player). Those two files live only in the textbook repo: do not copy them here.
+   Scenes: give (6.1 ionic bonding), dissolve (7.4, 11.1), metal (7.7), foil (2.1), boil (9.8), kw (12.4).
+   Each scene: {w, h, title, note, variants: [{name, steps: [{cap, secs, draw(ctx, f), ask: {a, ok, right, wrong}}]}]}; f runs 0 to 1 once per step.
+   Drawn by Daniel Kwasniewski, CC BY 4.0. */
+(function () {
+'use strict';
+var R = window.ddRx, TAU = R.TAU, INK = R.INK, BLUE = R.BLUE, RED = R.RED, ease = R.ease, seg = R.seg, lerp = R.lerp, text = R.text, line = R.line, alpha = R.alpha, badge = R.badge, arrow = R.arrow;
+var GOLD = [243, 190, 84], GREEN = [126, 200, 140], COPPER = [201, 112, 62], SILVER = [205, 212, 219], ZINC = [150, 160, 172], CUION = [92, 160, 222], OX = [214, 60, 50], WHITE = [250, 250, 252], PALE = [214, 226, 240], S = {};
+
+/* Shared drawing ---------------------------------------------------------- */
+function rgb(a, k) { return 'rgb(' + a.map(function (v) { return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)); }).join(',') + ')'; }
+function mixc(a, b, f) { return a.map(function (v, i) { return v + (b[i] - v) * f; }); }
+function ball(c, x, y, r, col, label, px, tc) {
+  var g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, rgb(col, 0.6)); g.addColorStop(0.55, rgb(col, 0.08)); g.addColorStop(1, rgb(col, -0.16));
+  c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = g; c.fill(); c.lineWidth = r > 14 ? 1.8 : 1.2; c.strokeStyle = INK; c.stroke(); if (label) text(c, label, x, y + 1, px || 17, { halo: 0, color: tc || INK });
+}
+function box(c, x, y, w, h, r, fill, stroke, lw) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.lineWidth = lw || 2; c.strokeStyle = stroke; c.stroke(); } }
+function water(c, x, y, a, k) { // a: the way the H side points
+  [-0.91, 0.91].forEach(function (d) { ball(c, x + 13.5 * k * Math.cos(a + d), y + 13.5 * k * Math.sin(a + d), 7.5 * k, WHITE); }); ball(c, x, y, 11.5 * k, OX);
+}
+function pt(a, b, f) { return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; }
+function rnd(n) { var v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }
+function big(c, x, y, w, col) { c.beginPath(); c.moveTo(x, y); c.lineTo(x - 9, y - w * 14); c.lineTo(x + 9, y - w * 14); c.closePath(); c.fillStyle = col; c.fill(); }
+function varrow(c, x, y1, y2, col, w) { var s = y2 > y1 ? 1 : -1; line(c, x, y1, x, y2 - s * 10, w || 5, col); big(c, x, y2, s, col); }
+function harrow(c, x1, x2, y, col) { var s = x2 > x1 ? 1 : -1; line(c, x1, y, x2 - s * 10, y, 4.5, col); c.beginPath(); c.moveTo(x2, y); c.lineTo(x2 - s * 14, y - 9); c.lineTo(x2 - s * 14, y + 9); c.closePath(); c.fillStyle = col; c.fill(); }
+function glass(c, x, y, w, h, top, liq) { // a beaker: liquid from top down
+  function wall() { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h - 14); c.arcTo(x, y + h, x + 14, y + h, 14); c.lineTo(x + w - 14, y + h); c.arcTo(x + w, y + h, x + w, y + h - 14, 14); c.lineTo(x + w, y); }
+  c.save(); wall(); c.fillStyle = 'rgba(236,244,250,.55)'; c.fill();
+  c.save(); c.clip(); var g = c.createLinearGradient(0, top, 0, y + h); g.addColorStop(0, rgb(liq, 0.25)); g.addColorStop(1, rgb(liq, 0)); c.fillStyle = g; c.fillRect(x, top, w, y + h - top); line(c, x, top, x + w, top, 2.5, rgb(liq, -0.25)); c.restore();
+  wall(); c.lineWidth = 3.5; c.strokeStyle = '#6d7d8b'; c.lineJoin = 'round'; c.stroke(); line(c, x - 7, y, x, y, 3.5, '#6d7d8b'); line(c, x + w, y, x + w + 7, y, 3.5, '#6d7d8b'); c.restore();
+}
+var POOL = [206, 229, 246];
+
+/* 1. Ionic bonding: give and take (6.1) ----------------------------------- */
+var SLOT = [-1.75, -1.39, -0.18, 0.18, 1.39, 1.75, 2.96, 3.32, 0, Math.PI]; // eight places on a shell (top, right, bottom, left), then a lone electron at the right or left
+function giveScene(V) {
+  // V.a: atoms {s, col, p, e, v (valence), own (slots it fills), ch, q}; V.x: places at the start; V.j: jumps [from atom, slot, to atom, slot]
+  var SH = V.r;
+  function dot(c, P, col) { c.beginPath(); c.arc(P[0], P[1], 5.4, 0, TAU); c.fillStyle = col; c.fill(); c.lineWidth = 1; c.strokeStyle = '#fff'; c.stroke(); }
+  function at(P, s) { return [P[0] + SH * Math.cos(SLOT[s]), P[1] + SH * Math.sin(SLOT[s])]; }
+  function pic(c, P, o) { // o.go: 0 to 1 jump, o.see: how much of each atom shows, o.br: brackets
+    V.a.forEach(function (a, i) {
+      alpha(c, o.see ? o.see[i] : 1, function () {
+        var metal = !a.gain, ring = metal ? 1 - ease(seg(o.go, 0.55, 1)) : 1;
+        alpha(c, ring, function () { c.beginPath(); c.arc(P[i][0], P[i][1], SH, 0, TAU); c.fillStyle = metal ? '#fdf5e4' : '#edf7ef'; c.fill(); c.lineWidth = 2; c.strokeStyle = metal ? '#d9b56a' : '#8fc49b'; c.stroke(); });
+        ball(c, P[i][0], P[i][1], 25, a.col, a.s, 21); if (!metal) a.own.forEach(function (s) { dot(c, at(P[i], s), INK); });
+        if (o.br) alpha(c, o.br, function () { // [ ] with the charge outside
+          var h = metal ? 36 : SH + 12, x = P[i][0], y = P[i][1]; [-1, 1].forEach(function (d) { c.beginPath(); c.moveTo(x + d * (h - 9), y - h); c.lineTo(x + d * h, y - h); c.lineTo(x + d * h, y + h); c.lineTo(x + d * (h - 9), y + h); c.lineWidth = 3.5; c.lineCap = 'butt'; c.strokeStyle = INK; c.stroke(); });
+          text(c, a.q, x + h + (a.q.length > 1 ? 20 : 11), y - h + 5, 22);
+        });
+      });
+    });
+    V.j.forEach(function (j) {
+      var A = at(P[j[0]], j[1]), B = at(P[j[2]], j[3]), g = ease(seg(o.go, 0.05, 0.7)), top = Math.min(A[1], B[1]) - 116, way = function (t) { return [(1 - t) * (1 - t) * A[0] + t * (1 - t) * (A[0] + B[0]) + t * t * B[0], (1 - t) * (1 - t) * A[1] + 2 * t * (1 - t) * top + t * t * B[1]]; }, Q = way(g), i, W;
+      if (g > 0) alpha(c, 1 - seg(o.go, 0.75, 1), function () { c.beginPath(); c.moveTo(A[0], A[1]); for (i = 1; i <= 24; i++) { W = way(g * i / 24); c.lineTo(W[0], W[1]); } c.lineWidth = 3; c.setLineDash([2, 8]); c.lineCap = 'round'; c.strokeStyle = BLUE; c.stroke(); c.setLineDash([]); });
+      dot(c, Q, BLUE);
+    });
+  }
+  function scale(c, x, a, f, a1) { // his charge scale: protons against electrons
+    alpha(c, a1, function () {
+      var t = ease(f) * (a.gain ? 1 : -1) * 13, L = V.a.length > 2 ? 40 : 50, y = 212;
+      line(c, x, y, x, y + 62, 5, '#7b6a55'); line(c, x - 24, y + 64, x + 24, y + 64, 6, '#7b6a55'); line(c, x - L, y - t, x + L, y + t, 6, '#7b6a55'); ball(c, x, y, 6, GOLD);
+      [[-1, a.p + ' p⁺', '#fbe0dc', -t], [1, a.e + ' e⁻', '#dbe9f8', t]].forEach(function (k) { var X = x + k[0] * L, Y = y + k[3]; line(c, X, Y, X - 14, Y + 15, 2, '#7b6a55'); line(c, X, Y, X + 14, Y + 15, 2, '#7b6a55'); box(c, X - 32 + (k[0] < 0 ? -1 : 1) * 1, Y + 15, 64, 28, 8, k[2], INK, 1.8); text(c, k[1], X + k[0], Y + 30, 17, { halo: 0 }); });
+      text(c, a.p + ' − ' + a.e + ' = ' + a.ch, x, 300, 18, { color: BLUE });
+    });
+  }
+  function up(P, f) { return P.map(function (p) { return pt(p, [p[0], 82], f); }); }
+  var a = V.a, hide = V.hide, X0 = V.x0 || V.x;
+  return { name: V.name, steps: [
+    { cap: V.meet, secs: 0.8, draw: function (c, f) { pic(c, X0, { go: 0, see: hide }); a.forEach(function (t, i) { alpha(c, (hide ? hide[i] : 1) * ease(f), function () { text(c, t.v + ' valence e⁻', X0[i][0], 236, 18); text(c, t.gain ? 'nonmetal' : 'metal', X0[i][0], 260, 17, { bold: 0 }); }); }); } },
+    { cap: V.q, secs: 0.8, draw: function (c, f) { pic(c, X0, { go: 0, see: hide }); a.forEach(function (t, i) { alpha(c, hide ? hide[i] : 1, function () { text(c, t.v + ' valence e⁻', X0[i][0], 236, 18); }); }); alpha(c, ease(f * 2), function () { text(c, '?', V.qx, 145, 44, { color: BLUE }); }); }, ask: V.ask },
+    { cap: V.go, secs: 2.8, draw: function (c, f) { var s = hide ? hide.map(function (h) { return h || ease(seg(f, 0, 0.25)); }) : null, P = V.x.map(function (p, i) { return pt(X0[i], p, ease(seg(f, 0, 0.25))); }), g = hide ? seg(f, 0.25, 1) : f; pic(c, P, { go: g, see: s }); alpha(c, ease(seg(f, 0.8, 1)), function () { a.forEach(function (t, i) { text(c, t.gain ? '8 valence e⁻' : 'outer shell empty', V.x[i][0], 236, 18); }); }); } },
+    { cap: V.sc, secs: 2.4, draw: function (c, f) { var P = up(V.x, ease(seg(f, 0, 0.3))); pic(c, P, { go: 1 }); a.forEach(function (t, i) { scale(c, V.x[i][0], t, seg(f, 0.4, 0.85), ease(seg(f, 0.25, 0.45))); }); } },
+    { cap: V.end, secs: 2, draw: function (c, f) { var g = ease(seg(f, 0.2, 0.75)), P = V.x.map(function (p, i) { return pt([p[0], 82], V.end2[i], g); }); pic(c, P, { go: 1, br: ease(seg(f, 0, 0.25)) }); alpha(c, ease(seg(f, 0.7, 1)), function () { text(c, V.f, 240, 228, 26); text(c, V.fn, 240, 256, 18, { color: BLUE }); text(c, V.chk, 240, 288, 19); }); } }
+  ] };
+}
+S.give = { w: 480, h: 316, title: 'Ionic Bonding: Give and Take', note: 'The blue dots are the electrons that started on the metal. In a real crystal, each ion is surrounded by many ions of the opposite charge.', variants: [
+  giveScene({ name: 'Na and Cl', r: 48, x: [[120, 140], [360, 140]], qx: 240, j: [[0, 8, 1, 7]],
+    a: [{ s: 'Na', col: GOLD, p: 11, e: 10, v: 1, ch: '1+', q: '+' }, { s: 'Cl', col: GREEN, p: 17, e: 18, v: 7, own: [0, 1, 2, 3, 4, 5, 6], gain: 1, ch: '1−', q: '−' }],
+    meet: 'Sodium is a metal with 1 valence electron. Chlorine is a nonmetal with 7. Atoms are most stable with a full outer shell, and for most of them that means 8 electrons.',
+    q: 'Predict first. One electron is going to move. Which way will it go?', ask: { a: ['Na to Cl', 'Cl to Na'], ok: 0, right: 'Yes! Chlorine needs only 1 more electron to reach 8, and sodium has just 1 to give away.', wrong: 'Not this time. That would leave sodium with 2 and chlorine with 6, so neither one has a full shell. Metals give and nonmetals take.' },
+    go: 'Sodium gives, chlorine takes. Chlorine now has 8 valence electrons. Sodium’s outer shell is empty, so the full shell underneath is now its outer shell.',
+    sc: 'Think of scales. Sodium has more protons than electrons, so it tips positive: a cation (cats have paws, so cations are “pawsitive”). Chlorine has more electrons, so it is an anion.',
+    end: 'Opposite charges attract, and that pull is the ionic bond. Each ion goes in brackets with its charge outside. One 1+ and one 1− add up to zero.', end2: [[158, 105], [290, 105]], f: 'NaCl', fn: 'sodium chloride', chk: '(1+)(1) + (1−)(1) = 0' }),
+  giveScene({ name: 'Ca and F', r: 46, x: [[76, 140], [240, 140], [404, 140]], hide: [0, 1, 1], qx: 240, x0: [[-6, 140], [150, 140], [330, 140]], j: [[1, 9, 0, 3], [1, 8, 2, 7]],
+    a: [{ s: 'F', col: GREEN, p: 9, e: 10, v: 7, own: [0, 1, 2, 4, 5, 6, 7], gain: 1, ch: '1−', q: '−' }, { s: 'Ca', col: GOLD, p: 20, e: 18, v: 2, ch: '2+', q: '2+' }, { s: 'F', col: GREEN, p: 9, e: 10, v: 7, own: [0, 1, 2, 3, 4, 5, 6], gain: 1, ch: '1−', q: '−' }],
+    meet: 'Calcium is a metal with 2 valence electrons. Fluorine is a nonmetal with 7, so its outer shell has 1 empty spot.',
+    q: 'Predict first. Calcium will give away both of its valence electrons. How many fluorine atoms does it take to receive them?', ask: { a: ['1', '2', '3'], ok: 1, right: 'Yes! Each fluorine has room for only 1 more electron, so calcium needs 2 of them.', wrong: 'Not this time. Calcium has 2 electrons to give, and each fluorine has room for only 1. That takes 2 fluorine atoms.' },
+    go: 'A second fluorine joins in. Calcium gives one electron to each fluorine, not both to the same one. Now each fluorine has 8 valence electrons.',
+    sc: 'Think of scales. Calcium lost 2 electrons, so it tips to 2+. Each fluorine gained 1 electron, so each one tips to 1−.',
+    end: 'Opposite charges attract. It takes two F⁻ ions to balance one Ca²⁺, and that is why the formula is CaF₂.', end2: [[96, 105], [240, 105], [372, 105]], f: 'CaF₂', fn: 'calcium fluoride', chk: '(2+)(1) + (1−)(2) = 0' })
+] };
+
+/* 2. Dissolving: surround and conquer (7.4, 11.1) ------------------------- */
+function tank(c) { var g = c.createLinearGradient(0, 8, 0, 322); g.addColorStop(0, '#eef7fd'); g.addColorStop(1, '#d6eafa'); box(c, 6, 6, 468, 318, 16, g, '#9cc3e0', 2); }
+function halo8(c, s, x, y, px, col) { text(c, s, x, y, px, { color: col }); }
+function shell(c, P, n, d, kind, near, start, f) { // n waters go from start places to a ring around P; kind -1: O side in, 1: H side in, 0: mixed
+  for (var i = 0; i < n; i++) {
+    var th = near[0] + (near[1] - near[0]) * (i / (n - 1 || 1)), g = ease(i < 3 ? seg(f, 0, 0.4) : seg(f, 0.6, 1)), T = [P[0] + d * Math.cos(th), P[1] + d * Math.sin(th)], Q = pt(start[i], T, g);
+    var a1 = kind < 0 ? th : kind > 0 ? th + Math.PI : th + (i % 2 ? Math.PI : 0), a0 = a1 + (rnd(i + 3) - 0.5) * 4; (function (Q, A) { alpha(c, seg(f, 0, 0.08), function () { water(c, Q[0], Q[1], A, 1); }); })(Q, lerp(a0, a1, g));
+  }
+}
+function nitrate(c, x, y, a) { for (var i = 0; i < 3; i++) ball(c, x + 20 * Math.cos(a + i * TAU / 3), y + 20 * Math.sin(a + i * TAU / 3), 13, OX); ball(c, x, y, 14, [96, 130, 214]); }
+function sugar(c, x, y) {
+  [-0.52, 0.52, 1.57, 2.62, 3.66].forEach(function (a) { var X = x + 40 * Math.cos(a), Y = y + 40 * Math.sin(a); line(c, x + 28 * Math.cos(a), y + 28 * Math.sin(a), X, Y, 3.5); ball(c, X, Y, 7.5, OX); });
+  c.beginPath(); for (var i = 0; i < 6; i++) c.lineTo(x + 30 * Math.cos(i * TAU / 6 + TAU / 12), y + 30 * Math.sin(i * TAU / 6 + TAU / 12)); c.closePath(); c.fillStyle = '#fdf0d2'; c.fill(); c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = INK; c.stroke(); text(c, 'sugar', x, y + 1, 17, { halo: 0 });
+}
+function bulbTest(c, f, ions, glow, eq, tag) { // ions: [draw(x, y), from, to]
+  glass(c, 90, 132, 300, 152, 158, POOL);
+  c.beginPath(); c.moveTo(136, 120); c.lineTo(136, 54); c.lineTo(222, 54); c.moveTo(258, 54); c.lineTo(296, 54); c.moveTo(322, 54); c.lineTo(344, 54); c.lineTo(344, 120); c.lineWidth = 3.5; c.lineJoin = 'round'; c.strokeStyle = '#4a5661'; c.stroke();
+  line(c, 299, 40, 299, 68, 4, INK); line(c, 319, 46, 319, 62, 8, INK); // battery
+  [136, 344].forEach(function (x, i) { box(c, x - 8, 116, 16, 144, 4, '#6b7580', INK, 1.6); text(c, i ? '−' : '+', x + (i ? 27 : -27), 108, 26); });
+  if (glow) alpha(c, ease(seg(f, 0.15, 0.5)), function () { var g = c.createRadialGradient(240, 42, 8, 240, 42, 42); g.addColorStop(0, 'rgba(255,214,64,.95)'); g.addColorStop(1, 'rgba(255,214,64,0)'); c.fillStyle = g; c.beginPath(); c.arc(240, 42, 42, 0, TAU); c.fill(); });
+  c.beginPath(); c.arc(240, 40, 19, 0, TAU); c.fillStyle = glow && f > 0.2 ? '#fff3b0' : '#eef1f4'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = INK; c.stroke(); c.beginPath(); c.moveTo(233, 56); c.lineTo(236, 40); c.lineTo(240, 47); c.lineTo(244, 40); c.lineTo(247, 56); c.lineWidth = 2; c.stroke(); box(c, 229, 56, 22, 13, 3, '#8a949e', INK, 1.6);
+  ions.forEach(function (q) { var P = pt(q[1], q[2], ease(f)); q[0](P[0], P[1]); });
+  text(c, eq, 240, 308, 19); badge(c, tag, 412, 22, glow ? '#2e7d32' : '#4a5661');
+}
+var salt = (function () {
+  var X0 = 58, Y0 = 118, D = 43, FAR = [[190, 36], [240, 62], [232, 116], [340, 150], [290, 150], [262, 24]], NaT = [300, 88], ClT = [386, 212], CF = [[205, 118], [240, 164], [226, 222], [330, 288], [290, 244], [310, 172]];
+  function ion(c, na, x, y) { if (na) ball(c, x, y, 18, GOLD, 'Na⁺'); else ball(c, x, y, 21, GREEN, 'Cl⁻'); }
+  function crystal(c, gone) { for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) { if (gone > 0 && i === 2 && j === 0 || gone > 1 && i === 2 && j === 1) continue; ion(c, (i + j) % 2 === 0, X0 + i * D, Y0 + j * D); } }
+  function na(c, f) { var P = pt([X0 + 2 * D, Y0], NaT, ease(seg(f, 0.42, 0.85))); shell(c, P, 6, 33, -1, [-1.75, 3.49], FAR, f); ion(c, 1, P[0], P[1]); }
+  function cl(c, f) { var P = pt([X0 + 2 * D, Y0 + D], ClT, ease(seg(f, 0.42, 0.85))); shell(c, P, 6, 40, 1, [-1.3, 3.93], CF, f); ion(c, 0, P[0], P[1]); }
+  return { name: 'Table salt', steps: [
+    { cap: 'Here is a tiny corner of a salt crystal. Next to it is one water molecule, drawn extra large. Water is polar: its O end is slightly negative (δ−) and its H end is slightly positive (δ+).', secs: 0.8, draw: function (c, f) { tank(c); crystal(c, 0); water(c, 345, 132, Math.PI / 2, 3); text(c, 'δ−', 345, 82, 22, { color: RED }); text(c, 'δ+', 270, 164, 22, { color: BLUE }); text(c, 'δ+', 422, 164, 22, { color: BLUE }); text(c, 'NaCl crystal', 101, 260, 18); text(c, 'water', 345, 226, 18); } },
+    { cap: 'Predict first. Water molecules drift up to a sodium ion, Na⁺. Which end of the water will turn toward it?', secs: 2, draw: function (c, f) { tank(c); crystal(c, 0); var x = lerp(320, 222, ease(f)); water(c, x, 72, 0.96 + 0.7 * Math.sin(f * TAU), 1.6); text(c, '?', x + 48, 54, 34, { color: BLUE }); text(c, 'NaCl crystal', 101, 260, 18); }, ask: { a: ['The O end', 'The H end'], ok: 0, right: 'Yes! Opposites attract. The slightly negative O end turns toward the positive Na⁺.', wrong: 'Not this time. The H end is slightly positive, so Na⁺ pushes it away. The slightly negative O end turns toward Na⁺.' } },
+    { cap: 'Surround and conquer! The O ends crowd around Na⁺. Together, many small attractions pull the ion out of the crystal.', secs: 3, draw: function (c, f) { tank(c); crystal(c, 1); na(c, f); text(c, 'NaCl crystal', 101, 260, 18); alpha(c, ease(seg(f, 0.8, 1)), function () { text(c, 'O ends face Na⁺', 390, 30, 18, { color: BLUE }); }); } },
+    { cap: 'Chloride gets the opposite welcome. The slightly positive H ends crowd around Cl⁻ and pull it away. Ion by ion, the whole crystal comes apart.', secs: 3, draw: function (c, f) { tank(c); crystal(c, 2); na(c, 1); cl(c, f); text(c, 'NaCl crystal', 101, 260, 18); alpha(c, ease(seg(f, 0.8, 1)), function () { text(c, 'H ends face Cl⁻', 386, 292, 18, { color: BLUE }); }); } },
+    { cap: 'Now test the solution. The free ions move and carry charge, so the bulb lights up. Salt is a strong electrolyte.', secs: 2.6, draw: function (c, f) { function n(x, y) { ion(c, 1, x, y); } function m(x, y) { ion(c, 0, x, y); } bulbTest(c, f, [[n, [264, 184], [312, 184]], [n, [246, 222], [286, 222]], [n, [262, 260], [312, 260]], [m, [196, 184], [168, 184]], [m, [204, 222], [198, 222]], [m, [196, 260], [168, 260]]], 1, 'NaCl(s) → Na⁺(aq) + Cl⁻(aq)', 'bulb on'); } }
+  ] };
+})();
+var nitr = (function () {
+  // four waters per ion: [start, ion (0 left, 1 middle, 2 right), angle]
+  var W = [[[36, 150], 0, Math.PI], [[126, 46], 0, -1.05], [[126, 262], 0, 1.05], [[50, 250], 0, 2.1], [[204, 40], 1, -2.36], [[276, 40], 1, -0.785], [[204, 262], 1, 2.36], [[276, 262], 1, 0.785], [[444, 150], 2, 0], [[354, 46], 2, -2.09], [[354, 262], 2, 2.09], [[430, 250], 2, 1.05]];
+  function draw(c, f) {
+    var g = ease(seg(f, 0.35, 0.9)), N1 = [lerp(186, 92, g), 150], N2 = [lerp(294, 388, g), 150], C = [240, 150];
+    W.forEach(function (w) { var to = [N1, C, N2][w[1]], a = w[2], d = w[1] === 1 ? 35 : 55, k = ease(seg(f, 0.35, 1)), Q = pt(w[0], [to[0] + d * Math.cos(a), to[1] + d * Math.sin(a)], k); water(c, Q[0], Q[1], w[1] === 1 ? a : a + Math.PI, 1); });
+    nitrate(c, N1[0], N1[1], Math.PI); nitrate(c, N2[0], N2[1], 0); ball(c, C[0], C[1], 20, GOLD, 'Ca²⁺'); return [N1, C, N2];
+  }
+  return { name: 'Calcium nitrate', steps: [
+    { cap: 'Predict first. This is one formula unit of calcium nitrate, Ca(NO₃)₂. When it dissolves in water, how many separate particles will it make?', secs: 0.8, draw: function (c, f) { tank(c); draw(c, 0); text(c, 'NO₃⁻', 176, 206, 19); text(c, 'NO₃⁻', 304, 206, 19); text(c, '?', 240, 90, 38, { color: BLUE }); text(c, 'Ca(NO₃)₂', 240, 300, 21); }, ask: { a: ['1', '3', '9'], ok: 1, right: 'Yes! One Ca²⁺ ion and two NO₃⁻ ions. Each nitrate stays in one piece.', wrong: 'Not this time. The ions let go of each other, but each nitrate stays in one piece. Count one Ca²⁺ and two NO₃⁻ ions.' } },
+    { cap: 'Surround and conquer! Water pulls the ions away from each other. The N–O bonds inside each nitrate are covalent, and water does not break them.', secs: 3, draw: function (c, f) { tank(c); draw(c, f); text(c, 'Ca(NO₃)₂', 240, 300, 21); } },
+    { cap: 'Count the particles: one Ca²⁺ and two NO₃⁻. The subscript outside the parentheses tells you how many nitrate ions there are.', secs: 1.2, draw: function (c, f) { tank(c); var P = draw(c, 1); [1, 2, 3].forEach(function (n, i) { alpha(c, ease(seg(f, i * 0.25, i * 0.25 + 0.3)), function () { badge(c, String(n), P[i][0], i === 1 ? 72 : 52, BLUE); text(c, i === 1 ? 'Ca²⁺' : 'NO₃⁻', P[i][0], i === 1 ? 228 : 248, 19); }); }); text(c, 'Ca(NO₃)₂(s) → Ca²⁺(aq) + 2 NO₃⁻(aq)', 240, 300, 19); } },
+    { cap: 'Now test the solution. The free ions move and carry charge, so the bulb lights up. Calcium nitrate is a strong electrolyte.', secs: 2.6, draw: function (c, f) { function n(x, y) { ball(c, x, y, 20, GOLD, 'Ca²⁺'); } function m(x, y) { ball(c, x, y, 22, [176, 200, 236], 'NO₃⁻'); } bulbTest(c, f, [[n, [288, 190], [312, 190]], [n, [288, 250], [312, 250]], [m, [194, 190], [170, 190]], [m, [194, 250], [170, 250]], [m, [242, 190], [218, 190]], [m, [242, 250], [218, 250]]], 1, 'Ca(NO₃)₂(s) → Ca²⁺(aq) + 2 NO₃⁻(aq)', 'bulb on'); } }
+  ] };
+})();
+var sweet = (function () {
+  var C = [[70, 104], [160, 104], [70, 200], [160, 200]], T = [350, 150], FAR = [[270, 40], [360, 36], [440, 60], [446, 160], [430, 260], [350, 282], [276, 262], [262, 150]];
+  function bonds(c, a) { alpha(c, a, function () { [[0, 1], [0, 2], [2, 3], [1, 3]].forEach(function (b) { var A = C[b[0]], B = C[b[1]]; for (var i = 0; i < 4; i++) { var t = 0.38 + i * 0.08; c.beginPath(); c.arc(lerp(A[0], B[0], t), lerp(A[1], B[1], t), 2.6, 0, TAU); c.fillStyle = BLUE; c.fill(); } }); }); }
+  function lot(c, gone) { C.forEach(function (p, i) { if (!(gone && i === 1)) sugar(c, p[0], p[1]); }); }
+  return { name: 'Sugar', steps: [
+    { cap: 'Here is a tiny corner of a sugar crystal. The molecules hold on to each other with hydrogen bonds, shown as blue dots.', secs: 0.6, draw: function (c) { tank(c); bonds(c, 1); lot(c); text(c, 'sugar crystal', 115, 278, 18); FAR.forEach(function (w, i) { water(c, w[0], w[1], i, 1); }); text(c, 'water', 350, 150, 18); } },
+    { cap: 'Predict first. When sugar dissolves in water, what comes apart?', secs: 0.6, draw: function (c, f) { tank(c); bonds(c, 1); lot(c); text(c, 'sugar crystal', 115, 278, 18); FAR.forEach(function (w, i) { water(c, w[0], w[1], i, 1); }); text(c, '?', 350, 150, 44, { color: BLUE }); }, ask: { a: ['Each sugar molecule', 'The crystal only'], ok: 1, right: 'Yes! The molecules let go of each other, but each one stays whole.', wrong: 'Not this time. Water does not break the covalent bonds inside a molecule. The molecules only let go of each other.' } },
+    { cap: 'Water molecules surround one sugar molecule and pull it out of the crystal. It leaves whole. No covalent bonds broke.', secs: 3, draw: function (c, f) {
+      tank(c); alpha(c, 1 - seg(f, 0.3, 0.5), function () { bonds(c, 1); }); alpha(c, seg(f, 0.3, 0.5), function () { [[0, 2], [2, 3]].forEach(function (b) { var A = C[b[0]], B = C[b[1]]; for (var i = 0; i < 4; i++) { var t = 0.38 + i * 0.08; c.beginPath(); c.arc(lerp(A[0], B[0], t), lerp(A[1], B[1], t), 2.6, 0, TAU); c.fillStyle = BLUE; c.fill(); } }); }); lot(c, 1); text(c, 'sugar crystal', 115, 278, 18);
+      var P = pt(C[1], T, ease(seg(f, 0.3, 0.9))); FAR.forEach(function (w, i) { var a = Math.atan2(w[1] - T[1], w[0] - T[0]), k = ease(seg(f, 0.45, 1)), Q = pt(w, [T[0] + 73 * Math.cos(a), T[1] + 73 * Math.sin(a)], k); if (i === 7) Q = pt([232, 34], [T[0] - 73, T[1]], ease(seg(f, 0.8, 1))); water(c, Q[0], Q[1], a + (i % 2 ? Math.PI : 0), 1); }); sugar(c, P[0], P[1]); } },
+    { cap: 'Now test the solution. Sugar dissolved just fine, but it made no ions. Nothing carries charge, so the bulb stays dark. Sugar is a nonelectrolyte.', secs: 2.6, draw: function (c, f) { function s(x, y) { sugar(c, x, y); } bulbTest(c, f, [[s, [193, 212], [193, 226]], [s, [287, 230], [287, 214]]], 0, 'C₆H₁₂O₆(s) → C₆H₁₂O₆(aq)', 'bulb off'); } }
+  ] };
+})();
+S.dissolve = { w: 480, h: 330, title: 'Dissolving: Surround and Conquer', note: 'Water is drawn as one red O with two white H. Real ions have more water around them, in three dimensions.', variants: [salt, nitr, sweet] };
+
+/* 3. A metal meets a dissolved ion (7.7) ---------------------------------- */
+function metalScene(V) {
+  var rows = [62, 104, 146, 188, 230, 272], hit = 2, home = [76, rows[hit]], out = [330, 168];
+  function wall(c, gone) { var g = c.createLinearGradient(0, 0, 98, 0); g.addColorStop(0, rgb(V.mc, -0.1)); g.addColorStop(1, rgb(V.mc, 0.35)); c.fillStyle = g; c.fillRect(6, 36, 50, 262); rows.forEach(function (y, i) { ball(c, 34, y, 20, V.mc, V.m, 17, V.mt); if (!(gone && i === hit)) ball(c, 76, y, 20, V.mc, V.m, 17, V.mt); }); if (gone) { c.beginPath(); c.arc(home[0], home[1], 19, 0, TAU); c.fillStyle = 'rgba(255,255,255,.5)'; c.fill(); c.setLineDash([5, 5]); c.lineWidth = 2; c.strokeStyle = INK; c.stroke(); c.setLineDash([]); } }
+  function pool(c, col) { box(c, 6, 36, 468, 262, 10, rgb(col, 0.45), '#9cc3e0', 2); text(c, V.solid, 58, 18, 17); text(c, V.soln, 300, 18, 17); }
+  function el(c, x, y) { ball(c, x, y, 9, [255, 221, 87]); line(c, x - 4.5, y, x + 4.5, y, 2.6); }
+  function spect(c) { V.an.forEach(function (p) { ball(c, p[0], p[1], 25, PALE, V.anion); }); }
+  function ion(c, P, f) { ball(c, P[0], P[1], 21, mixc(V.ic, V.sc, f), f > 0.5 ? V.s : V.i, 17, f > 0.5 ? V.st : INK); }
+  var seat = V.seat, E = V.e;
+  function mion(c, f) { var P = pt(home, out, ease(f)); ball(c, P[0], P[1], 20, mixc(V.mc, V.mic, ease(f)), f > 0.3 ? V.mi : V.m, 17, f > 0.3 ? INK : V.mt); }
+  function lab(c, x, y, wire, liq, coat) {
+    glass(c, x, y, 130, 150, y + 34, liq); var g = c.createLinearGradient(x + 52, 0, x + 78, 0); g.addColorStop(0, rgb(V.mc, 0.3)); g.addColorStop(1, rgb(V.mc, -0.2)); c.fillStyle = g; c.fillRect(x + 56, y - 34, 18, 164); c.lineWidth = 1.6; c.strokeStyle = INK; c.strokeRect(x + 56, y - 34, 18, 164);
+    if (coat && V.blob) for (var b = 0; b < 60; b++) ball(c, x + 65 + (b % 2 ? 1 : -1) * (8 + 7 * rnd(b)), y + 40 + (b >> 1) * 3.1, 3.5 + 3 * rnd(b + 60), mixc([154, 74, 36], [214, 126, 72], rnd(b + 7)));
+    else if (coat) for (var i = 0; i < 46; i++) { var Y = y + 40 + (i >> 1) * 4, s = i % 2 ? 1 : -1, L = V.fuzz * (0.5 + rnd(i)); line(c, x + 65 + s * 9, Y, x + 65 + s * (9 + L), Y + (rnd(i + 90) - 0.4) * 12, V.thick, i % 3 ? V.f1 : V.f2); }
+  }
+  return { name: V.name, steps: [
+    { cap: V.meet, secs: 0.6, draw: function (c) { pool(c, V.l0); wall(c); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); } },
+    { cap: V.q, secs: 1, draw: function (c, f) { pool(c, V.l0); wall(c); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); alpha(c, ease(f), function () { c.beginPath(); c.arc(home[0], home[1], 25, 0, TAU); c.lineWidth = 4; c.strokeStyle = BLUE; c.stroke(); text(c, '?', 126, home[1], 36, { color: BLUE }); }); }, ask: V.ask },
+    { cap: V.leo, secs: 2.8, draw: function (c, f) { pool(c, V.l0); wall(c, 1); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); var g = seg(f, 0, 0.7), k = ease(seg(f, 0.35, 0.95)); mion(c, g); E.forEach(function (e, i) { var Q = pt([home[0] + 4, home[1] + (i ? 10 : -10)], e, k); if (f > 0.12) el(c, Q[0], Q[1]); }); badge(c, 'LEO: Lose Electrons, Oxidation', 240, 316, '#b3261e'); } },
+    { cap: V.ger, secs: 2.8, draw: function (c, f) { pool(c, V.l0); wall(c, 1); spect(c); mion(c, 1); var g = ease(seg(f, 0, 0.55)), j = ease(seg(f, 0.55, 0.85)); seat.forEach(function (s) { ion(c, pt(s[0], s[1], g), seg(f, 0.75, 0.95)); }); alpha(c, 1 - seg(f, 0.8, 0.95), function () { E.forEach(function (e, i) { var t = seat[Math.min(i, seat.length - 1)][1], Q = pt(e, [t[0], t[1] + (seat.length > 1 ? 0 : i ? 8 : -8)], j); el(c, Q[0], Q[1]); }); }); badge(c, 'GER: Gain Electrons, Reduction', 240, 316, BLUE); } },
+    { cap: V.end, secs: 1.4, draw: function (c, f) { lab(c, 60, 62, 1, V.l0, 0); text(c, 'start', 125, 236, 18); harrow(c, 214, 262, 140, INK); alpha(c, ease(f), function () { lab(c, 290, 62, 1, V.l1, 1); text(c, 'later', 355, 236, 18); }); text(c, V.eq, 240, 274, 20); text(c, V.chk, 240, 306, 18, { color: BLUE }); } }
+  ] };
+}
+S.metal = { w: 480, h: 336, title: 'Electrons Change Hands: LEO Goes GER', note: 'Only a few atoms and ions are drawn. The water is left out of the close-up.', variants: [
+  metalScene({ name: 'Cu in AgNO₃', m: 'Cu', mi: 'Cu²⁺', i: 'Ag⁺', s: 'Ag', anion: 'NO₃⁻', mc: COPPER, mt: '#fff', mic: CUION, ic: [226, 230, 236], sc: SILVER, st: INK, solid: 'copper wire', soln: 'silver nitrate solution', l0: [226, 238, 246], l1: [120, 186, 236], an: [[424, 84], [420, 252]], seat: [[[236, 82], [118, 83]], [[236, 250], [118, 251]]], e: [[98, 83], [98, 251]], fuzz: 24, thick: 2.4, f1: '#8f9aa5', f2: '#d5dbe1',
+    meet: 'Copper wire stands in silver nitrate solution. The wire is made of copper atoms. The solution holds Ag⁺ and NO₃⁻ ions.',
+    q: 'Predict first. One copper atom will leave the wire as Cu²⁺. How many silver atoms can form from the electrons it leaves behind?', ask: { a: ['1', '2', '3'], ok: 1, right: 'Yes! Copper leaves 2 electrons behind, and each Ag⁺ needs only 1.', wrong: 'Not this time. Cu²⁺ means 2 electrons were left behind. Each Ag⁺ needs only 1 electron, so 2 silver atoms form.' },
+    leo: 'The copper atom leaves 2 electrons behind on the wire and moves into the solution as Cu²⁺. Losing electrons is oxidation.', ger: 'Two Ag⁺ ions reach the wire. Each one gains 1 electron and becomes a silver atom that sticks to the wire. Gaining electrons is reduction.',
+    end: 'Silver crystals grow on the wire, and the solution turns blue from Cu²⁺. Check the atoms and the charge: both sides must match. NO₃⁻ only watched, so it is a spectator ion.', eq: 'Cu(s) + 2 Ag⁺(aq) → Cu²⁺(aq) + 2 Ag(s)', chk: 'Charge: 2+ on the left, 2+ on the right' }),
+  metalScene({ name: 'Zn in CuSO₄', m: 'Zn', mi: 'Zn²⁺', i: 'Cu²⁺', s: 'Cu', anion: 'SO₄²⁻', mc: ZINC, mt: '#10181f', mic: [214, 220, 228], ic: CUION, sc: COPPER, st: '#10181f', solid: 'zinc strip', soln: 'copper(II) sulfate solution', l0: [120, 186, 236], l1: [214, 233, 246], an: [[424, 84]], seat: [[[236, 236], [118, 230]]], e: [[100, 220], [100, 240]], blob: 1, f1: '#9a4a24', f2: '#c9703e',
+    meet: 'A zinc strip stands in copper(II) sulfate solution. The strip is made of zinc atoms. The solution is blue because it holds Cu²⁺ ions.',
+    q: 'Predict first. One zinc atom will leave the strip as Zn²⁺. How many copper atoms can form from the electrons it leaves behind?', ask: { a: ['1', '2', '3'], ok: 0, right: 'Yes! Zinc leaves 2 electrons behind, and one Cu²⁺ needs both of them.', wrong: 'Not this time. Zn²⁺ means 2 electrons were left behind. One Cu²⁺ needs both of them, so only 1 copper atom forms.' },
+    leo: 'The zinc atom leaves 2 electrons behind on the strip and moves into the solution as Zn²⁺. Losing electrons is oxidation.', ger: 'One Cu²⁺ ion reaches the strip. It gains both electrons and becomes a copper atom that sticks to the strip. Gaining electrons is reduction.',
+    end: 'Copper builds up on the strip, and the blue color fades as Cu²⁺ is used up. Check the atoms and the charge: both sides must match. SO₄²⁻ only watched, so it is a spectator ion.', eq: 'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)', chk: 'Charge: 2+ on the left, 2+ on the right' })
+] };
+
+/* 4. The gold foil experiment (2.1) --------------------------------------- */
+S.foil = (function () {
+  var ATOMS = [[142, 92], [274, 92], [406, 92], [142, 226], [274, 226], [406, 226]], AR = 65, ACOL = [226, 70, 60];
+  var IN = [34, 64, 91.3, 122, 159, 196, 226.7, 254, 284], PATH = IN.map(function (y0) { // real repulsion from every nucleus
+    var x = 8, y = y0, vx = 1, vy = 0, P = [[x, y]], dt = 0.25, k = 1.6; for (var i = 0; i < 5200; i++) { var ax = 0, ay = 0; for (var n = 0; n < 6; n++) { var dx = x - ATOMS[n][0], dy = y - ATOMS[n][1], r2 = dx * dx + dy * dy, r = Math.sqrt(r2), w = r < AR ? 1 - r / AR : 0; ax += k * dx / (r2 * r) * w; ay += k * dy / (r2 * r) * w; } vx += ax * dt; vy += ay * dt; x += vx * dt; y += vy * dt; if (i % 4 === 0) P.push([x, y]); if (x < 8 || x > 470 || y < 8 || y > 290) break; } return P; });
+  function trail(c, P, f, col) { var n = Math.max(1, Math.floor((P.length - 1) * Math.min(1, f))), i; c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (i = 1; i <= n; i++) c.lineTo(P[i][0], P[i][1]); c.lineWidth = 2.6; c.lineJoin = 'round'; c.strokeStyle = col; c.stroke(); ball(c, P[n][0], P[n][1], 6.5, ACOL); }
+  function setup(c) {
+    c.beginPath(); c.arc(262, 160, 138, -2.62, 2.62); c.lineWidth = 12; c.lineCap = 'butt'; c.strokeStyle = '#b9cfc4'; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#6f8a7c'; c.beginPath(); c.arc(262, 160, 144, -2.62, 2.62); c.stroke();
+    var g = c.createLinearGradient(256, 0, 268, 0); g.addColorStop(0, '#fbe08a'); g.addColorStop(1, '#c9921d'); box(c, 257, 96, 11, 128, 3, g, '#7a5a10', 1.8);
+    box(c, 10, 132, 74, 56, 8, '#7b8792', INK, 2); c.fillStyle = '#2b343c'; c.fillRect(56, 153, 28, 14); ball(c, 52, 160, 8, [120, 220, 130]);
+    text(c, 'alpha source', 58, 208, 17); text(c, 'gold foil', 262, 78, 17); text(c, 'screen', 440, 160, 17);
+  }
+  function spark(c, x, y, a) { alpha(c, a, function () { for (var i = 0; i < 6; i++) { var t = i * TAU / 6; line(c, x + 5 * Math.cos(t), y + 5 * Math.sin(t), x + 13 * Math.cos(t), y + 13 * Math.sin(t), 3, '#e09a00'); } ball(c, x, y, 5, [255, 214, 64]); }); }
+  function pudding(c) { ATOMS.forEach(function (a, n) { var g = c.createRadialGradient(a[0], a[1], 8, a[0], a[1], AR); g.addColorStop(0, '#fbdcc8'); g.addColorStop(1, '#f7cdb4'); c.beginPath(); c.arc(a[0], a[1], AR, 0, TAU); c.fillStyle = g; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#d59b78'; c.stroke(); for (var i = 0; i < 9; i++) { var t = i * 2.4 + n, r = 14 + 42 * Math.sqrt((i + 0.5) / 9); if (i % 3) text(c, '+', a[0] + r * Math.cos(t), a[1] + r * Math.sin(t), 18, { halo: 0, color: '#b0532a' }); else { var X = a[0] + r * Math.cos(t), Y = a[1] + r * Math.sin(t); ball(c, X, Y, 6, [110, 160, 225]); line(c, X - 3, Y, X + 3, Y, 1.8); } } }); }
+  function nuclear(c) { ATOMS.forEach(function (a, n) { c.beginPath(); c.arc(a[0], a[1], AR, 0, TAU); c.fillStyle = '#f5f9fd'; c.fill(); c.lineWidth = 1.6; c.setLineDash([6, 6]); c.strokeStyle = '#8ea6bb'; c.stroke(); c.setLineDash([]); for (var i = 0; i < 5; i++) { var t = i * 2.4 + n * 1.3, r = 28 + 28 * rnd(i + n * 9); ball(c, a[0] + r * Math.cos(t), a[1] + r * Math.sin(t), 4.5, [110, 160, 225]); } ball(c, a[0], a[1], 7, GOLD); line(c, a[0] - 3.6, a[1], a[0] + 3.6, a[1], 2); line(c, a[0], a[1] - 3.6, a[0], a[1] + 3.6, 2); }); }
+  return { w: 480, h: 320, title: 'The Gold Foil Experiment', note: 'Not to scale. A real nucleus is about 100,000 times smaller across than its atom, far too small to see in a drawing this size.', variants: [{ name: 'Gold foil', steps: [
+    { cap: 'Around 1909, Ernest Rutherford’s team fired alpha particles at very thin gold foil. Alpha particles are small, fast, and positive. A screen around the foil flashes wherever one lands.', secs: 2.4, draw: function (c, f) { setup(c); for (var i = 0; i < 4; i++) { var x = lerp(84, 236, ease(f)) - i * 38; if (x > 84) ball(c, x, 160, 6.5, ACOL); } } },
+    { cap: 'Predict first. The old “plum pudding” model spread positive charge thinly through the whole atom. If it is right, what will the alpha particles do?', secs: 1, draw: function (c, f) { pudding(c); [60, 122, 159, 196, 258].forEach(function (y) { ball(c, lerp(12, 44, ease(f)), y, 6.5, ACOL); }); text(c, 'plum pudding atoms', 274, 308, 17); }, ask: { a: ['Go almost straight through', 'Bounce back'], ok: 0, right: 'Yes. Charge spread that thin is too weak to turn a fast alpha particle.', wrong: 'Not with this model. Charge spread that thin is too weak to turn a fast alpha particle around.' } },
+    { cap: 'Here is what the plum pudding model predicts: every alpha particle goes almost straight through.', secs: 2.2, draw: function (c, f) { pudding(c); [60, 122, 159, 196, 258].forEach(function (y, i) { var x = lerp(44, 468, ease(f)), Y = y + (i - 2) * 2 * f; line(c, 10, y, x, Y, 2.6, RED); ball(c, x, Y, 6.5, ACOL); }); text(c, 'plum pudding atoms', 274, 308, 17); } },
+    { cap: 'Here is what really happened. Most alpha particles did go straight through. But about 1 in 8,000 bounced off at a large angle, and some came almost straight back!', secs: 3.6, draw: function (c, f) {
+      setup(c); [[389, 124], [394, 160], [389, 196]].forEach(function (e, i) { var g = seg(f, i * 0.07, 0.4 + i * 0.07), M = [262, 160], P = g < 0.55 ? pt([84, 160], M, g / 0.55) : pt(M, e, (g - 0.55) / 0.45); if (g > 0.55) line(c, 268, 160, P[0], P[1], 2.2, RED); if (g > 0 && g < 1) ball(c, P[0], P[1], 6.5, ACOL); spark(c, e[0], e[1], g >= 1 ? 1 : 0); });
+      line(c, 84, 160, 256, 160, 2.2, RED); [[[188, 48], 0.5], [[330, 44], 0.62]].forEach(function (k) { var g = seg(f, k[1], k[1] + 0.35); if (!g) return; var P = pt([262, 160], k[0], g); line(c, 262, 160, P[0], P[1], 2.6, BLUE); if (g < 1) ball(c, P[0], P[1], 6.5, ACOL); else spark(c, P[0], P[1], 1); });
+      alpha(c, ease(seg(f, 0.88, 1)), function () { text(c, 'about 1 in 8,000', 247, 250, 18, { color: BLUE }); }); } },
+    { cap: 'Rutherford’s answer: the positive charge and almost all of the mass are packed into a tiny nucleus. Most alpha particles miss it. One that heads straight at it is pushed back, because like charges repel.', secs: 4.5, draw: function (c, f) { nuclear(c); PATH.forEach(function (P) { var end = P[P.length - 1]; trail(c, P, f * 1.02, end[0] < 455 ? BLUE : RED); }); text(c, 'mostly empty space, with a tiny nucleus', 240, 308, 17); } }
+  ] }] };
+})();
+
+/* 5. Vapor pressure and boiling (9.8) ------------------------------------- */
+S.boil = (function () {
+  var L = 40, W = 268, TOP = 44, SURF = 200, BOT = 300;
+  function liquid(c, x, top, w, bot, jig) { var g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, '#cfe6f8'); g.addColorStop(1, '#a9d0ee'); c.save(); box(c, x, top, w, bot - top, 6, g); c.clip(); for (var j = 0; j * 31 < bot - top; j++) for (var i = 0; i * 27 < w; i++) { var n = i + j * 18; water(c, x + 14 + i * 27 + (j % 2) * 12 + 2.5 * Math.sin(jig * 9 + n), top + 17 + j * 31 + 2.5 * Math.cos(jig * 8 + n * 2), rnd(n) * 6 + Math.sin(jig * 5 + n) * 0.3, 0.86); } c.restore(); line(c, x, top, x + w, top, 2.5, '#6ea7d2'); }
+  function jar(c, lid, tau, n, jig) { // n = how many molecules can be in the vapor
+    box(c, L, TOP, W, BOT - TOP, 10, '#f7fafc');
+    for (var i = 0; i < n.length; i++) { // each one flies up, bounces off the lid, and falls back in; then another leaves nearby
+      var u = (tau - n[i]) / 0.72; if (u < 0) continue; var k = Math.floor(u), g = Math.min(1, (u - k) / 0.86), x = L + 26 + LANE[i] * (W - 52) / 7, y = SURF + 16 - (SURF - TOP - 10 - 24 * rnd(i + 5)) * (1 - Math.abs(2 * g - 1)); water(c, x, y, i + u * 5, 0.76); }
+    liquid(c, L + 2, SURF, W - 4, BOT - 2, jig);
+    c.beginPath(); c.moveTo(L, TOP - 6); c.lineTo(L, BOT - 10); c.arcTo(L, BOT, L + 10, BOT, 10); c.lineTo(L + W - 10, BOT); c.arcTo(L + W, BOT, L + W, BOT - 10, 10); c.lineTo(L + W, TOP - 6); c.lineWidth = 4; c.strokeStyle = '#6d7d8b'; c.stroke();
+    if (lid >= 0) { var ly = lerp(-30, TOP - 22, lid); box(c, L - 8, ly, W + 16, 18, 5, '#8a5a44', INK, 2); }
+  }
+  function gauge(c, p, t) { // 0 to 60 mmHg
+    text(c, 'vapor pressure', 398, 38, 17); c.beginPath(); c.arc(398, 100, 44, 0, TAU); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#4a5661'; c.stroke(); for (var i = 0; i < 7; i++) { var a = 2.36 + i * 4.71 / 6; line(c, 398 + 34 * Math.cos(a), 100 + 34 * Math.sin(a), 398 + 39 * Math.cos(a), 100 + 39 * Math.sin(a), 2.5); }
+    var b = 2.36 + 4.71 * p / 60; line(c, 398, 100, 398 + 29 * Math.cos(b), 100 + 29 * Math.sin(b), 4, RED); ball(c, 398, 100, 5, [90, 100, 110]); text(c, Math.round(p) + ' mmHg', 398, 164, 20); text(c, t + ' °C', 398, 192, 20, { color: BLUE });
+  }
+  var LANE = [1, 5, 3, 7, 0, 4, 2, 6], N1 = [0.02, 0.2, 0.38, 0.56], N2 = N1.concat([2.27, 2.09, 2.45, 2.63]);
+  function rate(c, w) { varrow(c, 352, 284, 232, RED, w); varrow(c, 444, 232, 284, BLUE, w); text(c, '=', 398, 258, 28); text(c, 'leave', 352, 304, 17); text(c, 'return', 444, 304, 17); }
+  var closed = { name: 'Closed jar', steps: [
+    { cap: 'Water molecules in a liquid move at different speeds. A few at the surface are fast enough to break free of their neighbors and escape. That is evaporation.', secs: 3, draw: function (c, f) { box(c, L, TOP, W, BOT - TOP, 10, '#f7fafc'); [[110, 0], [230, 0.2], [170, 0.45]].forEach(function (m, i) { var g = seg(f, m[1], m[1] + 0.72); if (g > 0 && g < 1 || i === 2) water(c, m[0] + 34 * g * (i % 2 ? 1 : -1), lerp(SURF + 14, i === 2 ? 110 : -24, i === 2 ? ease(g) : g), i + g * 5, 0.86); }); liquid(c, L + 2, SURF, W - 4, BOT - 2, f); c.beginPath(); c.moveTo(L, TOP - 6); c.lineTo(L, BOT - 10); c.arcTo(L, BOT, L + 10, BOT, 10); c.lineTo(L + W - 10, BOT); c.arcTo(L + W, BOT, L + W, BOT - 10, 10); c.lineTo(L + W, TOP - 6); c.lineWidth = 4; c.strokeStyle = '#6d7d8b'; c.stroke(); text(c, 'open jar', 398, 100, 18); text(c, '25 °C', 398, 130, 20, { color: BLUE }); } },
+    { cap: 'Predict first. Put a lid on. Molecules collect above the liquid, and the pressure climbs until it stops at 24 mmHg. At that point, are molecules still leaving the liquid?', secs: 4, draw: function (c, f) { jar(c, ease(seg(f, 0, 0.12)), f, N1, f); gauge(c, 24 * ease(seg(f, 0.08, 0.9)), 25); }, ask: { a: ['Yes', 'No'], ok: 0, right: 'Yes! They never stop leaving. They are just coming back equally fast.', wrong: 'Not quite. A steady pressure does not mean the molecules stopped. They still leave the liquid, but others come back equally fast.' } },
+    { cap: 'This is dynamic equilibrium. Molecules leave the liquid and return to it at the same rate, so the amount of vapor stays the same. The pressure of that vapor is the vapor pressure.', secs: 5, draw: function (c, f) { jar(c, 1, 1 + f, N1, 1 + f); gauge(c, 24, 25); rate(c, 5); } },
+    { cap: 'Warm the jar to body temperature, 37 °C. More molecules are fast enough to escape, so more vapor collects. The vapor pressure climbs from 24 to 47 mmHg.', secs: 5, draw: function (c, f) { jar(c, 1, 2 + f * 1.3, N2, 2 + f * 1.3); gauge(c, lerp(24, 47.1, ease(seg(f, 0.05, 0.6))), f < 0.35 ? Math.round(lerp(25, 37, f / 0.35)) : 37); alpha(c, ease(seg(f, 0.7, 1)), function () { rate(c, 8); }); } }
+  ] };
+  function pot(c, f, t, air, vap, mode, hills) { // mode 0 squeezed, 1 boiling, 2 calm
+    if (hills) { c.beginPath(); c.moveTo(16, 104); c.lineTo(78, 34); c.lineTo(112, 70); c.lineTo(170, 18); c.lineTo(232, 76); c.lineTo(262, 50); c.lineTo(318, 104); c.closePath(); c.fillStyle = '#c4d3de'; c.fill(); [[78, 34, 16], [170, 18, 20], [262, 50, 13]].forEach(function (m) { c.beginPath(); c.moveTo(m[0], m[1]); c.lineTo(m[0] - m[2], m[1] + m[2] * 1.1); c.lineTo(m[0] - 3, m[1] + m[2] * 0.75); c.lineTo(m[0] + m[2], m[1] + m[2]); c.closePath(); c.fillStyle = '#fff'; c.fill(); }); }
+    glass(c, 50, 88, 240, 186, 120, [166, 208, 238]); box(c, 38, 280, 264, 20, 6, '#4a5661', INK, 2); for (var i = 0; i < 6; i++) line(c, 62 + i * 40, 290, 86 + i * 40, 290, 4, '#ff8a3d');
+    if (mode === 1) for (i = 0; i < 9; i++) { var g = (f * 1.6 + i / 9) % 1, x = 72 + 196 * ((i * 4) % 9 + 0.5) / 9 + 5 * Math.sin(g * 9 + i), y = lerp(262, 122, g), r = 6 + 13 * g; alpha(c, Math.min(1, 8 * (1 - g)), function () { bub(c, x, y, r); }); }
+    else if (!mode) { var q = Math.sin(Math.min(1, f * 1.5) * Math.PI), r2 = 8 + 20 * q; bub(c, 170, 224, r2); [0, 1, 2, 3, 4, 5].forEach(function (i) { var a = i * TAU / 6 + TAU / 12, R1 = r2 + 26, R2 = r2 + 5; line(c, 170 + R1 * Math.cos(a), 224 + R1 * Math.sin(a), 170 + (R2 + 7) * Math.cos(a), 224 + (R2 + 7) * Math.sin(a), 4, BLUE); c.beginPath(); c.moveTo(170 + R2 * Math.cos(a), 224 + R2 * Math.sin(a)); c.lineTo(170 + (R2 + 11) * Math.cos(a + 0.22), 224 + (R2 + 11) * Math.sin(a + 0.22)); c.lineTo(170 + (R2 + 11) * Math.cos(a - 0.22), 224 + (R2 + 11) * Math.sin(a - 0.22)); c.closePath(); c.fillStyle = BLUE; c.fill(); }); }
+    text(c, t, 170, 58, 24, { color: BLUE });
+    text(c, 'pressure (mmHg)', 392, 38, 17); line(c, 330, 262, 462, 262, 3); [[360, air, '#8fa3b5', 'air'], [430, vap, '#e58a7c', 'vapor']].forEach(function (b) { if (b[1] === null) { text(c, '?', b[0], 232, 34, { color: BLUE }); } else { var h = b[1] / 760 * 170; box(c, b[0] - 24, 262 - h, 48, h, 4, b[2], INK, 1.8); text(c, String(Math.round(b[1])), b[0], 262 - h - 14, 18); } text(c, b[3], b[0], 282, 18); });
+  }
+  function bub(c, x, y, r) { var g = c.createRadialGradient(x - r * 0.3, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e4f2fc'); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = g; c.fill(); c.lineWidth = 2; c.strokeStyle = '#4f86ae'; c.stroke(); }
+  var boiling = { name: 'Boiling', steps: [
+    { cap: 'Heat water at sea level. At 80 °C, the vapor pressure is about 355 mmHg, but the air pushes down with 760 mmHg. Any bubble that starts inside the liquid gets squeezed shut.', secs: 3, draw: function (c, f) { pot(c, f, '80 °C', 760, 355, 0); } },
+    { cap: 'Predict first. At 100 °C, the vapor pressure matches the air. Bubbles hold their shape and rise: the water boils. What is inside them?', secs: 4, draw: function (c, f) { pot(c, f, '100 °C', 760, lerp(355, 760, ease(seg(f, 0, 0.2))), 1); }, ask: { a: ['Air', 'Hydrogen and oxygen gas', 'Water vapor'], ok: 2, right: 'Yes! The bubbles are full of water molecules that escaped into the gas phase.', wrong: 'Not this time. They are water vapor. Boiling does not split water into its elements.' } },
+    { cap: 'Zoom in on one bubble. Inside are whole H₂O molecules, spread far apart. No O–H bond broke, so boiling is a physical change.', secs: 3, draw: function (c, f) { liquid(c, 8, 8, 464, 306, f); c.save(); bub(c, 240, 152, 124); [[176, 128], [252, 108], [312, 150], [190, 204], [246, 172], [280, 234]].forEach(function (m, i) { water(c, m[0] + 6 * Math.sin(f * 6 + i * 2), m[1] + 6 * Math.cos(f * 5 + i), i * 2 + f * 5, 1.25); }); text(c, 'water vapor', 240, 60, 18); c.restore(); badge(c, 'liquid water', 240, 298, '#2f6d9c'); } },
+    { cap: 'Predict first. High in the Sierra, at Huntington Lake, the air pushes with only about 590 mmHg. When will water boil there?', secs: 0.8, draw: function (c, f) { pot(c, 1, '?', 590, null, 2, 1); }, ask: { a: ['Below 100 °C', 'At 100 °C', 'Above 100 °C'], ok: 0, right: 'Yes! The vapor has less air pressure to match, so it gets there at a lower temperature.', wrong: 'Not this time. The air pushes less here, so water does not need to be as hot to match it.' } },
+    { cap: 'Water boils at about 93 °C there, so pasta takes longer to cook. A hospital autoclave does the opposite: extra pressure keeps water from boiling until about 121 °C, hot enough to sterilize instruments.', secs: 4, draw: function (c, f) { pot(c, f, '93 °C', 590, lerp(355, 590, ease(seg(f, 0, 0.25))), 1, 1); } }
+  ] };
+  return { w: 480, h: 322, title: 'Vapor Pressure and Boiling', note: 'The jar shows only the water molecules. Air is in there too, but it is left out.', variants: [closed, boiling] };
+})();
+
+/* 6. Water meets water: Kw (12.4) ----------------------------------------- */
+S.kw = (function () {
+  var A = [140, 138], B = [326, 138], d = 41;
+  function O(c, P) { ball(c, P[0], P[1], 30, OX, 'O', 21, '#fff'); }
+  function H(c, P) { ball(c, P[0], P[1], 19, WHITE, 'H', 18); }
+  function off(P, a) { return [P[0] + d * Math.cos(a), P[1] + d * Math.sin(a)]; }
+  function pair(c, P, a) { [-0.2, 0.2].forEach(function (k) { c.beginPath(); c.arc(P[0] + 39 * Math.cos(a + k), P[1] + 39 * Math.sin(a + k), 4.6, 0, TAU); c.fillStyle = BLUE; c.fill(); }); }
+  function duo(c, t, flip) { // t: 0 = two waters, 1 = the proton has moved from A to B
+    var p = [lerp(A[0] + d, B[0] - d, t), 138 - 26 * Math.sin(t * Math.PI)], a = 1.82;
+    if (t > 0.5 || t > 0) alpha(c, seg(t, 0.2, 0.6), function () { pair(c, A, 0); }); alpha(c, 1 - seg(t, 0.4, 0.8), function () { pair(c, B, Math.PI); });
+    H(c, off(A, Math.PI - 0.1 + (a - Math.PI + 0.1) * 0.6)); H(c, off(B, lerp(0.91, 1.05, t))); H(c, off(B, -lerp(0.91, 1.05, t))); O(c, A); O(c, B); H(c, p);
+  }
+  function tag(c, t) { text(c, t > 0.6 ? 'OH⁻' : 'H₂O', A[0], 222, 23); text(c, t > 0.6 ? 'H₃O⁺' : 'H₂O', B[0], 222, 23); }
+  function see(c, tilt, l, r) { // seesaw: tilt > 0 lifts the left end
+    var s = tilt * 0.2, L = 140, cy = 186, x1 = 240 - L * Math.cos(s), y1 = cy - L * Math.sin(s), x2 = 240 + L * Math.cos(s), y2 = cy + L * Math.sin(s);
+    c.beginPath(); c.moveTo(240, 188); c.lineTo(206, 252); c.lineTo(274, 252); c.closePath(); c.fillStyle = '#c9a06a'; c.fill(); c.lineWidth = 2; c.strokeStyle = INK; c.stroke(); line(c, 70, 253, 410, 253, 3, '#8a7a60'); line(c, x1, y1, x2, y2, 11, '#8a6236'); ball(c, 240, cy, 7, GOLD);
+    [[x1 + 8, y1, [244, 150, 140], 'H₃O⁺', l], [x2 - 8, y2, [140, 180, 236], 'OH⁻', r]].forEach(function (k) { ball(c, k[0], k[1] - 38, 31, k[2], k[3], 19); text(c, k[4], k[0], k[1] - 86, 19, { color: k[4] === '?' ? BLUE : INK }); });
+  }
+  var pure = { name: 'Pure water', steps: [
+    { cap: 'Even pure water has a few ions in it, and water makes them all by itself. Here are two water molecules about to meet. The blue dots are a lone pair of electrons.', secs: 0.6, draw: function (c) { duo(c, 0); tag(c, 0); } },
+    { cap: 'Predict first. Acids donate protons (H⁺). Bases receive them. The left water is about to donate an H⁺ to the right water. What will be left on the left side?', secs: 0.8, draw: function (c, f) { duo(c, 0); tag(c, 0); alpha(c, ease(f), function () { arrow(c, 184, 112, 234, 44, 284, 108, ease(f)); text(c, 'H⁺', 234, 48, 21, { color: BLUE }); }); }, ask: { a: ['OH⁻', 'H₂O', 'O²⁻'], ok: 0, right: 'Yes! Take one H⁺ away from H₂O and OH⁻ is left. The electrons stay behind, so it is negative.', wrong: 'Not this time. Take just one H⁺ away from H₂O. One H stays, and so do the electrons, so OH⁻ is left.' } },
+    { cap: 'The left water acted as the acid, so it became OH⁻. The right water acted as the base, so it became H₃O⁺. One water molecule can play either part.', secs: 2.4, draw: function (c, f) { var t = ease(seg(f, 0.05, 0.75)); duo(c, t); tag(c, t); alpha(c, ease(seg(f, 0.8, 1)), function () { badge(c, 'acid: donated H⁺', A[0], 256, '#b3261e'); badge(c, 'base: received H⁺', B[0], 256, BLUE); }); } },
+    { cap: 'The proton hops right back. This goes both ways all the time, and at any moment only about 2 water molecules in every billion are ionized. That makes 1.0 × 10⁻⁷ M of each ion at 25 °C.', secs: 3, draw: function (c, f) { var t = 1 - ease(seg(f, 0.1, 0.6)); duo(c, t); tag(c, t); alpha(c, ease(seg(f, 0.6, 0.9)), function () { text(c, 'H₂O + H₂O ⇌ H₃O⁺ + OH⁻', 240, 36, 21); text(c, '[H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ M', 240, 266, 20, { color: BLUE }); text(c, 'K', 104, 298, 20); text(c, 'w', 118, 304, 17); text(c, '= [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴', 130, 298, 20, { align: 'left' }); }); } }
+  ] };
+  var A7 = '1.0 × 10⁻⁷ M';
+  var acid = { name: 'Add acid or base', steps: [
+    { cap: 'Predict first. In pure water the two ions are balanced. Now add HCl until [H₃O⁺] is 1,000 times bigger. What happens to [OH⁻]?', secs: 0.6, draw: function (c) { see(c, 0, A7, A7); text(c, 'pure water, 25 °C', 240, 288, 19); }, ask: { a: ['It drops', 'It stays the same', 'It goes up'], ok: 0, right: 'Yes! The product of the two must stay 1.0 × 10⁻¹⁴, so when one goes up, the other must come down.', wrong: 'Not this time. The product of the two must stay 1.0 × 10⁻¹⁴. When [H₃O⁺] goes up, [OH⁻] must come down.' } },
+    { cap: 'Here is why. The acid fills the water with extra H₃O⁺. When an H₃O⁺ meets an OH⁻, it donates a proton, and they become two water molecules. That uses up OH⁻.', secs: 2.6, draw: function (c, f) { var t = 1 - ease(seg(f, 0.2, 0.8)); duo(c, t); tag(c, t); alpha(c, ease(seg(f, 0.8, 1)), function () { text(c, 'H₃O⁺ + OH⁻ → 2 H₂O', 240, 270, 22, { color: BLUE }); }); } },
+    { cap: 'It works like a seesaw. [H₃O⁺] went up 1,000 times, so [OH⁻] went down 1,000 times. Multiply them and you still get Kw.', secs: 2, draw: function (c, f) { var g = ease(seg(f, 0.1, 0.7)); see(c, g, g > 0.5 ? '1.0 × 10⁻⁴ M' : A7, g > 0.5 ? '1.0 × 10⁻¹⁰ M' : A7); alpha(c, ease(seg(f, 0.7, 1)), function () { text(c, '(1.0 × 10⁻⁴)(1.0 × 10⁻¹⁰) = 1.0 × 10⁻¹⁴', 240, 288, 20, { color: BLUE }); }); } },
+    { cap: 'Predict first. This time add NaOH until [OH⁻] is 1.0 × 10⁻² M. The solution is very basic. Does it still have any H₃O⁺ in it?', secs: 1.6, draw: function (c, f) { see(c, -ease(f), '?', '1.0 × 10⁻² M'); text(c, 'basic solution, 25 °C', 240, 288, 19); }, ask: { a: ['Yes, a little', 'No, none'], ok: 0, right: 'Yes! There is very little H₃O⁺, but it is never zero.', wrong: 'Not quite. The product must stay 1.0 × 10⁻¹⁴, so neither ion can ever be zero. A little H₃O⁺ is always there.' } },
+    { cap: 'Every water solution has both ions. Only the balance changes. To find the missing one, divide Kw by the one you know.', secs: 1, draw: function (c, f) { see(c, -1, '1.0 × 10⁻¹² M', '1.0 × 10⁻² M'); alpha(c, ease(f), function () { text(c, '(1.0 × 10⁻¹⁴) ÷ (1.0 × 10⁻²) = 1.0 × 10⁻¹²', 240, 288, 20, { color: BLUE }); }); } }
+  ] };
+  return { w: 480, h: 316, title: 'Water Meets Water: Kw', note: 'The “w” in Kw stands for water. These values are for 25 °C.', variants: [pure, acid] };
+})();
+
+window.ddScenes = window.ddScenes || {}; for (var k in S) window.ddScenes[k] = S[k];
+})();

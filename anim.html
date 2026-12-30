@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animation</title>
+<!-- Stepped, tap-through animations for the CHEM 3A textbook and Canvas. anim.html?a=give | dissolve | metal | foil | boil | kw
+     &v=0|1|2 version   &step=1.. first step   &still=1&v=&step= one still frame, no buttons (for print pictures).
+     Only the scenes (js/anim-3a.js) live in this repo. The drawing helpers (anim-rx.js) and the player (anim.js) are loaded from the
+     CHEM 3B book's repo, itsdrdan.github.io/textbook/js/, so there is one copy to fix. Drawn by Daniel Kwasniewski, CC BY 4.0. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;font-family:Inter,Helvetica,Arial,sans-serif;color:#1d2b36}
+main{height:100%;display:flex;flex-direction:column}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block}
+#bar{flex:0 0 52px;display:flex;align-items:center;justify-content:center}
+button{min-width:124px;height:44px;border:0;border-radius:10px;background:#1b5fa8;color:#fff;font:600 16px Inter,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button:hover{background:#154c88}
+button:focus-visible{outline:3px solid #1d2b36;outline-offset:2px}
+body.still #bar{display:none}
+/* stepped reaction scenes */
+#top,#panel{display:none}
+.steps #bar{display:none}
+.steps #stage{min-height:min(65vw,330px)}
+.steps #top,.steps #panel{display:block;flex:0 0 auto;width:100%;max-width:760px;margin:0 auto;padding:8px 14px}
+.steps .vh{display:none}
+.steps #ttl{position:static;width:auto;height:auto;clip-path:none;clip:auto;overflow:visible;margin:0;font-size:20px;line-height:1.25}
+#vars,#ask,#nav{display:flex;flex-wrap:wrap;gap:8px}
+#vars:not(:empty){margin-top:8px}
+#count{margin:0;font-weight:700;font-size:14px;color:#46535f}
+#cap{margin:2px 0 8px;font-size:17px;line-height:1.4;min-height:4.2em}
+#say{margin:8px 0;font-size:16px;line-height:1.4}
+#say:empty{margin:8px 0 0}
+#note:empty{margin:0}
+#note{margin:0 0 8px;font-size:14px;line-height:1.4;color:#46535f}
+#say.ok{border-left:5px solid #2e7d32;padding-left:10px}
+#say.no{border-left:5px solid #b35c00;padding-left:10px}
+#nav{padding:4px 0 6px}
+#nav button{flex:1;min-width:0}
+button.line,#back,#again{background:#fff;color:#154c88;border:2px solid #1b5fa8;min-width:0;padding:0 14px}
+button.line:hover,#back:hover:not(:disabled),#again:hover{background:#e8f1fa}
+button.line[aria-pressed=true]{background:#e1edf9;box-shadow:inset 0 -4px 0 #1b5fa8}
+button:disabled{color:#66727d;border-color:#a9b3bc;cursor:default}
+body.still #top,body.still #panel{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1 class="vh">Animation</h1>
+<div id="top"><h1 id="ttl"></h1><div id="vars" role="group" aria-label="Choose a version"></div></div>
+<div id="stage"><canvas id="c" role="img"></canvas></div>
+<div id="bar"><button id="b" type="button">Pause</button></div>
+<div id="panel"><p id="count"></p><p id="cap" aria-live="polite"></p><div id="ask" role="group" aria-label="Your prediction"></div><p id="note"></p><p id="say" aria-live="polite"></p>
+<div id="nav"><button type="button" id="back">Back</button><button type="button" id="again">Replay</button><button type="button" id="next">Next</button></div></div>
+</main>
+<script src="../textbook/js/anim-rx.js?v=3"></script>
+<script src="js/anim-3a.js?v=1"></script>
+<script src="../textbook/js/anim.js?v=4"></script>
+</body>
+</html>
