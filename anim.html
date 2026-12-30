@@ -15,22 +15,32 @@ main{height:100%;display:flex;flex-direction:column}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block}
+.steps canvas{border-radius:14px;box-shadow:0 0 0 1px #cfdbe5}
 #bar{flex:0 0 52px;display:flex;align-items:center;justify-content:center}
-button{min-width:124px;height:44px;border:0;border-radius:10px;background:#1b5fa8;color:#fff;font:600 16px Inter,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button{transition:background-color .15s,border-color .15s;min-width:124px;height:44px;border:0;border-radius:10px;background:#1b5fa8;color:#fff;font:600 16px Inter,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
 button:hover{background:#154c88}
 button:focus-visible{outline:3px solid #1d2b36;outline-offset:2px}
 body.still #bar{display:none}
 /* stepped reaction scenes */
 #top,#panel{display:none}
 .steps #bar{display:none}
-.steps #stage{min-height:min(65vw,330px)}
+.steps main{padding:0 2px}
+.steps #stage{min-height:min(65vw,330px);align-items:flex-start;padding-top:1px}
 .steps #top,.steps #panel{display:block;flex:0 0 auto;width:100%;max-width:760px;margin:0 auto;padding:8px 14px}
 .steps .vh{display:none}
+.steps #top{padding:6px 12px 7px}
+.steps #panel{padding:6px 12px 0}
+@media(max-width:480px){#vars button.line{height:40px;padding:0 9px;font-size:15px}}
 .steps #ttl{position:static;width:auto;height:auto;clip-path:none;clip:auto;overflow:visible;margin:0;font-size:20px;line-height:1.25}
 #vars,#ask,#nav{display:flex;flex-wrap:wrap;gap:8px}
 #vars:not(:empty){margin-top:8px}
+#txt{display:flow-root}
+#row{display:flex;align-items:center;justify-content:space-between;min-height:28px}
+#hold{min-width:74px;height:28px;padding:0 12px;font-size:14px;background:#fff;color:#154c88;border:1.5px solid #8fa9c2}
+#hold:hover{background:#e8f1fa}
+#hold[hidden]{display:none}
 #count{margin:0;font-weight:700;font-size:14px;color:#46535f}
-#cap{margin:2px 0 8px;font-size:17px;line-height:1.4;min-height:4.2em}
+#cap{margin:2px 0 8px;font-size:17px;line-height:1.4}
 #say{margin:8px 0;font-size:16px;line-height:1.4}
 #say:empty{margin:8px 0 0}
 #note:empty{margin:0}
@@ -42,6 +52,9 @@ body.still #bar{display:none}
 button.line,#back,#again{background:#fff;color:#154c88;border:2px solid #1b5fa8;min-width:0;padding:0 14px}
 button.line:hover,#back:hover:not(:disabled),#again:hover{background:#e8f1fa}
 button.line[aria-pressed=true]{background:#e1edf9;box-shadow:inset 0 -4px 0 #1b5fa8}
+sup,sub{font-size:.74em;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.4em}
+sub{bottom:-.22em}
 button:disabled{color:#66727d;border-color:#a9b3bc;cursor:default}
 body.still #top,body.still #panel{display:none}
 </style>
@@ -52,11 +65,11 @@ body.still #top,body.still #panel{display:none}
 <div id="top"><h1 id="ttl"></h1><div id="vars" role="group" aria-label="Choose a version"></div></div>
 <div id="stage"><canvas id="c" role="img"></canvas></div>
 <div id="bar"><button id="b" type="button">Pause</button></div>
-<div id="panel"><p id="count"></p><p id="cap" aria-live="polite"></p><div id="ask" role="group" aria-label="Your prediction"></div><p id="note"></p><p id="say" aria-live="polite"></p>
+<div id="panel"><div id="txt"><div id="row"><p id="count"></p><button type="button" id="hold" hidden>Pause</button></div><p id="cap" aria-live="polite"></p><div id="ask" role="group" aria-label="Your prediction"></div><p id="note"></p><p id="say" aria-live="polite"></p></div>
 <div id="nav"><button type="button" id="back">Back</button><button type="button" id="again">Replay</button><button type="button" id="next">Next</button></div></div>
 </main>
 <script src="../textbook/js/anim-rx.js?v=3"></script>
-<script src="js/anim-3a.js?v=1"></script>
+<script src="js/anim-3a.js?v=2"></script>
 <script src="../textbook/js/anim.js?v=4"></script>
 </body>
 </html>
