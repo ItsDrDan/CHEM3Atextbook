@@ -26,9 +26,14 @@
       "use": "link each page to report.html?p=<LibreTexts page id>; section titles from tools/page_titles_2026-12-04.json"
     },
     {
-      "what": "CHEM 3A stepped animations with predict-first questions: ionic bonding (give), dissolving and electrolytes (dissolve), redox single replacement (metal), gold foil (foil), vapor pressure and boiling (boil), Kw (kw)",
+      "what": "CHEM 3A stepped animations with predict-first questions: ionic bonding (give), dissolving and electrolytes (dissolve), redox single replacement (metal), gold foil (foil), vapor pressure and boiling (boil), Kw (kw), dynamic equilibrium (balance: flask, two tubs, graphs). Each version ends with an \"Explain it\" step",
       "where": "anim.html, js/anim-3a.js",
       "use": "iframe anim.html?a=<name> (&v= version, &step=, &still=1 for print) at width 100%, height 740, with a title; works in the book and in Canvas. Player and helpers load from textbook/js/anim.js and anim-rx.js, so fix those there"
+    },
+    {
+      "what": "Guided problem tutorials (worked example, then fewer and fewer steps done, then alone, then look back): grams to grams (stoich), making and diluting solutions (molarity), heat (heat)",
+      "where": "tutor.html, js/tutor.js (the page), js/tutor-data.js (the problems)",
+      "use": "iframe tutor.html?t=<name> (&part=, &still=1 for print) at width 100%, height 900, with a title; it resizes itself in Canvas and the book. New topic: add an entry to ddTutor in tutor-data.js"
     }
   ]
 }

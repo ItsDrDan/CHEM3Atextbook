@@ -1,6 +1,6 @@
 /* Stepped animations for the CHEM 3A textbook. Loaded by anim.html after ../textbook/js/anim-rx.js (shared drawing helpers, window.ddRx)
    and before ../textbook/js/anim.js (the shared player). Those two files live only in the textbook repo: do not copy them here.
-   Scenes: give (6.1 ionic bonding), dissolve (7.4, 11.1), metal (7.7), foil (2.1), boil (9.8), kw (12.4).
+   Scenes: give (6.1 ionic bonding), dissolve (7.4, 11.1), metal (7.7), foil (2.1), boil (9.8), kw (12.4), balance (13.2).
    Each scene: {w, h, title, note, variants: [{name, steps: [{cap, secs, draw(ctx, f), ask: {a, ok, right, wrong}}]}]}; f runs 0 to 1 once per step.
    Drawn by Daniel Kwasniewski, CC BY 4.0. */
 (function () {
@@ -189,6 +189,7 @@ function metalScene(V) {
   function el(c, x, y) { ball(c, x, y, 9, [255, 221, 87]); line(c, x - 4.5, y, x + 4.5, y, 2.6); }
   function spect(c) { V.an.forEach(function (p) { var b = bob(p[1]); ball(c, p[0] + b[0], p[1] + b[1], 28, PALE, V.anion); }); }
   function ion(c, P, f, still) { var b = bob(P[1], still === undefined ? 1 : 1 - still); ball(c, P[0] + b[0], P[1] + b[1], 21, mixc(V.ic, V.sc, f)); swap(c, V.i, V.s, f, P[0] + b[0], P[1] + b[1] + 1, 17, { color: INK }, { color: V.st }); }
+  function coat(c, P, d, turn) { var b = bob(P[1]); for (var i = 0; i < 6; i++) { var a = i * TAU / 6 + P[0]; water(c, P[0] + b[0] + d * Math.cos(a), P[1] + b[1] + d * Math.sin(a), a + turn, 0.72); } } // water around an ion: O toward a cation, H toward an anion
   var seat = V.seat, E = V.e;
   function mion(c, f) { var P = pt(home, out, ease(f)), b = bob(1, ease(f)); ball(c, P[0] + b[0], P[1] + b[1], 21, mixc(V.mc, V.mic, ease(f))); swap(c, V.m, V.mi, seg(f, 0.1, 0.6), P[0] + b[0], P[1] + b[1] + 1, 17, { color: V.mt }, { color: INK }); }
   function lab(c, x, y, wire, liq, coat) {
@@ -197,20 +198,20 @@ function metalScene(V) {
     else if (coat) for (var i = 0; i < 46; i++) { var Y = y + 40 + (i >> 1) * 4, s = i % 2 ? 1 : -1, L = V.fuzz * (0.5 + rnd(i)); line(c, x + 65 + s * 9, Y, x + 65 + s * (9 + L), Y + (rnd(i + 90) - 0.4) * 12, V.thick, i % 3 ? V.f1 : V.f2); }
   }
   return { name: V.name, steps: [
-    { cap: V.meet, secs: 0.6, draw: function (c) { pool(c, V.l0); wall(c); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); } },
+    { cap: V.meet, secs: 0.6, draw: function (c) { pool(c, V.l0); wall(c); seat.forEach(function (s) { coat(c, s[0], 38, 0); }); V.an.forEach(function (p) { coat(c, p, 45, Math.PI); }); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); } },
     { cap: V.q, secs: 1, draw: function (c, f) { pool(c, V.l0); wall(c); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); alpha(c, ease(f), function () { c.beginPath(); c.arc(home[0], home[1], 25, 0, TAU); c.lineWidth = 4; c.strokeStyle = BLUE; c.stroke(); text(c, '?', 126, home[1], 36, { color: BLUE }); }); }, ask: V.ask },
     { cap: V.leo, secs: 2.8, draw: function (c, f) { pool(c, V.l0); wall(c, 1); spect(c); seat.forEach(function (s) { ion(c, s[0], 0); }); var g = seg(f, 0, 0.7), k = ease(seg(f, 0.35, 0.95)); mion(c, g); E.forEach(function (e, i) { var Q = pt([home[0] + 4, home[1] + (i ? 10 : -10)], e, k); alpha(c, seg(f, 0.18, 0.3), function () { el(c, Q[0], Q[1]); }); }); badge(c, 'LEO: Lose Electrons, Oxidation', 240, 316, '#b3261e'); } },
     { cap: V.ger, secs: 2.8, draw: function (c, f) { pool(c, V.l0); wall(c, 1); spect(c); mion(c, 1); var g = ease(seg(f, 0, 0.55)), j = ease(seg(f, 0.52, 0.8)); seat.forEach(function (s) { ion(c, pt(s[0], s[1], g), seg(f, 0.72, 0.95), g); }); alpha(c, 1 - seg(f, 0.68, 0.76), function () { E.forEach(function (e, i) { var t = seat[Math.min(i, seat.length - 1)][1], Q = pt(e, [t[0] - 12, t[1] + (seat.length > 1 ? 0 : i ? 10 : -10)], j); el(c, Q[0], Q[1]); }); }); badge(c, 'GER: Gain Electrons, Reduction', 240, 316, BLUE); } },
     { cap: V.end, secs: 1.4, draw: function (c, f) { lab(c, 60, 62, 1, V.l0, 0); text(c, 'start', 125, 236, 18); harrow(c, 214, 262, 140, INK); alpha(c, ease(f), function () { lab(c, 290, 62, 1, V.l1, 1); text(c, 'later', 355, 236, 18); }); text(c, V.eq, 240, 274, 20); text(c, V.chk, 240, 306, 18, { color: BLUE }); } }
   ] };
 }
-S.metal = { w: 480, h: 336, title: 'Electrons Change Hands: LEO Goes GER', note: 'Only a few atoms and ions are drawn. The water is left out of the close-up.', variants: [
-  metalScene({ name: 'Cu in AgNO₃', m: 'Cu', mi: 'Cu²⁺', i: 'Ag⁺', s: 'Ag', anion: 'NO₃⁻', mc: COPPER, mt: '#fff', mic: CUION, ic: [226, 230, 236], sc: SILVER, st: INK, solid: 'copper wire', soln: 'silver nitrate solution', l0: [226, 238, 246], l1: [120, 186, 236], an: [[424, 84], [420, 252]], seat: [[[236, 82], [118, 83]], [[236, 250], [118, 251]]], e: [[98, 83], [98, 251]], fuzz: 24, thick: 2.4, f1: '#8f9aa5', f2: '#d5dbe1',
+S.metal = { w: 480, h: 336, title: 'Electrons Change Hands: LEO Goes GER', note: 'Only a few atoms and ions are drawn. After the first step, the water is left out.', variants: [
+  metalScene({ name: 'Cu in AgNO₃', m: 'Cu', mi: 'Cu²⁺', i: 'Ag⁺', s: 'Ag', anion: 'NO₃⁻', mc: COPPER, mt: '#fff', mic: CUION, ic: [226, 230, 236], sc: SILVER, st: INK, solid: 'copper wire', soln: 'silver nitrate solution', l0: [226, 238, 246], l1: [120, 186, 236], an: [[410, 95], [407, 241]], seat: [[[236, 82], [118, 83]], [[236, 250], [118, 251]]], e: [[98, 83], [98, 251]], fuzz: 24, thick: 2.4, f1: '#8f9aa5', f2: '#d5dbe1',
     meet: 'Copper wire stands in silver nitrate solution. The wire is made of copper atoms. The solution holds Ag⁺ and NO₃⁻ ions.',
     q: 'Predict first. One copper atom will leave the wire as Cu²⁺. How many silver atoms can form from the electrons it leaves behind?', ask: { a: ['1', '2', '3'], ok: 1, right: 'Yes! Copper leaves 2 electrons behind, and each Ag⁺ needs only 1.', wrong: 'Not this time. Cu²⁺ means 2 electrons were left behind. Each Ag⁺ needs only 1 electron, so 2 silver atoms form.' },
     leo: 'The copper atom leaves 2 electrons behind on the wire and moves into the solution as Cu²⁺. Losing electrons is oxidation.', ger: 'Two Ag⁺ ions reach the wire. Each one gains 1 electron and becomes a silver atom that sticks to the wire. Gaining electrons is reduction.',
     end: 'Silver crystals grow on the wire, and the solution turns blue from Cu²⁺. Check the atoms and the charge: both sides must match. NO₃⁻ only watched, so it is a spectator ion.', eq: 'Cu(s) + 2 Ag⁺(aq) → Cu²⁺(aq) + 2 Ag(s)', chk: 'Charge: 2+ on the left, 2+ on the right' }),
-  metalScene({ name: 'Zn in CuSO₄', m: 'Zn', mi: 'Zn²⁺', i: 'Cu²⁺', s: 'Cu', anion: 'SO₄²⁻', mc: ZINC, mt: '#10181f', mic: [214, 220, 228], ic: CUION, sc: COPPER, st: '#10181f', solid: 'zinc strip', soln: 'copper(II) sulfate solution', l0: [120, 186, 236], l1: [214, 233, 246], an: [[424, 84]], seat: [[[236, 236], [118, 230]]], e: [[100, 220], [100, 240]], blob: 1, f1: '#9a4a24', f2: '#c9703e',
+  metalScene({ name: 'Zn in CuSO₄', m: 'Zn', mi: 'Zn²⁺', i: 'Cu²⁺', s: 'Cu', anion: 'SO₄²⁻', mc: ZINC, mt: '#10181f', mic: [214, 220, 228], ic: CUION, sc: COPPER, st: '#10181f', solid: 'zinc strip', soln: 'copper(II) sulfate solution', l0: [120, 186, 236], l1: [214, 233, 246], an: [[410, 95]], seat: [[[236, 236], [118, 230]]], e: [[100, 220], [100, 240]], blob: 1, f1: '#9a4a24', f2: '#c9703e',
     meet: 'A zinc strip stands in copper(II) sulfate solution. The strip is made of zinc atoms. The solution is blue because it holds Cu²⁺ ions.',
     q: 'Predict first. One zinc atom will leave the strip as Zn²⁺. How many copper atoms can form from the electrons it leaves behind?', ask: { a: ['1', '2', '3'], ok: 0, right: 'Yes! Zinc leaves 2 electrons behind, and one Cu²⁺ needs both of them.', wrong: 'Not this time. Zn²⁺ means 2 electrons were left behind. One Cu²⁺ needs both of them, so only 1 copper atom forms.' },
     leo: 'The zinc atom leaves 2 electrons behind on the strip and moves into the solution as Zn²⁺. Losing electrons is oxidation.', ger: 'One Cu²⁺ ion reaches the strip. It gains both electrons and becomes a copper atom that sticks to the strip. Gaining electrons is reduction.',
@@ -326,11 +327,123 @@ S.kw = (function () {
   return { w: 480, h: 316, title: 'Water Meets Water: Kw', note: 'The “w” in Kw stands for water. These values are for 25 °C.', variants: [pure, acid] };
 })();
 
+/* 7. Dynamic equilibrium (13.2) ------------------------------------------- */
+S.balance = (function () {
+  /* The flask: 10 N2O4 to start. n is how many have split. Forward rate = KF(10 - n), reverse rate = KR n², chosen to settle at n = 6:
+     4 N2O4 and 12 NO2. The curves, the bars and every split and join on the screen come from this one calculation. */
+  var KF = 0.2, KR = KF * 4 / 36, EQ = KF * 4, DT = 0.01, END = 24, N = [], SP = [], JN = [], BROWN = [176, 92, 40], CLEAR = [214, 228, 238];
+  (function () { var n = 0, a = 0, b = 0; for (var i = 0; i <= END / DT; i++) { N.push(n); var F = KF * (10 - n), B = KR * n * n; a += F * DT; b += B * DT; n += (F - B) * DT; while (SP.length + 0.5 < a) SP.push(i * DT); while (JN.length + 0.5 < b) JN.push(i * DT); } })();
+  function when(L, j) { return j < L.length ? L[j] : L[L.length - 1] + (j - L.length + 1) / EQ; } // after the curve is flat, events come at a steady beat
+  function at(t) { return N[Math.max(0, Math.min(N.length - 1, Math.round(t / DT)))]; }
+  function fwd(t) { return KF * (10 - at(t)); } function rev(t) { return KR * at(t) * at(t); }
+  function apart(p, t) { // how far molecule p has come apart (0 to 1), and which event it is in: 1 splitting, -1 joining
+    var o = [0, 0]; for (var j = p; when(SP, j) <= t; j += 10) { var a = when(SP, j), b = when(JN, j); o = t < b ? [ease((t - a) / 0.8), t - a < 1 ? 1 : 0] : [1 - ease((t - b) / 0.8), t - b < 1 ? -1 : 0]; } return o; }
+  var HOME = [[62, 84], [128, 76], [196, 88], [254, 118], [66, 150], [134, 148], [196, 162], [252, 194], [92, 220], [168, 228]];
+  function hue(k) { return mixc(CLEAR, BROWN, k); }
+  function two(c, x, y, a, k, r) { // one N2O4 (k = 0) or the two NO2 it splits into (k = 1)
+    var d = lerp(r * 0.86, r * 2.05, k), X = Math.cos(a), Y = Math.sin(a); if (k < 0.5) line(c, x - d * X, y - d * Y, x + d * X, y + d * Y, 5, '#5b6b78'); ball(c, x - d * X, y - d * Y, r, hue(k)); ball(c, x + d * X, y + d * Y, r, hue(k)); }
+  function flask(c, t, o) {
+    o = o || {}; var k = at(t) / 10; box(c, 18, 40, 286, 230, 26, 'rgb(' + mixc([247, 250, 252], [240, 214, 188], k).map(Math.round).join(',') + ')', '#6d7d8b', 3.5); box(c, 128, 22, 66, 22, 6, '#8a5a44', INK, 2);
+    HOME.forEach(function (h, p) { var q = apart(p, t), b = bob(p * 3, 1.5), x = h[0] + b[0], y = h[1] + b[1], a = p * 0.9 + NOW * 0.25; if (o.ring && q[1]) { c.beginPath(); c.arc(x, y, 34, 0, TAU); c.lineWidth = 4; c.strokeStyle = q[1] > 0 ? RED : BLUE; if (q[1] < 0) c.setLineDash([7, 6]); c.stroke(); c.setLineDash([]); } two(c, x, y, a, q[0], 11); });
+    if (o.fog) alpha(c, o.fog, function () { box(c, 21, 43, 280, 224, 23, 'rgba(236,241,245,.97)'); text(c, '?', 161, 158, 84, { color: BLUE }); });
+  }
+  function rates(c, t) { // arrow lengths show the two rates
+    text(c, 'rates', 398, 34, 18); [[fwd(t), RED, 'forward', 1, 62], [rev(t), BLUE, 'reverse', -1, 108]].forEach(function (q) { var L = Math.max(0, q[0] / (KF * 10)) * 104; if (L > 3) harrow(c, q[3] > 0 ? 338 : 338 + L + 14, q[3] > 0 ? 338 + L + 14 : 338, q[4], q[1]); else text(c, 'zero', 360, q[4], 17); text(c, q[2], 338, q[4] + 20, 17, { align: 'left', color: q[1] }); }); }
+  function bars(c, t) { // whole molecules, counted from the drawing
+    var n = 0; for (var p = 0; p < 10; p++) if (apart(p, t)[0] > 0.5) n++; line(c, 326, 268, 472, 268, 3); [[362, 10 - n, CLEAR, 'N₂O₄'], [436, 2 * n, BROWN, 'NO₂']].forEach(function (b) { var h = b[1] * 5.6; if (h) box(c, b[0] - 24, 268 - h, 48, h, Math.min(4, h / 2), rgb(b[2], 0), INK, 1.8); text(c, String(b[1]), b[0], 256 - h, 19); text(c, b[3], b[0], 288, 19); }); }
+  function key(c) { two(c, 58, 296, 0, 0, 10); text(c, 'N₂O₄', 84, 297, 18, { align: 'left' }); ball(c, 188, 296, 10, BROWN); text(c, 'NO₂', 206, 297, 18, { align: 'left' }); }
+  var gas = { name: 'In a flask', steps: [
+    { cap: 'This sealed flask starts with only N₂O₄, a colorless gas. Each one can split into two NO₂, a brown gas, and two NO₂ can join back up. Right now, the reverse rate is zero. Why?', secs: 0.8, draw: function (c) { flask(c, 0); rates(c, 0); bars(c, 0); key(c); }, ask: { a: ['No NO₂ yet', 'It cannot re-form'], ok: 0, right: 'Yes! Two NO₂ have to meet to make N₂O₄, and there is no NO₂ in the flask yet.', wrong: 'Not quite. N₂O₄ can re-form, but it takes two NO₂, and there is no NO₂ in the flask yet.' } },
+    { cap: 'Watch both rates. As N₂O₄ gets used up, the forward reaction slows down. As NO₂ builds up, the reverse reaction speeds up.', secs: 11, draw: function (c, f, T) { var t = 11 * f + Math.max(0, T - 11); flask(c, t); rates(c, t); bars(c, t); key(c); } },
+    { cap: 'Predict first. The amounts have stopped changing. If you could look inside the flask, what would the molecules be doing?', secs: 1, draw: function (c, f, T) { flask(c, 12, { fog: ease(f) }); bars(c, 12); key(c); }, ask: { a: ['Nothing', 'Reacting both ways'], ok: 1, right: 'Yes! Both reactions are still running. Tap Next to look inside.', wrong: 'Not quite. Steady amounts do not mean the reaction stopped. Tap Next to look inside.' } },
+    { cap: 'A solid red ring means an N₂O₄ is splitting. A dashed blue ring means two NO₂ are joining. Each time one splits, another forms. That is dynamic equilibrium: the two rates are equal.', secs: 5, draw: function (c, f, T) { var t = 14 + T; flask(c, t, { ring: 1 }); rates(c, t); bars(c, t); key(c); } },
+    { cap: 'Which part is which? There are about 4 N₂O₄ and 12 NO₂, and those numbers hold steady. At equilibrium, which two things are equal?', secs: 3, draw: function (c, f, T) { var t = 22 + T; flask(c, t, { ring: 1 }); rates(c, t); bars(c, t); key(c); }, ask: { a: ['The two amounts', 'The two rates'], ok: 1, right: 'Yes! Rates are equal. Amounts are constant, but here there is three times as much NO₂.', wrong: 'Look at the bars again. The amounts are steady, but 4 is not 12. The two rates are what match.' } }
+  ] };
+  /* Two tubs of water. Each trip the big beaker carries 30% of tub A over, and the small one carries 10% of tub B back. */
+  var LV = [[24, 0]]; for (var i = 0; i < 14; i++) { var v = LV[i]; LV.push([v[0] * 0.7 + v[1] * 0.1, v[0] * 0.3 + v[1] * 0.9]); }
+  function cup(c, x, y, w, h, fill, lab) { c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w / 2 + 3, y + h); c.lineTo(x + w / 2 - 3, y + h); c.lineTo(x + w / 2, y); c.closePath(); c.fillStyle = 'rgba(255,255,255,.9)'; c.fill(); var q = Math.max(0, Math.min(1, fill)); if (q > 0.01) { c.save(); c.clip(); c.fillStyle = '#6fb0df'; c.fillRect(x - w, y + h - q * h, 2 * w, q * h + 1); c.restore(); } c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w / 2 + 3, y + h); c.lineTo(x + w / 2 - 3, y + h); c.lineTo(x + w / 2, y); c.lineWidth = 3; c.strokeStyle = '#4a5661'; c.stroke(); text(c, lab, x, y - 13, 18); }
+  function tubs(c, trip, o) { // trip: 0 to 13, with a fraction while the water is on its way
+    o = o || {}; trip = Math.max(0, trip); var past = Math.max(0, Math.floor(trip) - 12), k = Math.min(12, Math.floor(trip)), g = trip - Math.floor(trip), A = LV[k], B = LV[k + 1], go = A[0] * 0.3, back = A[1] * 0.1, lift = ease(seg(g, 0, 0.3)), drop = ease(seg(g, 0.65, 0.95)), a = A[0] - (go) * lift + back * drop, b = A[1] - back * lift + go * drop, x = lerp(116, 364, ease(seg(g, 0.2, 0.75))), x2 = lerp(364, 116, ease(seg(g, 0.2, 0.75)));
+    [[24, a, 'A: reactants'], [272, b, 'B: products']].forEach(function (q) { var h = q[1] / 24 * 92; box(c, q[0], 176, 184, 100, 10, '#f7fafc'); c.save(); box(c, q[0] + 2, 178, 180, 96, 8); c.clip(); c.fillStyle = '#8fc3ea'; c.fillRect(q[0], 274 - h, 184, h); if (h > 1) line(c, q[0], 274 - h, q[0] + 184, 274 - h, 2.5, '#4d8fc0'); c.restore(); box(c, q[0], 176, 184, 100, 10, null, '#4a5661', 3.5); text(c, q[2], q[0] + 92, 296, 18); if (!o.quiet) text(c, q[1].toFixed(1) + ' L', q[0] + 92, h > 34 ? 274 - h / 2 : 258 - h, 21); });
+    if (!o.still) { var y = 126 - 74 * Math.sin(Math.PI * seg(g, 0, 1)), y2 = 128 - 18 * Math.sin(Math.PI * seg(g, 0, 1)); cup(c, x, y - 10, 58, 48, (lift - drop) * go / 7.2, go.toFixed(1) + ' L →'); if (g > 0 || o.both) cup(c, x2, y2 + 2, 36, 32, (lift - drop) * back / 1.9, '← ' + back.toFixed(1) + ' L'); } }
+  var tub = { name: 'Two tubs', steps: [
+    { cap: 'Tub A holds 24 L of water. Tub B is empty. On every trip, a big beaker carries water from A to B, and a small beaker carries water from B back to A. Trips from A to B stand for the forward reaction.', secs: 1, draw: function (c) { tubs(c, 0, { still: 1 }); cup(c, 116, 104, 58, 48, 0, 'big beaker'); cup(c, 364, 116, 36, 32, 0, 'small beaker'); harrow(c, 176, 304, 84, RED); harrow(c, 304, 176, 134, BLUE); text(c, 'forward', 240, 62, 18, { color: RED }); text(c, 'reverse', 240, 156, 18, { color: BLUE }); } },
+    { cap: 'Predict first. The beaker going forward is bigger. Will tub A end up empty?', secs: 1, draw: function (c, f) { tubs(c, 0, { still: 1 }); cup(c, 116, 104, 58, 48, 0, 'big beaker'); cup(c, 364, 116, 36, 32, 0, 'small beaker'); alpha(c, ease(f), function () { text(c, '?', 240, 112, 60, { color: BLUE }); }); }, ask: { a: ['Yes, it runs dry', 'No, it levels off'], ok: 1, right: 'Yes, it levels off! As tub A gets shallow, the big beaker picks up less on each trip.', wrong: 'It looks that way, but no. As tub A gets shallow, the big beaker picks up less on each trip.' } },
+    { cap: 'Watch what each beaker carries. The big one brings less and less. The small one brings more and more.', secs: 16, draw: function (c, f) { tubs(c, Math.min(10, 10 * f)); } },
+    { cap: 'Now each beaker carries 1.8 L on every trip. Water keeps moving, but after each trip the levels are right back where they were. Equal rates, constant amounts.', secs: 5, draw: function (c, f, T) { tubs(c, 12 + (T / 2.6) % 1, { both: 1 }); } },
+    { cap: 'Which part is which? The levels have stopped changing. Is there the same amount of water in both tubs?', secs: 1, draw: function (c) { tubs(c, 12, { still: 1 }); cup(c, 116, 104, 58, 48, 0, 'big beaker'); cup(c, 364, 116, 36, 32, 0, 'small beaker'); }, ask: { a: ['Yes', 'No'], ok: 1, right: 'Right! Tub B holds 18 L and tub A holds 6 L. Constant does not mean equal.', wrong: 'Read the labels. Tub B holds 18 L and tub A holds 6 L. They are constant, but not equal.' } }
+  ] };
+  /* The same flask as graphs */
+  function axes(c, title, yl) { line(c, 60, 44, 60, 262, 3); line(c, 58.5, 262, 456, 262, 3); text(c, title, 258, 22, 19); text(c, 'time', 258, 284, 18); c.save(); c.translate(32, 154); c.rotate(-Math.PI / 2); text(c, yl, 0, 0, 18); c.restore(); }
+  function X(t) { return 60 + t / 20 * 390; } function Y(v, m) { return 262 - v / m * 205; }
+  function curve(c, fn, m, f, col, dash) { var e = 20 * Math.min(1, f); c.beginPath(); for (var t = 0; t <= e + 0.001; t += 0.1) c.lineTo(X(t), Y(fn(t), m)); c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'butt'; c.strokeStyle = col; if (dash) c.setLineDash([12, 7]); c.stroke(); c.setLineDash([]); }
+  function n2(t) { return 10 - at(t); } function no(t) { return 2 * at(t); }
+  var CR = 0; while (N[CR] < 10 / 3) CR++; CR *= DT; var FL = 10;
+  // the other way round: start with 20 NO2 and no N2O4
+  var M = []; (function () { var n = 10; for (var i = 0; i <= END / DT; i++) { M.push(n); n += (KF * (10 - n) - KR * n * n) * DT; } })(); function am(t) { return M[Math.min(M.length - 1, Math.round(t / DT))]; }
+  var CG = '#4a6b85', CB = '#96490f';
+  function mark(c, s, t, y0, y1) { c.setLineDash([5, 5]); line(c, X(t), y0, X(t), y1, 2.5, INK); c.setLineDash([]); badge(c, s, X(t), y0 - 6, INK); }
+  var graph = { name: 'The graphs', steps: [
+    { cap: 'Here is the flask as a graph. It started with only N₂O₄. Which line shows NO₂?', secs: 5, draw: function (c, f) { axes(c, 'Amounts', 'molecules'); curve(c, n2, 14, f, CG, 1); curve(c, no, 14, f, CB); }, ask: { a: ['The solid line', 'The dashed line'], ok: 0, right: 'Yes! There was no NO₂ at the start, so its line begins at zero and climbs.', wrong: 'Check the start. There was no NO₂ then, so its line has to begin at zero. That is the solid line.' } },
+    { cap: 'Predict first. At which time does the flask reach equilibrium?', secs: 0.8, draw: function (c) { axes(c, 'Amounts', 'molecules'); curve(c, n2, 14, 1, CG, 1); curve(c, no, 14, 1, CB); text(c, 'NO₂', 424, 70, 20, { color: CB }); text(c, 'N₂O₄', 424, 184, 20, { color: CG }); mark(c, '1', CR, 60, 262); mark(c, '2', FL, 60, 262); }, ask: { a: ['Time 1, where the lines cross', 'Time 2, where they go flat'], ok: 1, right: 'Yes! Flat lines mean the amounts have stopped changing.', wrong: 'The lines cross when the amounts are equal, but both are still changing. Equilibrium starts when the lines go flat.' } },
+    { cap: 'Now graph the rates. The forward rate starts high and falls. The reverse rate starts at zero and climbs. On this graph the lines do come together, because at equilibrium the rates are equal.', secs: 5, draw: function (c, f) { axes(c, 'Rates', 'rate'); curve(c, fwd, 2.1, f, RED); curve(c, rev, 2.1, f, BLUE, 1); text(c, 'forward', 150, 92, 19, { color: RED }); text(c, 'reverse', 116, 238, 19, { color: BLUE, align: 'left' }); alpha(c, ease(seg(f, 0.8, 1)), function () { text(c, 'equal rates', 376, 160, 19); }); } },
+    { cap: 'Predict first. Start over with 20 NO₂ and no N₂O₄, at the same temperature. Where will the lines go flat?', secs: 0.8, draw: function (c) { axes(c, 'Amounts', 'molecules'); ball(c, 60, Y(20, 21), 7, BROWN); ball(c, 60, Y(0, 21), 7, CLEAR); text(c, '20 NO₂', 78, Y(20, 21), 19, { align: 'left', color: CB }); text(c, '0 N₂O₄', 78, Y(0, 21) - 16, 19, { align: 'left', color: CG }); text(c, '?', 280, 160, 64, { color: BLUE }); }, ask: { a: ['With more NO₂ than before', 'At the same amounts'], ok: 1, right: 'Yes! The same atoms at the same temperature settle at the same balance from either side.', wrong: 'Not this time. The extra NO₂ joins up until the same balance is reached. It works from either side.' } },
+    { cap: 'It ends with the same 4 N₂O₄ and 12 NO₂. It does not matter which side you start from.', secs: 5, draw: function (c, f) { axes(c, 'Amounts', 'molecules'); curve(c, function (t) { return 10 - am(t); }, 21, f, CG, 1); curve(c, function (t) { return 2 * am(t); }, 21, f, CB); alpha(c, ease(seg(f, 0.8, 1)), function () { text(c, '12 NO₂', 410, Y(12, 21) - 18, 20, { color: CB }); text(c, '4 N₂O₄', 410, Y(4, 21) - 18, 20, { color: CG }); }); } }
+  ] };
+  return { w: 480, h: 316, title: 'Dynamic Equilibrium', note: 'These are models. A real flask holds far more molecules, and they switch partners. Real amounts depend on the reaction and the temperature.', variants: [gas, tub, graph] };
+})();
+
+/* Extra support for every scene ------------------------------------------- */
+/* which: a "which part is which?" question added to a step that had none. cue: rings that pulse on the part to look at, [x, y, radius].
+   tell: the last step, where students explain it first and then compare. Steps are only added at the end, so ?step= links still work. */
+var HELP = {
+  give: [
+    { which: { 4: ['Which one is the cation?', ['Na⁺', 'Cl⁻'], 0, 'Yes! Sodium gave away an electron, so it is positive.', 'Not this one. Chlorine took an electron, so Cl⁻ is an anion. The positive ion, Na⁺, is the cation.'] }, cue: { 1: [[168, 140, 14], [313, 131, 14]] },
+      tell: ['Why does sodium end up 1+ and chlorine 1−?', 'Sodium loses 1 electron, so it has 11 protons and 10 electrons. Chlorine gains that electron, so it has 17 protons and 18 electrons. The protons never move.'] },
+    { which: { 4: ['Which one is the anion?', ['Ca²⁺', 'F⁻'], 1, 'Yes! Each fluorine took an electron, so it is negative.', 'Not this one. Calcium gave electrons away, so Ca²⁺ is the cation. The negative ion, F⁻, is the anion.'] }, cue: { 1: [[196, 140, 14], [104, 140, 14]] },
+      tell: ['Why is the formula CaF₂ and not CaF?', 'Calcium loses 2 electrons and becomes 2+. Each fluorine can take only 1 and becomes 1−. It takes two F⁻ to cancel one Ca²⁺, so the total charge is zero.'] }],
+  dissolve: [
+    { which: { 4: ['How are the ions moving around?', ['Each on its own', 'In NaCl pairs'], 0, 'Yes! Once salt dissolves, Na⁺ and Cl⁻ travel separately, each with its own water around it.', 'Look at the beaker again. Na⁺ and Cl⁻ are apart. Dissolved salt is separate ions, not NaCl pairs.'] },
+      tell: ['How does water pull a salt crystal apart?', 'The slightly negative O ends of water surround Na⁺, and the slightly positive H ends surround Cl⁻. Together those pulls free the ions one at a time, and they stay apart.'] },
+    { which: { 3: ['What is each nitrate doing in the water?', ['Splitting up', 'Staying whole'], 1, 'Yes! Its N–O bonds are covalent, so NO₃⁻ stays whole.', 'Look at the nitrates again. Each one is still whole. Water separates ions, but it does not break covalent bonds.'] },
+      tell: ['Why does one Ca(NO₃)₂ make 3 particles and not 9?', 'It is made of 3 ions: one Ca²⁺ and two NO₃⁻. Water pulls the ions apart, but the atoms inside each nitrate share electrons, so they stay together.'] },
+    { which: { 3: ['What is floating in the water?', ['Whole sugar molecules', 'C, H, and O atoms'], 0, 'Yes! Only the molecules came apart from each other.', 'Look at the beaker again. Each sugar is still whole. Dissolving did not break its covalent bonds.'] },
+      tell: ['Salt water lights the bulb. Why doesn’t sugar water?', 'Salt comes apart into ions, and moving ions carry charge. Sugar leaves the crystal as whole molecules with no charge, so nothing carries the current.'] }],
+  metal: [
+    { which: { 0: ['Look at the solution. How do the ions travel?', ['Each on its own', 'In AgNO₃ pairs'], 0, 'Yes! The salt came apart when it dissolved. Water surrounds each ion and keeps them separate.', 'Look again. The ions are apart, each with water around it. AgNO₃ came apart when it dissolved.'] },
+      tell: ['Copper and silver are both metals. So what made this reaction happen?', 'Electrons moved. Each copper atom gave 2 electrons, and each Ag⁺ took 1, so 2 silver atoms formed. It was not NO₃⁻ grabbing the copper: nitrate only watched.'] },
+    { which: { 0: ['Look at the solution. How do the ions travel?', ['In CuSO₄ pairs', 'Each on its own'], 1, 'Yes! The salt came apart when it dissolved. Water surrounds each ion and keeps them separate.', 'Look again. The ions are apart, each with water around it. CuSO₄ came apart when it dissolved.'] },
+      tell: ['Why does the blue color fade?', 'The blue comes from Cu²⁺. Each Cu²⁺ takes 2 electrons from zinc and turns into copper metal, so fewer Cu²⁺ are left in the solution. Zn²⁺ has no color.'] }],
+  foil: [{ which: { 3: ['What could turn a fast alpha particle around?', ['An electron', 'Something tiny, heavy, and positive'], 1, 'Yes! That is just what Rutherford worked out. Tap Next to see it.', 'An electron is far too light. It is like a bowling ball hitting a marble. Tap Next to see what did it.'] }, cue: { 4: [[142, 92, 17], [274, 92, 17], [406, 92, 17], [142, 226, 17], [274, 226, 17], [406, 226, 17]] },
+    tell: ['How do we know that atoms are mostly empty space?', 'Most alpha particles went straight through, so most of the atom has nothing in the way. A few bounced back, so the positive charge and nearly all the mass must sit in one tiny spot: the nucleus.'] }],
+  boil: [
+    { which: { 2: ['Which two things are equal?', ['The amounts of liquid and vapor', 'The two rates'], 1, 'Yes! Leaving and returning happen at the same rate.', 'Look at the jar. There is much more liquid than vapor. The two rates are what match.'] },
+      tell: ['The pressure is steady at 24 mmHg. How can molecules still be leaving?', 'For every molecule that leaves the liquid, another one returns. The rates are equal, so the amount of vapor stays constant. That is dynamic equilibrium.'] },
+    { which: { 0: ['Which is pushing harder?', ['The air', 'The vapor in the bubble'], 0, 'Yes! 760 mmHg beats 355 mmHg, so the bubble collapses.', 'Compare the bars. The air has 760 mmHg and the vapor has only 355, so the air wins and the bubble collapses.'] },
+      tell: ['Why does water boil at a lower temperature in the mountains?', 'Water boils when its vapor pressure matches the air pressure. In the mountains the air pushes less, so the vapor pressure gets there at a lower temperature.'] }],
+  kw: [
+    { which: { 3: ['At any moment, which are there more of?', ['Ions', 'Whole H₂O molecules'], 1, 'Yes! By far. Only about 2 in every billion are ionized.', 'It is the other way around. Only about 2 water molecules in every billion are ionized at any moment.'] }, cue: { 0: [[287, 138, 15]] },
+      tell: ['How can pure water make ions and still be neutral?', 'One water donates an H⁺ to another, so every H₃O⁺ comes with one OH⁻. The two are always equal in pure water, and equal means neutral.'] },
+    { tell: ['You add acid. Why does [OH⁻] drop?', 'The extra H₃O⁺ meets OH⁻ and turns it into water. Kw stays at 1.0 × 10⁻¹⁴ at 25 °C, so when [H₃O⁺] goes up, [OH⁻] has to come down.'] }],
+  balance: [
+    { tell: ['What does “dynamic” mean in dynamic equilibrium?', 'It means nothing stops. N₂O₄ keeps splitting and NO₂ keeps joining, at the same rate. The rates are equal, so the amounts stay constant. They do not have to be equal.'] },
+    { tell: ['Why did tub A never run dry?', 'The less water in A, the less the big beaker could pick up. The more water in B, the more the small one brought back. The two trips became equal, so the levels stopped changing.'] },
+    { tell: ['Why do the lines meet on the rate graph but not on the amount graph?', 'At equilibrium the two rates are equal, so those lines meet. The amounts only have to stop changing, so those lines go flat at different heights.'] }]
+};
+function rings(c, L, T) { L.forEach(function (q) { var k = T % 1.5 / 1.5, a = T > 4.5 || plain ? 0.9 : 0.55 + 0.45 * Math.cos(k * TAU), g = T > 4.5 || plain ? 0 : 3 * Math.sin(k * TAU); alpha(c, a, function () { c.beginPath(); c.arc(q[0], q[1], q[2] + g, 0, TAU); c.lineWidth = 3.5; c.strokeStyle = '#c2410c'; c.stroke(); }); }); }
+Object.keys(HELP).forEach(function (k) { HELP[k].forEach(function (h, i) {
+  var L = S[k].variants[i].steps, n, end = L[L.length - 1];
+  for (n in h.which || {}) (function (s, w) { s.cap += ' ' + w[0]; s.ask = { a: w[1], ok: w[2], right: w[3], wrong: w[4] }; })(L[n], h.which[n]);
+  for (n in h.cue || {}) (function (s, q) { var d = s.draw; s.secs = Math.max(s.secs, 3); s.draw = function (c, f, T) { d(c, f, T); rings(c, q, T === undefined ? 9 : T); }; })(L[n], h.cue[n]);
+  var last = end.draw; // keep the plain draw: end.draw itself is wrapped for smooth playback below
+  L.push({ cap: 'Explain it. ' + h.tell[0] + ' Say it out loud or write it down, then compare.', secs: end.secs, draw: function (c, f, T) { last(c, 1, end.secs + (T || 0)); }, ask: { a: ['Show a sample answer'], ok: 0, right: h.tell[1], wrong: '' } });
+}); });
+
 /* Smooth playback --------------------------------------------------------- */
 /* The shared player calls draw(ctx, f). Here each step gets its own clock instead, so steps fade into each other, scenes with
    moving molecules (live) keep going until Pause, and draw gets a third value: T, seconds since the step began.
    window.ddManual = true turns all of that off and draws exactly the f asked for (contact sheets, tests, print stills). */
-S.dissolve.live = S.metal.live = S.boil.live = true;
+S.dissolve.live = S.metal.live = S.boil.live = S.balance.live = true;
 var Q = new URLSearchParams(window.ddQuery || location.search), $ = function (i) { return document.getElementById(i); }, FADE = 0.4;
 var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, plain = calm || Q.has('still'), cur = null, held = false, raf = 0, stamp = 0, painted = 0;
 function paint() { // draws the current step on the canvas the player set up
