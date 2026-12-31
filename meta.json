@@ -26,7 +26,7 @@
       "use": "link each page to report.html?p=<LibreTexts page id>; section titles from tools/page_titles_2026-12-04.json"
     },
     {
-      "what": "CHEM 3A stepped animations with predict-first questions: ionic bonding (give), dissolving and electrolytes (dissolve), redox single replacement (metal), gold foil (foil), vapor pressure and boiling (boil), Kw (kw), dynamic equilibrium (balance: flask, two tubs, graphs). Each version ends with an \"Explain it\" step",
+      "what": "CHEM 3A stepped animations with predict-first questions: ionic bonding (give), dissolving and electrolytes (dissolve), redox single replacement (metal), gold foil (foil), cathode ray tube (ray), oil drops (drop), Bohr and hydrogen lines (lines), the neutron (neutron), vapor pressure and boiling (boil), Kw (kw), dynamic equilibrium (balance: flask, two tubs, graphs). Each version ends with an \"Explain it\" step",
       "where": "anim.html, js/anim-3a.js",
       "use": "iframe anim.html?a=<name> (&v= version, &step=, &still=1 for print) at width 100%, height 740, with a title; works in the book and in Canvas. Player and helpers load from textbook/js/anim.js and anim-rx.js, so fix those there"
     },
